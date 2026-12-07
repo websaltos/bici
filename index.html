@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Constructor de saltos</title>
+<meta name="claude:search" content="Guía para construir saltos de bici (MTB, dirt, enduro) en negro y verde. Fichas con dibujo realista de cada salto y sus versiones (drop de madera, de tierra o de roca, mesa, doble, peralte, wallride), cómo construirlos, qué tierra y agua usar y cómo compactar. Asistente de cuatro preguntas, plano 3D donde colocas árboles, saltos y la ruta, y consejos para diseñar líneas con más aire, más velocidad o más seguras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: de constructor a constructor, frases cortas, sin tecnicismos.
+IDEA: cuaderno de obra nocturno: interfaz en líneas verdes sobre negro; los saltos, dibujados como al atardecer.
+PICTURE: lámina realista de cada salto con su ciclista, y el plano 3D en alambre verde.
+COLOUR and TYPE: negro, verde láser, verde apagado, ámbar solo para avisos; tierra y madera en los dibujos. Chakra Petch + Barlow.
+LAYOUT: barra inferior con cuatro botones; un apartado a la vez; fichas que se abren al tocar. */
+:root{color-scheme:dark;--bk:#000;--pn:#030806;--g:#3dff8c;--g2:#1d7a47;--g3:#0f3a23;--ink:#dcffe9;--mut:#8cb79e;--amb:#ffb02e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bk);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+h1,h2,h3{font-family:"Chakra Petch",Barlow,sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border-radius:4px;border:1px solid var(--g2);background:var(--bk);padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--g)}
+button.on{border-color:var(--g);background:var(--g3);color:#fff;box-shadow:inset 0 0 0 1px var(--g)}
+button.pri{background:var(--g);color:#001a0b;border-color:var(--g);font-weight:700}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.box{border:1px solid var(--g2);border-radius:6px;padding:16px;background:var(--pn)}
+.mut{color:var(--mut);font-size:14px}
+.warn{border:1px solid var(--amb);color:#ffe2b0;padding:8px 12px;border-radius:4px;margin:8px 0}
+.ok{border:1px solid var(--g);padding:8px 12px;border-radius:4px;margin:8px 0}
+ol,ul{padding-left:22px;margin:6px 0}li{margin:5px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{flex:none;padding:10px max(4vw,14px);border-bottom:1px solid var(--g3)}
+.top h1{font-size:24px;color:var(--g)}
+main{flex:1;overflow:hidden;position:relative}
+.panel{position:absolute;inset:0;overflow-y:auto;padding:16px max(4vw,14px) 30px;display:none}
+.panel.show{display:block}
+.wrap{max-width:1100px;margin:0 auto;display:grid;gap:14px}
+nav.bar{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--g2);background:var(--bk);padding-bottom:env(safe-area-inset-bottom)}
+nav.bar button{border:0;border-radius:0;min-height:58px;display:grid;justify-items:center;align-content:center;gap:2px;color:var(--mut);font-weight:600;font-size:13px;padding:0 2px}
+nav.bar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6}
+nav.bar button.on{color:var(--g);background:var(--g3);box-shadow:inset 0 3px 0 var(--g)}
+details{border:1px solid var(--g3);border-radius:4px;padding:0 14px;background:var(--pn)}
+details+details{margin-top:8px}
+summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer;font-size:17px}
+summary::marker{color:var(--g)}
+details[open]{padding-bottom:10px}
+.lam{display:block;width:100%;height:auto;border-radius:4px}
+[hidden]{display:none!important}
+</style>
+<div class="top"><h1>Constructor de saltos</h1></div>
+<main>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.cards button{padding:0;overflow:hidden;text-align:left;display:grid;align-content:start;min-height:0}
+.cards .cap{padding:8px 10px}
+.cards b{display:block;font-size:16px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--g2);border-radius:3px;padding:0 6px;color:var(--mut);margin-top:2px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.facts div{border:1px solid var(--g3);border-radius:4px;padding:8px 10px}
+.facts span{display:block;font-size:13px;color:var(--mut)}
+.facts strong{font-family:"Chakra Petch";font-size:22px;color:var(--g);white-space:nowrap}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.sl{display:grid;gap:2px;margin:8px 0}.sl div{display:flex;justify-content:space-between;font-weight:600}.sl b{color:var(--g);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--g);height:32px}
+.two{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="panel show" id="p0">
+<div class="wrap" id="cat">
+<div>
+<h2 style="font-size:28px">Cómo se construye un salto</h2>
+<p class="mut" style="margin:4px 0 10px">Lo básico que vale para todos. Toca cada apartado para abrirlo.</p>
+<div id="guide"></div>
+</div>
+<div>
+<h2 style="font-size:28px">Tipos de saltos</h2>
+<p class="mut" style="margin:4px 0 10px">Toca uno para ver cómo es, sus medidas y cómo hacerlo paso a paso.</p>
+<div class="cards" id="cards"></div>
+</div>
+</div>
+<div class="wrap" id="det" hidden></div>
+</section>
+
+<style>
+.wz h2{font-size:26px}
+.prog{display:flex;gap:4px;margin-bottom:10px}.prog i{flex:1;height:4px;background:var(--g3);border-radius:2px}.prog i.on{background:var(--g)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.opts button{min-height:64px;font-size:17px;font-weight:600;padding:8px}
+.opts.pics button{padding:0;overflow:hidden;display:grid;align-content:start;text-align:left;font-size:15px}
+.opts.pics span{padding:6px 10px}
+.opts small{display:block;color:var(--mut);font-weight:400;font-size:14px}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--g3);cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--g);flex:none;margin-top:2px}
+.check input:checked+span{color:var(--mut);text-decoration:line-through}
+.file{display:inline-grid;place-items:center;min-height:44px;border:1px solid var(--g2);border-radius:4px;padding:0 14px;cursor:pointer;position:relative}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+</style>
+<section class="panel" id="p1"><div class="wrap wz" id="wz"></div></section>
+
+<style>
+#p2{padding:0}
+.stage{position:relative;height:min(64vh,580px);border-bottom:1px solid var(--g2);background:#000;touch-action:none;overflow:hidden}
+.stage canvas{display:block;width:100%;height:100%}
+.lbl{position:absolute;left:0;top:0;border:1px solid var(--g);background:#000d;padding:2px 6px;border-radius:3px;font-size:11px;line-height:1.25;white-space:nowrap;color:var(--ink);cursor:pointer}
+.lbl b{color:var(--g)}
+.lbl.dist{font-size:10px;padding:0 5px;opacity:.9;pointer-events:none}
+.lbl.bad{border-color:var(--amb)}.lbl.bad b{color:var(--amb)}
+.lbl.sel{background:var(--g3);border-width:2px}
+.styles{display:flex;gap:6px;overflow-x:auto;padding:8px max(4vw,14px);border-bottom:1px solid var(--g3)}
+.styles button{flex:none;display:flex;align-items:center;gap:8px;font-size:15px}
+.sws{display:flex}.sws i{width:12px;height:22px;display:block;border:1px solid #fff3}.sws i:first-child{border-radius:3px 0 0 3px}.sws i:last-child{border-radius:0 3px 3px 0}
+.stage[data-st=real] .lbl,.stage[data-st=maqueta] .lbl,.stage[data-st=tarde] .lbl{background:#fffffff2;color:#1c2a1c;border:0;box-shadow:0 2px 6px #0004}
+.stage[data-st=real] .lbl b,.stage[data-st=maqueta] .lbl b,.stage[data-st=tarde] .lbl b{color:#1f6b35}
+.stage[data-st=real] .lbl.bad,.stage[data-st=maqueta] .lbl.bad,.stage[data-st=tarde] .lbl.bad{background:#fff1d6}
+.stage[data-st=real] .lbl.bad b,.stage[data-st=maqueta] .lbl.bad b,.stage[data-st=tarde] .lbl.bad b{color:#b35c00}
+.stage[data-st=real] .lbl.sel,.stage[data-st=maqueta] .lbl.sel,.stage[data-st=tarde] .lbl.sel{outline:3px solid #ffd23f}
+
+.stb{position:absolute;z-index:6;left:0;right:0;top:0;padding:8px;display:flex;gap:6px;pointer-events:none}.stb #bRide{background:var(--g);color:#001a0b;font-weight:700}.stb #bUndo,.stb #bRedo{min-width:44px;font-size:18px}.stb button:disabled{opacity:.4}
+.more{position:absolute;z-index:7;top:56px;right:8px;width:min(290px,calc(100% - 16px));max-height:calc(100% - 64px);overflow-y:auto;background:#020604;border:1px solid var(--g2);border-radius:6px;padding:10px;display:none;gap:6px}.more.show{display:grid}.more>button{text-align:left;width:100%}.more .styles{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0;border:0;overflow:visible}.more .styles button{font-size:14px;padding:0 8px}
+.ptabs{display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,14px);border-bottom:1px solid var(--g3);scrollbar-width:none}.ptabs button{flex:none;min-height:40px;border-radius:20px;padding:0 14px;font-size:15px}
+.set input,.set textarea{width:100%;min-height:44px;background:#000;border:1px solid var(--g2);color:var(--ink);border-radius:4px;padding:8px 10px;font:16px Barlow,sans-serif}
+.stp{display:flex;align-items:center;gap:6px;margin:6px 0;flex-wrap:wrap}.stp span{flex:0 0 64px;color:var(--mut)}.stp button{min-height:40px;min-width:44px;padding:0 8px}.stp strong{font-family:'Chakra Petch';color:var(--g);min-width:64px;text-align:center;font-size:18px;white-space:nowrap}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #fff5;vertical-align:-2px;margin-right:6px}
+.plrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--g3);padding:8px 0}.plrow b{flex:1 1 140px}.plrow button{min-height:40px}
+.hint{transition:opacity .4s}.hint.fade{opacity:0}
+.set h3{font-size:17px;margin:10px 0 6px}.set h3:first-child{margin-top:0}.chips button{min-height:40px;padding:0 12px;font-size:15px}
+.stb button{pointer-events:auto;background:#000c;min-height:40px;font-size:13px;padding:0 9px}
+.hint{position:absolute;left:8px;right:8px;bottom:8px;background:#000d;border:1px solid var(--g2);padding:6px 10px;border-radius:4px;font-size:14px;pointer-events:none;text-align:center}
+.hint.go{border-color:var(--g);color:var(--g);font-weight:600}
+.sheet{position:relative;background:#020604;border-bottom:2px solid var(--g);padding:12px max(4vw,14px) 14px;display:none}
+.stage.half{height:42vh}.stage.half .hint{display:none}
+.sheet.show{display:block}
+.sheet h3{font-size:22px;color:var(--g)}
+.sheet .x{position:absolute;right:8px;top:8px;min-height:40px}
+.add{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;margin:6px 0 10px}
+.add button{font-size:14px;padding:4px 6px;min-height:48px;line-height:1.2}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pad{padding:14px max(4vw,14px) 30px}
+.tip li b{color:var(--g)}
+.lnrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--g3);padding:8px 0}.lnrow>b{flex:1 1 140px}.lnrow button{min-height:40px;padding:0 10px}.lnrow strong{font-family:'Chakra Petch';color:var(--g);min-width:52px;text-align:center;white-space:nowrap}
+#lnOut li{margin:10px 0}#lnOut li b{color:var(--g)}
+</style>
+<section class="panel" id="p2">
+<div class="stage" id="stage">
+<div class="stb"><button id="bRoute">✎ Ruta</button><button id="bUndo" aria-label="Deshacer">↶</button><button id="bRedo" aria-label="Rehacer">↷</button><button id="bRide" class="pri">▶ Ver bajar</button><button id="bMore" aria-expanded="false">Más ▾</button></div>
+<div class="more" id="more">
+<button id="bCam">Ver desde arriba</button><button id="bLbl">Ocultar etiquetas</button>
+<p class="mut" style="margin:6px 0 0">Borrar</p><button id="clrRoute">Borrar solo la ruta</button><button id="bClear">Quitar todo</button><button id="bAll">Deshacer todos los cambios</button><button id="bSample">Volver al plano de ejemplo</button>
+</div>
+<div class="hint" id="hint">Toca el suelo para añadir. Toca un salto o un árbol para ver su ficha.</div>
+</div>
+<div class="sheet" id="sheet"></div>
+<div class="ptabs" id="ptabs"><button data-t="rec" class="on">Recorrido</button><button data-t="aju">Ajustes</button><button data-t="cre">Crear línea</button><button data-t="baj">Bajada</button><button data-t="obr">Obra</button><button data-t="pla">Mis planos</button></div>
+<div class="pad wrap">
+<div class="pt" data-t="rec">
+<div class="box"><h3 style="font-size:22px">Tu recorrido</h3><div id="sum"></div><p class="mut" id="mapNote" style="margin:6px 0 0">Esto es un plano de ejemplo. Puedes crear el tuyo en «Crear línea» o guardarlo en «Mis planos».</p></div>
+<div class="box"><h3 style="font-size:22px">¿Qué quieres mejorar?</h3><div class="seg chips" id="goal" style="margin:8px 0"></div><div id="adv" class="tip"></div></div>
+</div>
+<div class="pt set" data-t="aju" hidden>
+<div class="box"><h3>Cuesta <span class="mut">(la flecha del suelo marca hacia dónde baja)</span></h3><div class="seg chips" id="mP"></div><h3>Velocidad al empezar</h3><div class="seg chips" id="mV0"></div><h3>Tu nivel</h3><div class="seg chips" id="mN"></div><h3>Medidas de los saltos</h3><div class="seg chips" id="mFit"></div></div>
+<div class="box"><h3>Tamaño del plano</h3><div class="stp" id="szW"></div><div class="stp" id="szD"></div><div class="seg chips" id="sizes" style="margin-top:8px"></div></div>
+<div class="box"><h3>Aspecto</h3><div class="seg chips" id="styles"></div><h3>Calidad gráfica</h3><div class="seg chips" id="qual"><button data-v="alta">Alta</button><button data-v="baja">Baja (móviles lentos)</button></div></div>
+</div>
+<div class="pt set" data-t="cre" hidden>
+<div class="box"><h3 style="font-size:22px">Créame una línea</h3><p class="mut" style="margin:0 0 8px">Elige qué quieres y la monto sola con la cuesta, el tamaño y el nivel de «Ajustes». Pulsa otra vez para ver otra.</p><div class="seg chips" id="gen"></div></div>
+</div>
+<div class="pt set" data-t="baj" hidden>
+<div class="box"><h3>Truco en los saltos</h3><div class="seg chips" id="rtTrick"></div><h3>Cámara</h3><div class="seg chips" id="rtCam"><button data-k="cam" data-v="detras">Detrás</button><button data-k="cam" data-v="lado">Lateral</button><button data-k="cam" data-v="casco">Casco</button></div><h3>Velocidad</h3><div class="seg chips" id="rtSlow"><button data-k="slow" data-v="1">Normal</button><button data-k="slow" data-v="0.4">Cámara lenta</button></div></div>
+<div class="box"><h3>Color de la bici</h3><div class="seg chips" id="cBike"></div><h3>Color del casco</h3><div class="seg chips" id="cHelm"></div><button class="pri" id="bRide2" style="margin-top:12px">▶ Ver bajar</button></div>
+</div>
+<div class="pt" data-t="obr" hidden><div class="box"><h3 style="font-size:22px">Presupuesto y obra</h3><div id="budget"></div></div></div>
+<div class="pt set" data-t="pla" hidden>
+<div class="box"><h3>Guardar este plano</h3><div class="row"><input id="plName" placeholder="Nombre, por ejemplo Pinar" maxlength="40" style="flex:1 1 180px"><button class="pri" id="plSave">Guardar</button></div><p class="mut" id="plMsg" style="margin:6px 0 0"></p>
+<h3>Mis planos</h3><div id="plList"></div><button id="plNew" style="margin-top:8px">Empezar un plano vacío</button></div>
+<div class="box"><h3>Compartir con un amigo</h3><p class="mut" style="margin:0 0 8px">Copia el código y mándaselo por WhatsApp. Tu amigo lo pega aquí y le sale tu plano.</p><button id="shCopy">Copiar código de este plano</button><textarea id="shBox" rows="3" placeholder="Pega aquí el código que te han pasado" style="margin-top:8px"></textarea><button id="shLoad" style="margin-top:8px">Cargar código pegado</button><p class="mut" id="shMsg" style="margin:6px 0 0"></p></div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="p3">
+<div class="wrap">
+<div class="box" id="ana">
+<h2 style="font-size:28px;color:var(--g)">Analiza tu línea</h2>
+<p class="mut" style="margin:4px 0 10px">Pon lo que tiene tu línea en orden y los metros entre cada cosa. Elige qué quieres y te digo qué cambiar.</p>
+<h3 style="font-size:20px">¿Qué quieres?</h3><div class="seg chips" id="lnGoal" style="margin:8px 0 14px"></div>
+<h3 style="font-size:20px">Tu línea, de arriba abajo</h3><div id="lnList" style="margin:6px 0"></div>
+<p class="mut" style="margin:10px 0 4px">Toca para añadir al final:</p><div class="add" id="lnAdd"></div>
+<div class="two set" style="margin-top:10px"><div><h3>Cuesta</h3><div class="seg chips" id="lnP"></div><h3>Velocidad al empezar</h3><div class="seg chips" id="lnV"></div></div><div><h3>Tu nivel</h3><div class="seg chips" id="lnN"></div></div></div>
+<div class="row" style="margin-top:12px"><button id="ln3d">Copiar mi línea del plano 3D</button><button id="lnClear">Quitar todo</button></div>
+</div>
+<div class="box" id="lnOut"></div>
+<h2 style="font-size:28px">Cómo hacer una buena línea</h2>
+<div class="box" style="padding:8px"><svg id="lineSvg" class="lam" viewBox="0 0 640 260"></svg><p class="mut" style="margin:4px 6px">Ejemplo de línea vista desde arriba: coges velocidad, saltas, giras en el peralte y vuelves a saltar.</p></div>
+<div id="lines"></div>
+</div>
+</section>
+<style>
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.dent{border-bottom:1px solid var(--g3);padding:10px 0;display:grid;gap:4px}.dent .row{justify-content:space-between}
+.dent img{max-width:220px;border-radius:4px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:8px}.bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;font-size:12px;color:var(--mut)}.bars i{display:block;width:100%;background:var(--g);border-radius:3px 3px 0 0;min-height:2px}
+</style>
+<section class="panel" id="p4">
+<div class="wrap set">
+<div><h2 style="font-size:28px">Diario de sesiones</h2><p class="mut" style="margin:4px 0 0">Apunta lo que saltas cada día y mira cómo mejoras. Se guarda en este móvil.</p></div>
+<div class="box" id="dForm">
+<h3>¿Dónde?</h3><input id="dSitio" placeholder="Pinar, bike park, mi línea..." maxlength="40">
+<h3>¿Qué saltaste?</h3><div class="seg chips" id="dTipo"></div>
+<div class="stp" id="dVel"></div><div class="stp" id="dInt"></div><div class="stp" id="dOk"></div>
+<h3>¿Qué tal?</h3><div class="seg chips" id="dFeel"></div>
+<h3>Notas</h3><textarea id="dNota" rows="2" placeholder="Qué te salió bien, qué cambiar..."></textarea>
+<div class="row" style="margin-top:10px"><label class="file">Añadir foto<input type="file" id="dFoto" accept="image/*"></label><span class="mut" id="dFotoMsg"></span></div>
+<button class="pri" id="dSave" style="margin-top:12px;width:100%">Guardar en el diario</button><p class="mut" id="dMsg" style="margin:6px 0 0"></p>
+</div>
+<div class="box" id="dStats"></div>
+<div class="box"><h3 style="font-size:22px">Historial</h3><div id="dList"></div></div>
+</div>
+</section>
+</main>
+
+<nav class="bar">
+<button class="on" data-p="0"><svg viewBox="0 0 26 26"><path d="M2 20h5q5 0 7-8h1v8h2l4-6 3 6"/></svg>Saltos</button>
+<button data-p="1"><svg viewBox="0 0 26 26"><path d="M5 21l3-9 10-8 3 3-8 10z M8 12l6 6"/></svg>Mi salto</button>
+<button data-p="2"><svg viewBox="0 0 26 26"><path d="M13 3l10 5-10 5-10-5z M3 13l10 5 10-5 M3 18l10 5 10-5"/></svg>Plano 3D</button>
+<button data-p="3"><svg viewBox="0 0 26 26"><path d="M3 22c4-10 8 0 11-8s6-6 9-11"/><circle cx="3" cy="22" r="1.5"/><circle cx="23" cy="3" r="1.5"/></svg>Líneas</button>
+<button data-p="4"><svg viewBox="0 0 26 26"><rect x="5" y="3" width="16" height="20" rx="2"/><path d="M9 3v20 M12 9h6 M12 13h6"/></svg>Diario</button>
+</nav>
+
+<script>
+{
+const G=9.81,R2D=180/Math.PI,D2R=Math.PI/180,$=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const f1=n=>(Math.round(n*10)/10).toFixed(1).replace('.',',');
+const LV=['Principiante','Medio','Avanzado'];
+const LEVELS={Principiante:{k:0.7,da:-5,kv:0.85},Medio:{k:1,da:0,kv:1},Avanzado:{k:1.25,da:4,kv:1.12}};
+
+/* ---------- Datos: versiones de saltos ---------- */
+const MAT_T=['Tierra con algo de arcilla','Pala, pico o azada, carretilla','Pisón (o un tronco con asas)','Regadera o mochila de agua','Estacas, cuerda y metro'];
+const MAT_M=['Madera tratada autoclave para exterior (clase 4)','Tornillos de acero inoxidable','Sierra, taladro y escuadra','Pintura antideslizante o malla para que no resbale'];
+const V=[
+{id:'mesa-tierra',fam:'mesa',n:'Mesa de tierra',mat:'tierra',lv:'Para empezar',base:{v:25,a:25,h:1,d:0,deck:1},
+ds:'Despegue, mesa plana y recepción. Si te quedas corto caes en la mesa y no pasa nada. El mejor salto para aprender.',
+steps:['Marca con estacas el inicio de la rampa, el labio, el final de la mesa y el final de la recepción.','Quita la capa de hierba y tierra negra de toda la zona y guárdala aparte.','Levanta primero la mesa y la recepción: un núcleo de tierra con piedras, bien pisado.','Sube el labio en capas de 10 a 15 cm. Cada capa: echas tierra, mojas, pisas y compactas.','Dale forma de curva al labio con la pala: tiene que subir suave y acabar sin escalón.','Alisa la mesa y la recepción golpeando con la pala plana.','Riega por encima, deja secar 1 o 2 días y prueba primero rodando.'],
+tips:['La mesa, al menos 1,5 m de ancho.','La recepción, más larga de lo que crees: te salva si vas pasado.','Haz una mesa corta al principio; alargarla luego es fácil.'],
+err:['Labio recto como un tablón: te lanza hacia atrás.','Mesa con un hoyo en medio.','Recepción que acaba en llano de golpe.']},
+{id:'mesa-madera',fam:'mesa',n:'Mesa con labio de madera',mat:'madera',lv:'Para empezar',base:{v:25,a:25,h:1,d:0,deck:1},
+ds:'El labio es de madera: la curva sale perfecta y aguanta la lluvia. La mesa y la recepción son de tierra.',
+steps:['Dibuja la curva del labio en dos tableros y córtalos iguales: son las costillas.','Une las costillas con travesaños cada 40 cm.','Atornilla listones de 2 a 3 cm de grueso por encima, con 1 cm entre ellos para que escurra el agua.','Entierra la base del labio unos 10 cm para que no se mueva.','Rellena detrás del labio con tierra compactada hasta hacer la mesa.','Haz la recepción de tierra en capas, como en la mesa de tierra.','Pinta los listones con pintura antideslizante.'],
+tips:['El paso de madera a tierra, sin escalón.','Revisa los tornillos cada mes.','Tapa el labio con una lona si no lo usas en invierno.'],
+err:['Tablas lisas que resbalan mojadas.','Labio suelto que se mueve al pisar.']},
+{id:'doble-tierra',fam:'doble',n:'Doble de tierra',mat:'tierra',lv:'Medio',base:{v:28,a:30,h:1.2,d:0,deck:0},
+ds:'Despegue y recepción separados por un hueco. Más bonito de saltar, pero si te quedas corto caes en el hueco.',
+steps:['Constrúyelo primero como una mesa, con las mismas medidas.','Haz la recepción ancha (1,5 a 2 m) y bien compactada.','Cuando lo saltes siempre pasado, vacía el centro poco a poco.','Deja la cara de delante de la recepción en pendiente, nunca vertical.','Usa la tierra que sacas del hueco para alargar la recepción.'],
+tips:['Pon una señal con la velocidad mínima.','Que se vea la recepción desde el labio.','Primero sáltalo con alguien mirando.'],
+err:['Hacer el hueco desde el primer día.','Recepción estrecha.']},
+{id:'stepup',fam:'stepup',n:'Step-up',mat:'tierra',lv:'Medio',base:{v:28,a:35,h:1,d:0.8,deck:0},
+ds:'Aterrizas más alto de donde saltas. El aterrizaje es muy suave. Ideal en zonas de subida.',
+steps:['Busca un sitio donde el terreno suba o haz una plataforma alta de tierra.','Haz la recepción primero: alta, ancha y con la parte de arriba redondeada.','Levanta el labio más empinado que en una mesa.','Rellena la cara delantera de la recepción en pendiente suave.','Compacta todo en capas y riega.'],
+tips:['Necesita más velocidad que una mesa.','Si vas lento chocas con la cara delantera: hazla tendida.'],err:['Recepción con borde vivo.','Labio poco empinado.']},
+{id:'stepdown',fam:'stepdown',n:'Step-down',mat:'tierra',lv:'Medio',base:{v:22,a:20,h:1.2,d:-0.6,deck:0},
+ds:'Aterrizas más bajo de donde saltas. Vuelas lejos con poca velocidad. Aprovecha bajadas del terreno.',
+steps:['Aprovecha un escalón o bajada natural.','Haz el labio arriba, suave y poco empinado.','La recepción, larga y con pendiente fuerte.','Que la recepción termine en una zona plana larga para frenar.','Compacta en capas y riega.'],
+tips:['Cuanto más baja la recepción, más larga tiene que ser.','Perfecto para ganar aire sin ir rápido.'],err:['Recepción corta: impacto muy duro.']},
+{id:'drop-tierra',fam:'drop',n:'Drop de tierra',mat:'tierra',lv:'Para empezar',base:{v:15,a:3,h:1.2,d:-0.7,plat:1},
+ds:'Una plataforma de tierra que acaba en un borde y caes a una rampa. Aprendes a soltar la bici.',
+steps:['Busca un desnivel natural o haz una plataforma alta de tierra muy compactada.','Haz el borde firme: pon piedras grandes enterradas en el filo.','Haz la rampa de recepción debajo, con pendiente, nunca en llano.','Compacta la plataforma en capas finas, es lo que más se gasta.','Riega el borde a menudo para que no se desmorone.'],
+tips:['Empieza con 50 a 60 cm de altura.','Llega con algo de velocidad, no parado.'],err:['Caer en llano.','Borde blando que se rompe.']},
+{id:'drop-madera',fam:'drop',n:'Drop de madera',mat:'madera',lv:'Para empezar',base:{v:15,a:3,h:1.2,d:-0.7,plat:1},
+ds:'Plataforma de madera sobre postes. Muy duradera y el borde siempre está perfecto.',
+steps:['Clava 4 postes de 9x9 cm, enterrados 50 cm (con hormigón rápido si el suelo es blando).','Atornilla vigas entre los postes a la altura que quieras.','Pon tablas por encima, con 1 cm de separación.','Haz una rampa de entrada de tablas o de tierra.','Pon cruces de madera entre los postes para que no se mueva.','Haz la rampa de recepción de tierra delante.'],
+tips:['La plataforma, mínimo 1 m de ancho.','Redondea el borde de la última tabla.','Revisa que no haya tablas rotas antes de saltar.'],err:['Postes poco enterrados.','Sin recepción.']},
+{id:'drop-roca',fam:'drop',n:'Drop de roca',mat:'roca',lv:'Medio',base:{v:15,a:3,h:1,d:-0.6,plat:1},
+ds:'Aprovecha una roca natural. No hay que construir el drop, solo preparar la entrada y la recepción.',
+steps:['Busca una roca firme, que no se mueva.','Limpia el borde de piedras sueltas y raíces.','Haz la entrada recta y despejada hasta el borde.','Construye la rampa de recepción con tierra y piedras.','Quita piedras y tocones de toda la zona de caída.'],
+tips:['Nunca muevas rocas grandes sin ayuda.','Mira bien si la roca resbala cuando está mojada.'],err:['Recepción con piedras sueltas.']},
+{id:'hip',fam:'hip',n:'Hip',mat:'tierra',lv:'Avanzado',base:{v:24,a:28,h:1,d:0,deck:1},
+ds:'Saltas recto y aterrizas girado, de 30 a 90 grados. Muy útil para cambiar de dirección en una curva.',
+steps:['Marca la dirección de salida y la de llegada con cuerda.','Haz el labio mirando a la salida.','Construye la recepción girada hacia el lado de la curva.','Une labio y recepción con una mesa en forma de esquina.','Compacta en capas y riega.'],
+tips:['Empieza con un giro de 30 grados.','Recepción muy ancha.'],err:['Girar la recepción hacia el lado contrario.']},
+{id:'kicker-tierra',fam:'kicker',n:'Kicker de tierra',mat:'tierra',lv:'Para empezar',base:{v:22,a:28,h:0.6,d:-0.4,deck:0},
+ds:'Rampa corta para volar hacia una bajada natural. Se hace en una tarde con poca tierra.',
+steps:['Busca una bajada natural que sirva de recepción.','Levanta una rampa corta antes de la bajada.','Que la curva sea suave hasta el final.','Compacta y riega.'],
+tips:['Muy poca tierra.','Ideal para practicar.'],err:['Final demasiado vertical: te patea la rueda de atrás.']},
+{id:'kicker-madera',fam:'kicker',n:'Kicker de madera',mat:'madera',lv:'Para empezar',base:{v:22,a:28,h:0.6,d:-0.4,deck:0},
+ds:'Rampa de madera que puedes mover. Para entrenar o para probar dónde poner un salto de tierra.',
+steps:['Corta dos costillas con la curva de la rampa.','Une con travesaños y pon listones por encima.','Pon una chapa fina en la entrada para que no haya escalón.','Colócalo delante de una bajada o de una recepción.'],
+tips:['Sujétalo con estacas para que no se mueva.','Ojo con el suelo mojado debajo.'],err:['Usarlo sin recepción.']},
+{id:'rodillos',fam:'rodillos',n:'Rodillos',mat:'tierra',lv:'Para empezar',base:{v:18,a:15,h:0.4,d:0,deck:1},
+ds:'Lomas seguidas para bombear y ganar velocidad sin pedalear. No se saltan, se «pumpean».',
+steps:['Marca las crestas cada 3 metros.','Haz lomas redondas de 30 a 50 cm.','Todas iguales: misma altura y misma distancia.','Compacta y alisa con la pala.'],
+tips:['Ponlos antes de un salto para llegar más rápido.','Si te sobra velocidad, sepáralos más.'],err:['Lomas en pico.','Distancias distintas.']},
+{id:'peralte-tierra',fam:'peralte',n:'Peralte',mat:'tierra',lv:'Para empezar',
+ds:'Curva inclinada como una pared. Giras sin frenar y sales con más velocidad.',
+steps:['Marca la curva con cuerda: un radio de 3 a 6 m.','Cava por dentro de la curva y echa la tierra por fuera.','Levanta la pared en capas compactadas.','Inclínala entre 30 y 50 grados.','Haz un desagüe en la parte de abajo para que no se encharque.'],
+tips:['Cuanto más rápido llegas, más alta y más inclinada.','La entrada y la salida, suaves.'],err:['Peralte plano que no sujeta.','Agua estancada en la curva.']},
+{id:'wallride',fam:'wallride',n:'Wallride de madera',mat:'madera',lv:'Avanzado',
+ds:'Pared de madera casi vertical por la que ruedas de lado. Espectacular y técnica.',
+steps:['Clava postes de 9x9 cm enterrados 60 cm con hormigón.','Atornilla vigas horizontales.','Forra con tablas horizontales.','Inclina la pared entre 70 y 80 grados.','Haz entrada y salida de tierra con transición suave.'],
+tips:['Empieza bajo, a 1,5 m.','Pintura antideslizante.'],err:['Estructura sin cruces: se tambalea.']}];
+const VBY=Object.fromEntries(V.map(v=>[v.id,v]));
+
+const GUIDE=[
+['La tierra: cuál usar','<ul><li><b>La buena:</b> tierra con arcilla y algo de arena, sin piedras grandes ni raíces. Al apretarla húmeda en el puño, hace una bola que no se deshace ni se agrieta.</li><li><b>La que no:</b> tierra negra de la superficie (se pudre y se hunde), arena sola (se deshace) y hojas o ramas.</li><li><b>Mezcla ideal:</b> 2 partes de arcilla y 1 de arena.</li><li>Si tiene piedras, úsalas abajo, en el núcleo, y deja la tierra fina para arriba.</li><li>Sácala de la zona de la línea, por ejemplo de los huecos de los dobles o del interior de los peraltes.</li></ul>'],
+['El agua','<ul><li>Cada capa se moja antes de compactar. Tiene que quedar como masa de brownie: húmeda pero sin barro.</li><li>Usa regadera o mochila pulverizadora. La manguera a chorro se lleva la tierra.</li><li>Riega labios y recepciones al atardecer en verano, así no se agrietan.</li><li>Con barro no se trabaja ni se rueda: lo estropeas.</li><li>Tapa los labios con una lona o con ramas para que no se sequen ni se mojen.</li></ul>'],
+['Aplanar y compactar','<ul><li>Capas de 10 a 15 cm. Nunca eches toda la tierra de golpe.</li><li>Cada capa: echas, mojas, pisas y golpeas con el pisón.</li><li>La forma final se da golpeando con la pala de plano («palear»).</li><li>Si alquilas una placa vibradora, ahorras horas.</li><li>Deja secar 1 o 2 días antes de saltar.</li><li>Rellena las grietas con tierra mojada y vuelve a palear.</li></ul>'],
+['Herramientas','<ul><li>Pala plana y pala de punta.</li><li>Pico o azada para cavar.</li><li>Carretilla.</li><li>Pisón (vale un tronco con dos asas).</li><li>Rastrillo.</li><li>Regadera o mochila de agua.</li><li>Metro, estacas y cuerda.</li><li>Inclinómetro (vale una app del móvil) para medir los ángulos.</li></ul>'],
+['Trucos que funcionan','<ul><li>Haz primero la recepción y después el labio.</li><li>Antes de un doble, una mesa.</li><li>Una plantilla de madera con la curva del labio te ayuda a dejarlo perfecto.</li><li>Haz el primer salto de la línea el más pequeño.</li><li>Prueba siempre rodando, luego poco a poco más rápido.</li><li>Haz fotos y mide: así puedes copiar lo que te sale bien.</li></ul>'],
+['Mantenimiento','<ul><li>Después de llover, no rodar hasta que se seque.</li><li>Rellena los agujeros de la recepción cada semana.</li><li>Repasa los labios regando y paleando.</li><li>Haz zanjas en diagonal para que el agua salga de la línea.</li></ul>'],
+['Permisos y seguridad','<ul><li>Pide permiso al dueño del terreno. En monte público, al ayuntamiento o a la Junta.</li><li>No cortes árboles ni caves en verano con riesgo de incendio.</li><li>Casco y protecciones. Nunca saltes solo algo nuevo.</li></ul>']];
+
+/* ---------- Física y medidas ---------- */
+function sim(p){
+const v=p.v/3.6,th=p.a*D2R,vx=v*Math.cos(th),vy=v*Math.sin(th);
+const K=Math.max(0.2,p.h+p.d),dh=K-p.h,disc=vy*vy-2*G*dh;
+const R=p.h/(1-Math.cos(th)),lt=p.plat?1.8:R*Math.sin(th);
+if(disc<0)return{ok:false,K,lt,dh,R,apex:vy*vy/2/G,vx,vy};
+const t=(vy+Math.sqrt(disc))/G,x=vx*t,vyl=vy-G*t,arr=Math.atan2(-vyl,vx)*R2D,land=Math.min(45,Math.max(18,arr));
+const xk=Math.max(p.deck?1.5:1,x-0.2),ll=K/Math.tan(land*D2R);
+return{ok:true,vx,vy,K,dh,t,x,xk,arr,land,ll,lt,R,apex:vy*vy/2/G};
+}
+function dims(v,lvl){const b=v.base,L=LEVELS[lvl]||LEVELS.Medio;const p={...b,id:v.fam,h:+(b.h*L.k).toFixed(1),d:+(b.d*L.k).toFixed(1),a:Math.max(b.plat?2:10,b.a+L.da),v:Math.round(b.v*L.kv)};let s=sim(p);while(!s.ok&&p.v<60){p.v++;s=sim(p)}return{p,s}}
+const EXTRA={peralte:{h:[0.8,1.2,1.6],r:[4,5,6],a:[30,40,50],v:[15,20,25],car:[25,40,60]},wallride:{h:[1.5,2,3],a:[70,75,80],l:[3,4,5],v:[18,22,26],car:[10,14,18]}};
+function volume(p,s,w){if(!s.ok)return 0;const take=p.plat?p.h*(s.lt+p.h*1.5):p.h*s.lt*0.42,mid=p.plat?s.K*s.xk:p.deck?(p.h+s.K)/2*s.xk:s.K*s.K/2,la=s.K*s.ll/2;return(take+mid+la)*w}
+function facts(v,lvl){const i=LV.indexOf(lvl);
+if(v.fam==='peralte'){const e=EXTRA.peralte;return{v:e.v[i],car:e.car[i],list:[['Alto de la pared',f1(e.h[i])+' m'],['Radio de la curva',e.r[i]+' m'],['Inclinación',e.a[i]+'°'],['Velocidad',e.v[i]+' km/h'],['Tierra',e.car[i]+' carretillas']]}}
+if(v.fam==='wallride'){const e=EXTRA.wallride;return{v:e.v[i],car:e.car[i],list:[['Alto',f1(e.h[i])+' m'],['Inclinación',e.a[i]+'°'],['Largo',e.l[i]+' m'],['Velocidad',e.v[i]+' km/h'],['Tierra (entrada y salida)',e.car[i]+' carretillas']]}}
+const {p,s}=dims(v,lvl);
+if(v.fam==='rodillos'){return{v:p.v,car:Math.round(p.h*1.4*1.5*3*4/0.06/2),list:[['Alto de cada loma',f1(p.h)+' m'],['Entre crestas',f1(2.5+i*0.5)+' m'],['Cuántas','3 a 5'],['Entra a',p.v+' km/h'],['Tierra',Math.round(p.h*1.4*1.5*3*4/0.06/2)+' carretillas']]}}
+let vol=volume(p,s,1.5);if(v.mat==='madera'&&v.fam==='drop')vol-=p.h*(s.lt+p.h*1.5)*1.5;if(v.mat==='roca')vol=s.K*s.ll/2*1.5;
+const car=Math.max(2,Math.ceil(vol/0.06));
+const list=[['Llega al labio a',p.v+' km/h'],[p.plat?'Alto del drop':'Alto del labio',f1(p.h)+' m']];
+if(!p.plat)list.push(['Ángulo del labio',p.a+'°'],['Rampa de subida',f1(s.lt)+' m']);
+list.push([p.deck?'Largo de la mesa':'Distancia a la recepción',f1(s.xk)+' m'],['Alto de la recepción',f1(s.K)+' m'],['Largo de la recepción',f1(s.ll+2)+' m'],['Largo total',f1(s.lt+s.xk+s.ll+2)+' m'],['Tierra',car+' carretillas']);
+return{v:p.v,car,list,p,s,len:s.lt+s.xk+s.ll+2}}
+function hours(v,car){return Math.max(2,Math.round(car/6+(v.mat==='madera'?5:1)))}
+
+/* ---------- Dibujo realista ---------- */
+let uid=0;
+function rnd(seed){let x=seed;return()=>((x=(x*16807)%2147483647)/2147483647)}
+function shapeParts(p,s){
+const K=s.K,land=s.ok?s.land:30,xk=s.ok?s.xk:Math.max(2,p.h*3),ll=K/Math.tan(land*D2R),T=[];
+if(p.id==='rodillos'){const pts=[];for(let i=0;i<=60;i++){const x=i/60*12;pts.push([x-6,p.h*(0.5-0.5*Math.cos(2*Math.PI*x/3))])}return{one:pts,T:pts,L:null,xk:0,K:0}}
+if(p.plat){const rp=p.h*3;T.push([-s.lt-rp,0],[-s.lt,p.h],[0,p.h],[0,0]);return{one:null,T,L:[[0,0],[0,K],[xk,K],[xk+ll,0]],xk,K,ll,rp}}
+else{T.push([-s.lt,0]);for(let i=1;i<=16;i++){const a=p.a*D2R*i/16;T.push([-s.lt+s.R*Math.sin(a),s.R*(1-Math.cos(a))])}}
+if(p.deck){const one=[...T,[xk,K],[xk+ll,0]];return{one,T,L:null,xk,K,ll}}
+if(!p.plat)T.push([0.3,0]);const gs=Math.max(0.6,xk-K*0.9);return{one:null,T,L:[[gs,0],[xk,K],[xk+ll,0]],xk,K,ll}}
+function bikeSVG(x,y,ang,sc=1){return`<g transform="translate(${x.toFixed(2)} ${(-y).toFixed(2)}) rotate(${(-ang).toFixed(1)}) scale(${sc})" fill="none" stroke="#050806" stroke-width="0.07" stroke-linecap="round">
+<circle cx="-0.55" cy="0" r="0.36"/><circle cx="0.55" cy="0" r="0.36"/><path d="M-0.55 0 L-0.1 -0.05 L0.35 -0.5 L0.55 0 M-0.1 -0.05 L-0.2 -0.5 M0.35 -0.5 L0.3 -0.62"/>
+<path d="M-0.2 -0.55 L0.05 -1.05 L0.32 -0.62 M0.05 -1.05 L-0.25 -0.55" stroke-width="0.12"/><circle cx="0.1" cy="-1.25" r="0.15" fill="#050806"/></g>`}
+function draw(v,opt={}){
+const id='d'+(uid++),lvl=opt.lvl||'Medio',W=opt.w||1;
+const sky=`<linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a26"/><stop offset=".7" stop-color="#23423a"/><stop offset="1" stop-color="#4b5a3a"/></linearGradient>
+<linearGradient id="${id}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b07c4c"/><stop offset="1" stop-color="#5e3b22"/></linearGradient>
+<linearGradient id="${id}w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b98a52"/><stop offset="1" stop-color="#8a5f33"/></linearGradient>
+<linearGradient id="${id}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a9a92"/><stop offset="1" stop-color="#55554f"/></linearGradient>`;
+const r=rnd(v.id.length*977+7);
+let x0,x1,top,body='';
+const grass=(a,b)=>{let g='';for(let x=a;x<b;x+=0.35+r()*0.4){const h=0.12+r()*0.18;g+=`M${x.toFixed(2)} 0 l${(-0.06).toFixed(2)} ${(-h).toFixed(2)} M${(x+0.05).toFixed(2)} 0 l0.07 ${(-h*0.8).toFixed(2)} `}return`<path d="${g}" stroke="#6f9a45" stroke-width="0.04" fill="none"/>`};
+const dirt=pts=>{const d='M'+pts.map(q=>q[0].toFixed(2)+' '+(-q[1]).toFixed(2)).join(' L')+'Z';let st='';const xs=pts.map(q=>q[0]),a=Math.min(...xs),b=Math.max(...xs);for(let i=0;i<14;i++){const x=a+r()*(b-a),y=-r()*0.5;st+=`<ellipse cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" rx="${(0.05+r()*0.07).toFixed(2)}" ry="0.04" fill="#3e2716" opacity=".7"/>`}
+const topLine='M'+pts.filter(q=>q[1]>0.02).map(q=>q[0].toFixed(2)+' '+(-q[1]).toFixed(2)).join(' L');
+const cid=id+'c'+(uid++);return`<clipPath id="${cid}"><path d="${d}"/></clipPath><path d="${d}" fill="url(#${id}d)"/><g clip-path="url(#${cid})">${st}</g><path d="${topLine}" fill="none" stroke="#d6a878" stroke-width="0.06" stroke-linejoin="round"/>`};
+if(v.fam==='peralte'){x0=-6;x1=6;top=3.4;
+body=`<path d="M-5.2 0 Q0 -5.2 5.2 0 L3.6 0 Q0 -2.2 -3.6 0Z" fill="url(#${id}d)"/><path d="M-5.2 0 Q0 -5.2 5.2 0" fill="none" stroke="#d6a878" stroke-width="0.07"/>
+<path d="M-4.4 0 Q0 -3.7 4.4 0" fill="none" stroke="#e8d3b0" stroke-width="0.05" stroke-dasharray="0.25 0.18"/>${bikeSVG(-2.2,1.7,30,1)}${grass(-6,-5.2)}${grass(5.2,6)}`}
+else if(v.fam==='wallride'){x0=-4;x1=5;top=3.4;let pl='';for(let y=0.3;y<2.6;y+=0.3)pl+=`<line x1="0" x2="0.62" y1="${-y}" y2="${-y-0.1}" stroke="#6b4626" stroke-width="0.03"/>`;
+body=`<path d="M-3 0 Q-0.3 0 0 -0.4 L0 0Z" fill="url(#${id}d)"/><path d="M0 0 L0.15 -2.7 L0.75 -2.7 L0.6 0Z" fill="url(#${id}w)" stroke="#5a3a1e" stroke-width="0.05"/>${pl}
+<rect x="0.7" y="-2.4" width="0.12" height="2.4" fill="#5a3a1e"/>${bikeSVG(-0.35,1.6,78,1)}${grass(-4,-3)}${grass(1,5)}`}
+else{const {p,s}=dims(v,lvl),P=shapeParts(p,s);
+const all=(P.one||[...P.T,...(P.L||[])]);x0=Math.min(...all.map(q=>q[0]))-(opt.dims?2.2:1.2);x1=Math.max(...all.map(q=>q[0]))+1.5;
+const parts=[];
+if(v.mat==='madera'&&p.plat){let pl='';for(let x=-s.lt;x<0;x+=0.6)pl+=`<rect x="${x+0.1}" y="${-p.h}" width="0.12" height="${p.h}" fill="#6b4626"/>`;
+body+=`${pl}<path d="M${-s.lt+0.1} ${-p.h+0.15} L${-0.3} -0.05 M${-s.lt+0.7} -0.05 L-0.2 ${-p.h+0.2}" stroke="#7a522c" stroke-width="0.07"/><rect x="${-s.lt-0.15}" y="${-p.h-0.12}" width="${s.lt+0.2}" height="0.14" fill="url(#${id}w)" stroke="#5a3a1e" stroke-width="0.03"/>
+<path d="M${-s.lt-0.15} ${-p.h} L${-s.lt-p.h*3} 0" stroke="#8a5f33" stroke-width="0.14"/><path d="M${-s.lt-p.h*1.5} ${-p.h/2} L${-s.lt-p.h*1.5} 0" stroke="#6b4626" stroke-width="0.1"/>`}
+else if(v.mat==='roca'&&p.plat){body+=`<path d="M${-s.lt-0.4} 0 L${-s.lt-0.2} ${-p.h*0.7} L${-s.lt+0.4} ${-p.h} L-0.3 ${-p.h*1.04} L0 ${-p.h*0.85} L0.15 ${-p.h*0.3} L0.05 0Z" fill="url(#${id}r)" stroke="#3e3e3a" stroke-width="0.04"/><path d="M${-s.lt+0.4} ${-p.h} L-0.3 ${-p.h*1.04}" stroke="#c8c8c0" stroke-width="0.05"/>`}
+else if(P.one)parts.push(P.one);else parts.push(P.T);
+if(P.L)parts.push(P.L);
+body+=parts.map(dirt).join('');
+if(v.mat==='madera'&&!p.plat){const lip=P.T.filter(q=>q[0]<=0);let ribs='';for(let i=1;i<lip.length;i+=2)ribs+=`<line x1="${lip[i][0].toFixed(2)}" x2="${lip[i][0].toFixed(2)}" y1="0" y2="${(-lip[i][1]).toFixed(2)}" stroke="#6b4626" stroke-width="0.03"/>`;
+body+=`<path d="M${lip.map(q=>q[0].toFixed(2)+' '+(-q[1]).toFixed(2)).join(' L')} L0 0Z" fill="url(#${id}w)" stroke="#5a3a1e" stroke-width="0.04"/>${ribs}`}
+body+=grass(x0,all[0][0])+grass(all[all.length-1][0],x1);
+if(!P.one&&P.L)body+=grass(p.plat?0.1:0.3,P.L[0][0]);
+if(s.ok&&p.id!=='rodillos'){let q=[],ap=null;for(let i=0;i<=70;i++){const t=s.t*1.1*i/70,x=s.vx*t,y=p.h+s.vy*t-G*t*t/2;q.push([x,y]);if(!ap&&s.vy-G*t<=0)ap=[x,y,0];if(i>5&&x>s.xk&&y<=s.K-(x-s.xk)*Math.tan(s.land*D2R))break}
+if(!ap)ap=[s.vx*0.05,p.h,p.a];
+body+=`<path d="M${q.map(a=>a[0].toFixed(2)+' '+(-a[1]+0.36).toFixed(2)).join(' L')}" fill="none" stroke="#e8f5ec" stroke-width="0.04" stroke-dasharray="0.2 0.16" opacity=".75"/>`;
+if(opt.rider!==false)body+=bikeSVG(ap[0],ap[1]+0.36,p.plat?-8:4,1);
+top=Math.max(ap[1]+1.7,s.K+0.8)}
+else{top=p.h+1.9;if(opt.rider!==false&&p.id==='rodillos')body+=bikeSVG(-4.5,p.h*0.6+0.36,12,1)}
+if(opt.dims&&p.id!=='rodillos'){const fs=0.32;body+=`<g font-family="Barlow" font-size="${fs}" fill="#fff"><line x1="${-s.lt-0.6}" x2="${-s.lt-0.6}" y1="0" y2="${-p.h}" stroke="#fff" stroke-width="0.03"/><text x="${-s.lt-0.7}" y="${-p.h/2}" text-anchor="end">${f1(p.h)} m</text>
+<line x1="0" x2="${P.xk}" y1="0.4" y2="0.4" stroke="#fff" stroke-width="0.03"/><text x="${P.xk/2}" y="0.85" text-anchor="middle">${f1(P.xk)} m</text></g>`}}
+const w=x1-x0,h=top+1.1,ar=opt.ar;let vx0=x0,vw=w,vy=-top,vh=h;
+if(ar){if(w/h<ar){vw=h*ar;vx0=x0-(vw-w)/2}else{vh=w/ar;vy=-top-(vh-h)}}
+let hills;const hy=-top*0.25;hills=`<path d="M${vx0} ${hy} Q${vx0+vw*0.25} ${hy-top*0.35} ${vx0+vw*0.5} ${hy} T${vx0+vw} ${hy-top*0.1} L${vx0+vw} 0 L${vx0} 0Z" fill="#14281e"/>`;
+let trees='';for(let i=0;i<5;i++){const x=vx0+r()*vw,hh=1.6+r()*1.8;trees+=`<path d="M${(x-hh*0.28).toFixed(2)} ${(hy+0.2).toFixed(2)} L${x.toFixed(2)} ${(hy-hh).toFixed(2)} L${(x+hh*0.28).toFixed(2)} ${(hy+0.2).toFixed(2)}Z" fill="#0d1f16"/>`}
+return`<svg class="lam" viewBox="${vx0.toFixed(2)} ${vy.toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Dibujo de ${esc(v.n)}"><defs>${sky}</defs>
+<rect x="${vx0}" y="${vy}" width="${vw}" height="${vh}" fill="url(#${id}s)"/>${hills}${trees}<rect x="${vx0}" y="0" width="${vw}" height="${vh}" fill="#3a2a1a"/><rect x="${vx0}" y="0" width="${vw}" height="0.12" fill="#4f6b32"/>${body}</svg>`}
+window.SALTOS={V,VBY,LV,LEVELS,sim,volume,dims,facts,shapeParts,esc,f1,store,G,draw,open:null};
+
+/* ---------- Navegación ---------- */
+const navB=[...document.querySelectorAll('nav.bar button')];
+function show(i){document.querySelectorAll('.panel').forEach((p,j)=>p.classList.toggle('show',j===i));navB.forEach((b,j)=>b.classList.toggle('on',j===i));store.set('saltos-tab',i);if(i===2)window.dispatchEvent(new Event('plano-open'))}
+navB.forEach(b=>b.onclick=()=>show(+b.dataset.p));
+
+/* ---------- Saltos: guía + fichas ---------- */
+$('#guide').innerHTML=GUIDE.map((g,i)=>`<details${i===0?' open':''}><summary>${g[0]}</summary>${g[1]}</details>`).join('');
+$('#cards').innerHTML=V.map(v=>`<button data-v="${v.id}">${draw(v,{ar:2.2,rider:false})}<span class="cap"><b>${v.n}</b><span class="tag">${v.lv}</span> <span class="tag">${v.mat==='madera'?'Madera':v.mat==='roca'?'Roca':'Tierra'}</span></span></button>`).join('');
+$('#cards').onclick=e=>{const b=e.target.closest('button');if(b)openV(b.dataset.v)};
+let dlvl=store.get('saltos-nivel','Medio');
+function openV(id,lvl){const v=VBY[id];if(!v)return;if(lvl)dlvl=lvl;show(0);
+const F=facts(v,dlvl),hrs=hours(v,F.car);
+const mats=[...MAT_T,...(v.mat==='madera'?MAT_M:[])];
+$('#det').innerHTML=`<button id="back" style="justify-self:start">Volver a todos los saltos</button>
+<div class="box" style="padding:0;overflow:hidden">${draw(v,{lvl:dlvl,dims:true,ar:2})}</div>
+<div><h2 style="font-size:32px;color:var(--g)">${v.n}</h2><p style="margin:6px 0 0">${v.ds}</p><p class="mut" style="margin:4px 0 0">${v.lv}. Unas ${hrs} horas de trabajo una persona, ${F.car} carretillas de tierra.</p></div>
+<div class="box"><h3 style="font-size:22px">Medidas para tu nivel</h3><div class="seg" id="dl" style="margin:8px 0 12px">${LV.map(l=>`<button data-l="${l}" class="${l===dlvl?'on':''}">${l}</button>`).join('')}</div>
+<div class="facts">${F.list.map(x=>`<div><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('')}</div>
+<p class="mut" style="margin:8px 0 0">Medidas orientativas para 1,5 m de ancho. En la realidad dale 1 a 3 km/h más.</p></div>
+<div class="box"><h3 style="font-size:22px">Paso a paso</h3><ol>${v.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+<div class="two"><div class="box"><h3 style="font-size:22px">Lo que necesitas</h3><ul>${mats.map(m=>`<li>${m}</li>`).join('')}</ul></div>
+<div class="box"><h3 style="font-size:22px">Tierra, agua y compactado</h3><ul><li>Tierra con arcilla, sin raíces ni tierra negra.</li><li>Capas de 10 a 15 cm: mojas, pisas y golpeas con el pisón.</li><li>Húmeda como masa de brownie, nunca con barro.</li><li>Acabado con la pala de plano y 1 o 2 días de secado.</li></ul></div></div>
+<div class="two"><div class="box"><h3 style="font-size:22px">Consejos</h3><ul>${v.tips.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+<div class="box"><h3 style="font-size:22px">Errores típicos</h3><ul>${v.err.map(s=>`<li>${s}</li>`).join('')}</ul></div></div>
+${v.base?calcHTML():''}`;
+$('#cat').hidden=true;$('#det').hidden=false;$('#p0').scrollTop=0;
+$('#back').onclick=()=>{$('#det').hidden=true;$('#cat').hidden=false};
+$('#dl').onclick=e=>{const b=e.target.closest('button');if(b){dlvl=b.dataset.l;store.set('saltos-nivel',dlvl);openV(id)}};
+if(v.base)initCalc(v)}
+window.SALTOS.open=openV;
+function calcHTML(){return`<details><summary>Calculadora para afinar (opcional)</summary><p class="mut">Mueve los valores y mira cuánto vuelas.</p>
+<label class="sl"><div>Velocidad en el labio <b id="oV"></b></div><input type="range" id="iV" min="8" max="50" step="1"></label>
+<label class="sl"><div>Ángulo del labio <b id="oA"></b></div><input type="range" id="iA" min="2" max="45" step="1"></label>
+<label class="sl"><div>Alto del labio <b id="oH"></b></div><input type="range" id="iH" min="0.3" max="2.5" step="0.1"></label>
+<div id="cOut"></div></details>`}
+function initCalc(v){const P={...dims(v,dlvl).p};const upd=()=>{$('#oV').textContent=P.v+' km/h';$('#oA').textContent=P.a+'°';$('#oH').textContent=f1(P.h)+' m';const s=sim(P);
+$('#cOut').innerHTML=s.ok?`<div class="facts"><div><span>Vuelas</span><strong>${f1(s.x)} m</strong></div><div><span>En el aire</span><strong>${f1(s.t)} s</strong></div><div><span>Subes sobre el labio</span><strong>${f1(s.apex)} m</strong></div><div><span>Caes a</span><strong>${Math.round(s.arr)}°</strong></div></div>${s.arr>45?'<p class="warn">Caes muy vertical: impacto fuerte.</p>':''}`:'<p class="warn">Así no llegas a la recepción.</p>'};
+[['iV','v'],['iA','a'],['iH','h']].forEach(([i,k])=>{const el=$('#'+i);el.value=P[k];el.oninput=()=>{P[k]=+el.value;upd()}});upd()}
+
+/* ---------- Mi salto: asistente de 4 preguntas ---------- */
+const SITE=[['Llano','Sin bajada',0],['Bajada suave','Se nota un poco',6],['Bajada fuerte','Cuesta clara',12]];
+const ROOM=[['Poco','Menos de 15 m',10],['Normal','15 a 30 m',22],['Mucho','Más de 30 m',40]];
+let W=store.get('saltos-wz',{step:0,v:null,n:null,site:null,room:null,done:{},photo:null});
+const saveW=()=>{if(!store.set('saltos-wz',W)){W.photo=null;store.set('saltos-wz',W)}};
+function reachKmh(L,pct){const b=Math.atan(pct/100);return Math.sqrt(Math.max(0,2*G*L*(Math.sin(b)-0.05*Math.cos(b))))*3.6}
+function renderW(){const el=$('#wz'),prog=`<div class="prog">${[0,1,2,3].map(i=>`<i class="${i<=W.step?'on':''}"></i>`).join('')}</div>`;
+const back=W.step>0?`<button data-back style="margin-top:14px">Atrás</button>`:'';
+if(W.step===0)el.innerHTML=prog+`<p class="mut">Paso 1 de 4</p><h2>¿Qué quieres construir?</h2><div class="opts pics">${V.map(v=>`<button data-a="v" data-x="${v.id}" class="${W.v===v.id?'on':''}">${draw(v,{ar:2.2,rider:false})}<span>${v.n}</span></button>`).join('')}</div>`;
+else if(W.step===1)el.innerHTML=prog+`<p class="mut">Paso 2 de 4</p><h2>¿Qué nivel tienes?</h2><div class="opts">${[['Principiante','Empiezo a saltar'],['Medio','Salto mesas sin problema'],['Avanzado','Salto dobles y drops grandes']].map(x=>`<button data-a="n" data-x="${x[0]}" class="${W.n===x[0]?'on':''}">${x[0]}<small>${x[1]}</small></button>`).join('')}</div>`+back;
+else if(W.step===2)el.innerHTML=prog+`<p class="mut">Paso 3 de 4</p><h2>¿Cómo es el sitio antes del salto?</h2><div class="opts">${SITE.map((x,i)=>`<button data-a="site" data-x="${i}" class="${W.site===i?'on':''}">${x[0]}<small>${x[1]}</small></button>`).join('')}</div>`+back;
+else if(W.step===3)el.innerHTML=prog+`<p class="mut">Paso 4 de 4</p><h2>¿Cuánto sitio tienes para coger velocidad?</h2><div class="opts">${ROOM.map((x,i)=>`<button data-a="room" data-x="${i}" class="${W.room===i?'on':''}">${x[0]}<small>${x[1]}</small></button>`).join('')}</div>`+back;
+else{const v=VBY[W.v],F=facts(v,W.n),vr=reachKmh(ROOM[W.room][2],SITE[W.site][2]),need=F.v,hrs=hours(v,F.car);
+const todo=[...v.steps,'Riega, deja secar 1 o 2 días y prueba rodando.'];
+let speed=vr>=need-1?`<p class="ok">Con este sitio llegas sin pedalear a unos ${Math.round(vr)} km/h. Te sobra para los ${need} km/h que pide.</p>`
+:vr>=need-8?`<p class="warn">Sin pedalear llegas a unos ${Math.round(vr)} km/h y pide ${need}. Da 3 o 4 pedaladas fuertes en la entrada.</p>`
+:`<p class="warn">Sin pedalear llegas a unos ${Math.round(vr)} km/h y pide ${need}. Pon rodillos antes, busca más cuesta o elige un nivel más bajo.</p>`;
+el.innerHTML=`<div class="box" style="padding:0;overflow:hidden">${draw(v,{lvl:W.n,dims:true,ar:2})}</div>
+<h2 style="color:var(--g)">Tu ${v.n.toLowerCase()}</h2><p style="margin:0">Nivel ${W.n.toLowerCase()}. Unas ${hrs} horas de trabajo para una persona (con dos, la mitad) y ${F.car} carretillas de tierra.</p>${speed}
+<div class="facts">${F.list.map(x=>`<div><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('')}</div>
+<div class="box check"><h3 style="font-size:22px;margin-bottom:6px">Lista de obra</h3>${todo.map((t,i)=>`<label><input type="checkbox" data-c="${i}" ${W.done[i]?'checked':''}><span>${t}</span></label>`).join('')}</div>
+<div class="box"><h3 style="font-size:22px">Foto de tu sitio</h3><p class="mut" style="margin:4px 0 8px">Para tenerla a mano mientras construyes.</p><label class="file">Añadir foto<input type="file" id="wf" accept="image/*"></label>${W.photo?`<img src="${W.photo}" alt="Foto del sitio" style="width:100%;border-radius:4px;margin-top:10px">`:''}</div>
+<div class="row"><button id="wFicha">Ver la ficha completa</button><button id="wNew" class="pri">Planear otro salto</button></div>`;
+el.querySelectorAll('[data-c]').forEach(c=>c.onchange=()=>{W.done[c.dataset.c]=c.checked;saveW()});
+$('#wFicha').onclick=()=>openV(v.id,W.n);
+$('#wNew').onclick=()=>{W={step:0,v:null,n:null,site:null,room:null,done:{},photo:null};saveW();renderW()};
+$('#wf').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);W.photo=c.toDataURL('image/jpeg',0.72);saveW();renderW()};im.src=rd.result};rd.readAsDataURL(f)}}
+$('#p1').scrollTop=0}
+$('#wz').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-back')){W.step--;saveW();renderW();return}
+const a=b.dataset.a;if(!a)return;W[a]=a==='site'||a==='room'?+b.dataset.x:b.dataset.x;W.step++;if(a==='v')W.done={};saveW();renderW()};
+renderW();
+
+/* ---------- Líneas ---------- */
+const LINES=[
+['Cómo se diseña una línea','<ol><li>Empieza arriba y baja andando todo el recorrido mirando la pendiente.</li><li>Marca dónde coges velocidad, dónde saltas y dónde giras.</li><li>Orden típico: entrada, rodillos, salto, peralte, salto y zona para frenar.</li><li>El primer salto, el más pequeño. Luego cada uno igual o un poco más grande.</li><li>Deja de 10 a 15 m entre saltos para recolocarte. Si quieres ritmo, todos a la misma distancia.</li><li>Al final, siempre una zona larga y despejada para frenar.</li></ol>'],
+['Para tener más aire','<ul><li>Labio más alto o un poco más empinado (de 3 en 3 grados).</li><li>Llega más rápido: rodillos o más cuesta en la entrada.</li><li>Step-downs: con poca velocidad vuelas más lejos.</li><li>Haz «pop»: empuja la bici contra el labio justo al final.</li><li>Si vuelas más, alarga y sube la recepción.</li></ul>'],
+['Para ir más rápido','<ul><li>Peraltes en todas las curvas: giras sin frenar.</li><li>Rodillos para bombear en vez de pedalear.</li><li>Recepciones con pendiente que te devuelvan la velocidad.</li><li>Transiciones suaves, sin baches ni escalones.</li><li>Quita las zonas en las que tienes que frenar.</li></ul>'],
+['Para que sea más seguro','<ul><li>Mesas en vez de dobles hasta que lo domines.</li><li>Que se vea la recepción desde el labio. Nada de saltos ciegos.</li><li>Recepciones anchas y largas, y 5 m libres al final.</li><li>Quita piedras, tocones y ramas de las zonas de caída.</li><li>Haz un camino alternativo al lado de cada salto grande.</li><li>Señala la velocidad mínima de los dobles.</li></ul>'],
+['Árboles y vegetación','<ul><li>No cortes árboles. Pasa la línea entre ellos.</li><li>Deja de 3 a 4 m libres alrededor de labios y recepciones.</li><li>No caves junto a raíces gordas: el árbol se puede caer.</li><li>Poda ramas bajas hasta unos 3 m de altura sobre la línea.</li><li>La sombra de los árboles mantiene la tierra húmeda: aprovéchala para los labios.</li><li>Tapa los lados de los saltos con la capa vegetal que quitaste al principio; así no se lava con la lluvia.</li><li>Protege con un tablón o neumático los troncos cerca de las curvas.</li></ul>'],
+['Agua y lluvia','<ul><li>Haz zanjas en diagonal para sacar el agua de la línea.</li><li>Nunca dejes un hoyo donde se pueda encharcar.</li><li>En zonas planas, levanta un poco el centro de la línea.</li><li>Después de llover, espera a que se seque.</li></ul>']];
+/* ---------- Diario ---------- */
+const pad2=n=>String(n).padStart(2,'0'),todayS=()=>{const d=new Date();return`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`},fmtD=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})};
+let DI=store.get('saltos-diario',[]),DF={t:'mesa-tierra',v:20,int:5,ok:3,feel:'Bien',foto:null};
+const FEEL=['Genial','Bien','Regular','Caída'];
+$('#dTipo').innerHTML=V.map(v=>`<button data-v="${v.id}">${v.n}</button>`).join('');
+$('#dFeel').innerHTML=FEEL.map(f=>`<button data-v="${f}">${f}</button>`).join('');
+$('#dTipo').onclick=e=>{const b=e.target.closest('button');if(b){DF.t=b.dataset.v;dForm()}};
+$('#dFeel').onclick=e=>{const b=e.target.closest('button');if(b){DF.feel=b.dataset.v;dForm()}};
+function dStep(id,label,key,unit,steps,min,max){const el=$('#'+id);el.innerHTML=`<span>${label}</span>${steps.filter(d=>d<0).map(d=>`<button data-d="${d}">${d}</button>`).join('')}<strong>${DF[key]}${unit}</strong>${steps.filter(d=>d>0).map(d=>`<button data-d="${d}">+${d}</button>`).join('')}`;el.onclick=e=>{const b=e.target.closest('button');if(b){DF[key]=Math.max(min,Math.min(max,DF[key]+ +b.dataset.d));if(key==='int')DF.ok=Math.min(DF.ok,DF.int);if(key==='ok')DF.ok=Math.min(DF.ok,DF.int);dForm()}}}
+function dForm(){document.querySelectorAll('#dTipo button').forEach(b=>b.classList.toggle('on',b.dataset.v===DF.t));document.querySelectorAll('#dFeel button').forEach(b=>b.classList.toggle('on',b.dataset.v===DF.feel));
+dStep('dVel','Velocidad','v',' km/h',[-5,-1,1,5],0,80);dStep('dInt','Intentos','int','',[-1,1,5],1,200);dStep('dOk','Limpios','ok','',[-1,1,5],0,200)}
+$('#dFoto').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);DF.foto=c.toDataURL('image/jpeg',0.6);$('#dFotoMsg').textContent='Foto lista'};im.src=rd.result};rd.readAsDataURL(f)};
+$('#dSave').onclick=()=>{const e={id:Date.now(),date:todayS(),sitio:($('#dSitio').value||'').trim(),t:DF.t,v:DF.v,int:DF.int,ok:DF.ok,feel:DF.feel,nota:($('#dNota').value||'').trim(),foto:DF.foto};DI.unshift(e);
+if(!store.set('saltos-diario',DI)){e.foto=null;if(!store.set('saltos-diario',DI)){DI.shift();$('#dMsg').textContent='No hay sitio. Borra entradas antiguas con foto.';return}$('#dMsg').textContent='Guardado sin foto: no queda sitio para más fotos.'}else $('#dMsg').textContent='Guardado.';
+DF.foto=null;$('#dFotoMsg').textContent='';$('#dNota').value='';$('#dFoto').value='';renderDI()};
+function renderDI(){const days=[...new Set(DI.map(e=>e.date))],tot=DI.reduce((a,e)=>a+e.int,0),ok=DI.reduce((a,e)=>a+e.ok,0);
+if(!DI.length){$('#dStats').innerHTML='<h3 style="font-size:22px">Tu progreso</h3><p class="mut">Cuando guardes tu primera sesión verás aquí tus récords.</p>';$('#dList').innerHTML='<p class="mut">Vacío.</p>';return}
+const best={};DI.forEach(e=>{if(!best[e.t]||e.v>best[e.t])best[e.t]=e.v});
+const last=days.slice(0,8).reverse().map(d=>{const es=DI.filter(e=>e.date===d),a=es.reduce((x,e)=>x+e.int,0),b=es.reduce((x,e)=>x+e.ok,0);return{d,p:a?Math.round(b/a*100):0}});
+$('#dStats').innerHTML=`<h3 style="font-size:22px">Tu progreso</h3><div class="facts"><div><span>Días saltando</span><strong>${days.length}</strong></div><div><span>Saltos</span><strong>${tot}</strong></div><div><span>Limpios</span><strong>${tot?Math.round(ok/tot*100):0} %</strong></div></div>
+<h3>Récord de velocidad</h3><div class="dgrid">${Object.entries(best).map(([t,v])=>`<div class="mut">${esc(VBY[t]?.n||t)}: <b style="color:var(--g)">${v} km/h</b></div>`).join('')}</div>
+<h3>Saltos limpios por día</h3><div class="bars">${last.map(x=>`<div><span>${x.p}%</span><i style="height:${Math.max(2,x.p*0.7)}%"></i><span>${fmtD(x.d).split(' ').slice(1).join(' ')}</span></div>`).join('')}</div>`;
+$('#dList').innerHTML=days.map(d=>`<h3>${fmtD(d)}</h3>`+DI.filter(e=>e.date===d).map(e=>`<div class="dent"><div class="row"><b>${esc(VBY[e.t]?.n||e.t)}${e.sitio?` <span class="mut">en ${esc(e.sitio)}</span>`:''}</b><button data-x="${e.id}" aria-label="Borrar">✕</button></div><span>${e.v} km/h, ${e.ok} limpios de ${e.int}. ${esc(e.feel)}.</span>${e.nota?`<span class="mut">${esc(e.nota)}</span>`:''}${e.foto?`<img src="${e.foto}" alt="Foto de la sesión">`:''}</div>`).join('')).join('')}
+$('#dList').onclick=e=>{const b=e.target.closest('button[data-x]');if(b){DI=DI.filter(x=>x.id!==+b.dataset.x);store.set('saltos-diario',DI);renderDI()}};
+dForm();renderDI();
+
+/* ---------- Analizador de línea ---------- */
+const LT=[...V.filter(v=>v.fam!=='wallride').map(v=>[v.id,v.n]),['curva','Curva sin peralte']];
+let LN=store.get('saltos-linea',{slope:10,v0:10,lvl:'Medio',goal:'seguro',items:[{t:'rodillos',gap:8},{t:'mesa-tierra',gap:12},{t:'curva',gap:14},{t:'doble-tierra',gap:7}]});
+const lnName=t=>t==='curva'?'Curva sin peralte':(VBY[t]?VBY[t].n:t);
+$('#lnGoal').innerHTML=[['seguro','Más segura'],['aire','Más aire'],['rapido','Más rápida']].map(g=>`<button data-v="${g[0]}">${g[1]}</button>`).join('');
+$('#lnAdd').innerHTML=LT.map(x=>`<button data-t="${x[0]}">${x[1]}</button>`).join('');
+$('#lnP').innerHTML=[0,5,10,15,20].map(v=>`<button data-v="${v}">${v}%</button>`).join('');
+$('#lnN').innerHTML=LV.map(l=>`<button data-v="${l}">${l}</button>`).join('');
+$('#lnV').innerHTML=[0,10,15,20].map(v=>`<button data-v="${v}">${v} km/h</button>`).join('');
+const lnSeg=(id,k,num)=>$(id).onclick=e=>{const b=e.target.closest('button');if(b){LN[k]=num?+b.dataset.v:b.dataset.v;renderLN()}};
+lnSeg('#lnGoal','goal',0);lnSeg('#lnP','slope',1);lnSeg('#lnN','lvl',0);lnSeg('#lnV','v0',1);
+$('#lnAdd').onclick=e=>{const b=e.target.closest('button');if(b){LN.items.push({t:b.dataset.t,gap:LN.items.length?12:8});renderLN()}};
+$('#lnList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(b.dataset.x!=null)LN.items.splice(i,1);else if(b.dataset.m)LN.items[i].gap=Math.max(0,Math.min(200,LN.items[i].gap+ +b.dataset.m));renderLN()};
+$('#lnClear').onclick=()=>{LN.items=[];renderLN()};
+$('#ln3d').onclick=()=>{if(!window.getPlanoLine){$('#lnOut').innerHTML='<p class="warn">El plano 3D aún no ha cargado. Ábrelo una vez y vuelve.</p>';return}const P=window.getPlanoLine();if(!P.items.length){$('#lnOut').innerHTML='<p class="warn">Tu plano 3D no tiene saltos encima de una ruta. Dibuja la ruta y pon saltos en ella.</p>';return}Object.assign(LN,P);renderLN()};
+function analyze(){const b=Math.atan(LN.slope/100),rows=[];let s=0,v2=(LN.v0/3.6)**2,prev=null;
+LN.items.forEach((it,i)=>{const g=it.gap;s+=g;v2=Math.max(0,v2+2*G*g*(Math.sin(b)-0.05*Math.cos(b)));const vin=Math.sqrt(v2)*3.6;let vout=vin;const msg=[];let need=null;
+if(it.t==='curva'){const vmax=18;msg.push(vin>vmax?`Sin peralte tendrás que frenar hasta unos ${vmax} km/h.`:'A esta velocidad la curva va bien.');
+if(LN.goal==='rapido'||vin>vmax+6)msg.push(`<b>Pon un peralte aquí</b> de unos ${vin>25?'1,4':'1,0'} m de alto: giras sin frenar.`);
+if(LN.goal==='seguro'&&prev&&prev!=='curva'&&g<10)msg.push(`<b>Ojo:</b> llegas a la curva solo ${g} m después de aterrizar. Sepárala a 10 m o más.`);
+vout=Math.min(vin,vmax)}
+else{const V0=VBY[it.t],F=facts(V0,LN.lvl);
+if(V0.fam==='peralte'){msg.push('Mantienes la velocidad en la curva.');if(LN.goal==='rapido')msg.push('Hazlo más alto y con más inclinación (40 a 50°) para salir lanzado.')}
+else if(V0.fam==='rodillos'){msg.push('Bombeando ganas unos 3 km/h.');if(LN.goal==='rapido')msg.push('Añade una loma más si tienes sitio.');vout=vin+3}
+else{need=F.v;const D=dims(V0,LN.lvl),short=vin+1<need,over=vin>need+5;
+if(LN.goal==='seguro'){
+if(short){const p={...D.p,v:Math.max(10,Math.round(vin))},s2=sim(p);msg.push(`<b>Te quedas corto.</b>`+(s2.ok?` Para tu velocidad haz ${p.deck?'la mesa':'el hueco'} de <b>${f1(s2.xk)} m</b> (en vez de ${f1(D.s.xk)} m), o pon rodillos antes.`:' Pon rodillos antes o elige uno más pequeño.'))}
+else if(over)msg.push(`<b>Vas pasado.</b> Frena hasta unos ${need+2} km/h antes del labio, o alarga la recepción unos ${f1(Math.max(1,(vin-need)*0.25))} m.`);
+else msg.push('Velocidad justa: bien.');
+if(V0.fam==='doble'&&LN.lvl!=='Avanzado'&&short)msg.push('Mientras te quedes corto, hazlo <b>mesa</b>.');
+if(i>0&&g<10&&prev!=='curva')msg.push(`Solo ${g} m desde lo anterior: deja 10 m o más para recolocarte.`)}
+if(LN.goal==='aire'){if(!short){const p={...D.p,a:D.p.a+3,h:+(D.p.h+0.2).toFixed(1),v:Math.round(vin)},s2=sim(p);msg.push(s2.ok?`Sube el labio a <b>${f1(p.h)} m</b> y ${p.a}°: vuelas unos <b>${f1(s2.x)} m</b> y subes ${f1(s2.apex)} m. Alarga la recepción a ${f1(s2.ll+2)} m.`:'Ya vas al límite con este salto.');if(V0.fam==='mesa'&&LN.lvl!=='Principiante')msg.push('Cuando lo domines, vacía el centro y conviértelo en doble.')}
+else msg.push(`Te faltan ${Math.round(need-vin)} km/h para volar: más cuesta en la entrada o rodillos antes.`)}
+if(LN.goal==='rapido')msg.push(short?`Te faltan ${Math.round(need-vin)} km/h: pon rodillos antes para bombear.`:'Que la recepción tenga pendiente: te devuelve la velocidad.')}}
+v2=(vout/3.6)**2;rows.push({it,s,vin,need,msg});prev=it.t});
+return rows}
+function renderLN(){store.set('saltos-linea',LN);
+[['#lnGoal','goal',0],['#lnP','slope',1],['#lnN','lvl',0],['#lnV','v0',1]].forEach(([id,k,n])=>document.querySelectorAll(id+' button').forEach(b=>b.classList.toggle('on',(n?+b.dataset.v:b.dataset.v)===LN[k])));
+$('#lnList').innerHTML=LN.items.length?LN.items.map((it,i)=>`<div class="lnrow"><b>${i+1}. ${esc(lnName(it.t))}</b><span class="mut">${i?'después de':'desde la salida'}</span><button data-i="${i}" data-m="-5">−5</button><button data-i="${i}" data-m="-1">−1</button><strong>${it.gap} m</strong><button data-i="${i}" data-m="1">+1</button><button data-i="${i}" data-m="5">+5</button><button data-i="${i}" data-x aria-label="Quitar">✕</button></div>`).join(''):'<p class="mut">Vacía. Añade lo que tiene tu línea con los botones de abajo.</p>';
+const rows=analyze(),gn={seguro:'más segura',aire:'con más aire',rapido:'más rápida'}[LN.goal];
+if(!rows.length){$('#lnOut').innerHTML='<p class="mut">Cuando añadas cosas a tu línea, aquí verás qué hacer.</p>';return}
+const total=rows[rows.length-1].s;
+let gen={seguro:['Al final de la línea, deja 5 m o más despejados para frenar.','Quita piedras y ramas de todas las zonas de caída.','Que se vea cada recepción desde su labio.'],aire:['Haz «pop» empujando la bici contra el labio justo al final.','Si vuelas más, alarga y sube las recepciones.','Los step-downs dan aire sin necesitar más velocidad.'],rapido:['Peraltes en todas las curvas.','Rodillos en las zonas llanas.','Transiciones suaves: cada bache es velocidad perdida.']}[LN.goal];
+$('#lnOut').innerHTML=`<h3 style="font-size:22px">Para que sea ${gn}</h3><p class="mut" style="margin:4px 0">Línea de ${total} m al ${LN.slope}%, nivel ${LN.lvl.toLowerCase()}, arrancando a ${LN.v0} km/h. Velocidades sin frenar.</p>
+<ol>${rows.map(r=>`<li><b>${esc(lnName(r.it.t))}</b> a ${r.s} m: llegas a <b>${Math.round(r.vin)} km/h</b>${r.need?`, necesitas <b>${r.need} km/h</b>`:''}.<br>${r.msg.join(' ')}</li>`).join('')}</ol>
+<h3 style="font-size:20px;margin-top:10px">Además</h3><ul>${gen.map(x=>`<li>${x}</li>`).join('')}</ul>`}
+renderLN();
+$('#lines').innerHTML=LINES.map((g,i)=>`<details${i<2?' open':''}><summary>${g[0]}</summary>${g[1]}</details>`).join('');
+$('#lineSvg').innerHTML=`<rect width="640" height="260" fill="#030806"/>
+${[[60,60],[150,40],[560,70],[600,200],[40,210],[330,30],[350,230]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="#2fbf6a"/><circle cx="${x}" cy="${y}" r="4" fill="#2fbf6a"/>`).join('')}
+<path d="M30 120 C120 120 160 120 260 120 S420 110 500 110 C580 110 600 150 560 180 S440 200 380 200 L200 200" fill="none" stroke="#dcffe9" stroke-width="3" stroke-dasharray="8 6"/>
+<g fill="none" stroke="#3dff8c" stroke-width="2"><path d="M90 112 v16 M105 112 v16 M120 112 v16"/><rect x="230" y="110" width="60" height="20" rx="3"/><path d="M520 98 C580 98 610 150 570 190" stroke-width="5"/><rect x="380" y="190" width="50" height="20" rx="3"/></g>
+<g font-family="Barlow" font-size="14" fill="#dcffe9"><text x="30" y="105">Salida</text><text x="80" y="150">Rodillos</text><text x="232" y="152">Mesa</text><text x="575" y="88">Peralte</text><text x="385" y="232">Doble</text><text x="200" y="230">Frenada</text></g>
+<g font-family="Barlow" font-size="13" fill="#8cb79e"><text x="135" y="100">12 m</text><text x="390" y="100">25 m</text></g>`;
+
+const t0=store.get('saltos-tab',0);if(t0)show(t0);
+}
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+{
+const S=window.SALTOS,{V,VBY,LV,dims,facts,shapeParts,esc,f1,store}=S,$=s=>document.querySelector(s);
+let W=60,D=40;const R2D=180/Math.PI,D2R=Math.PI/180;const kz=()=>Math.max(W/60,D/40);
+const THEMES={
+real:{n:'Realista',sw:['#8fc7ea','#6f9a45','#a8754a'],sky:['#6fb3e3','#cfe8f5'],fog:0xcfe8f5,ground:0x6f9a45,gVar:0.16,side:0x5a3d24,grid:0x2f4a1f,gridOp:0.18,dirt:0xa8754a,wood:0xb98a52,rock:0x8f8f88,leaf:0x2e6b2c,leaf2:0x4b8a34,trunk:0x6b4a2b,path:0xd9c39a,arrow:0xffffff,sun:[0xfff4dd,2.2,[-30,45,20]],hemi:[0xdff3ff,0x4f603a,1.1],edge:null,grass:0x5f8f3a},
+tarde:{n:'Atardecer',sw:['#f0905a','#6d6a36','#c0793f'],sky:['#4b2a59','#f3a25e'],fog:0xe9a06a,ground:0x9a9a4a,gVar:0.16,side:0x4a2f20,grid:0x3a3220,gridOp:0.2,dirt:0xc0793f,wood:0xc89458,rock:0x9a8a82,leaf:0x3c5b2a,leaf2:0x5f7a2e,trunk:0x5a3a24,path:0xe8c08a,arrow:0xffe0b0,sun:[0xffb070,3,[-40,28,-12]],hemi:[0xffd2b0,0x5a4060,1.2],edge:null,grass:0x6f7a30},
+maqueta:{n:'Maqueta',sw:['#e9f1f5','#a6d46a','#f0c27b'],sky:['#dbeef6','#f6f9fb'],fog:0xf2f7fa,ground:0xa6d46a,gVar:0.08,side:0xc98d55,grid:0x6f9a45,gridOp:0.25,dirt:0xe0a96d,wood:0xf0c27b,rock:0xb8c4cc,leaf:0x4fbf6a,leaf2:0x8ad05b,trunk:0x9b6b43,path:0xff8a65,arrow:0x2b2b2b,sun:[0xffffff,2,[-25,50,30]],hemi:[0xffffff,0x9fb88a,1.3],edge:0x2b2b2b,grass:0x7cc24f},
+noche:{n:'Noche neón',sw:['#000000','#3dff8c','#1d7a47'],sky:['#000000','#000000'],fog:0x000000,neon:true,path:0xdcffe9,arrow:0x3dff8c,edgeMap:{dirt:0x3dff8c,wood:0xd4b46a,rock:0x9ab0a2,leaf:0x2fbf6a,leaf2:0x2fbf6a,trunk:0x1d7a47}}};
+let theme=store.get('saltos-estilo','real');if(!THEMES[theme])theme='real';
+const VEG=[['pino','Pino'],['encina','Encina'],['chopo','Chopo'],['arbusto','Arbusto'],['roca','Roca'],['tronco','Tronco caído']];
+const VEGINFO={pino:'Deja 3 a 4 m libres alrededor de saltos y recepciones. Sus raíces van poco profundas: no caves cerca.',encina:'Árbol protegido en muchas zonas: no lo cortes ni lo podes fuerte. Su sombra mantiene húmeda la tierra.',chopo:'Le gusta la humedad: cerca suele haber tierra blanda. Revisa que no se encharque la línea.',arbusto:'Puedes desbrozar lo justo para pasar. Usa los restos para tapar los lados de los saltos.',roca:'Quítala de la zona de caída o aprovéchala como drop o como borde de un peralte.',tronco:'Puedes usarlo como obstáculo para saltar o como borde. Nunca dentro de un salto de tierra: se pudre.'};
+const nameOf=t=>VBY[t]?VBY[t].n:(VEG.find(x=>x[0]===t)||[0,t])[1];
+const isJump=t=>!!VBY[t];
+const SAMPLE={slope:15,lvl:'Medio',v0:15,fit:true,items:[{t:'pino',x:-24,z:-18},{t:'pino',x:-16,z:-17.5},{t:'encina',x:-7,z:-17},{t:'arbusto',x:-2,z:-14},{t:'pino',x:15,z:-7},{t:'roca',x:2,z:3},{t:'encina',x:22,z:3},{t:'arbusto',x:-20,z:-5},{t:'chopo',x:-10,z:-1},{t:'pino',x:20,z:18},{t:'tronco',x:4,z:16},{t:'pino',x:-26,z:10},{t:'encina',x:1,z:-19},{t:'rodillos',x:-21,z:-13},{t:'mesa-tierra',x:-5,z:-10},{t:'peralte-tierra',x:8,z:1},{t:'doble-tierra',x:16,z:12},{t:'drop-madera',x:26,z:13.5}],route:[{x:-29,z:-14},{x:-12,z:-12},{x:2,z:-8},{x:8,z:-2},{x:8,z:6},{x:14,z:11},{x:29,z:14}]};
+let M=store.get('saltos-3d-v3',null);const isSample=!M;M=M||JSON.parse(JSON.stringify(SAMPLE));
+if(M.size){W=M.size[0];D=M.size[1]}
+if(!isSample)$('#mapNote').textContent='Tu plano se guarda en este navegador.';
+let fut=[],sel=null,hist=store.get('saltos-3d-hist',[]),routeMode=false,moving=null,pending=null,goal='seguro';
+
+const stage=$('#stage'),renderer=new THREE.WebGLRenderer({antialias:true});
+let QUAL=store.get('saltos-calidad','alta');renderer.setPixelRatio(QUAL==='baja'?1:Math.min(2,devicePixelRatio||1));renderer.shadowMap.enabled=QUAL!=='baja';renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(45,1,0.5,400);
+const ctl=new OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.47;ctl.minDistance=8;ctl.maxDistance=130;
+let topView=false;
+const camHome=()=>{const w=stage.clientWidth,h=stage.clientHeight||1;topView=false;$('#bCam').textContent='Ver desde arriba';const k=kz();if(w/h<0.9)cam.position.set(-60*k,38*k,-6*k);else cam.position.set(-44*k,36*k,30*k);ctl.target.set(2,0,0)};
+const world=new THREE.Group();scene.add(world);
+const env=new THREE.Group();scene.add(env);
+const base=new THREE.Group(),objs=new THREE.Group(),routeG=new THREE.Group();world.add(base,objs,routeG);
+let ground=null,mats={};
+
+function skyTex(a,b){const c=document.createElement('canvas');c.width=2;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,2,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+function makeMats(T){const m={};
+if(T.neon){const b=new THREE.MeshBasicMaterial({color:0,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});['dirt','wood','rock','leaf','leaf2','trunk','ground','side'].forEach(k=>m[k]=b);return m}
+['dirt','wood','rock','leaf','leaf2','trunk','side'].forEach(k=>m[k]=new THREE.MeshStandardMaterial({color:T[k],roughness:k==='rock'?0.85:1,metalness:0,flatShading:true}));
+m.ground=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,flatShading:true});return m}
+function part(geo,key,ds){const g=new THREE.Group(),T=THEMES[theme];let mt=mats[key];if(ds&&!T.neon){mt=mt.clone();mt.side=THREE.DoubleSide}const mesh=new THREE.Mesh(geo,mt);mesh.castShadow=!T.neon;mesh.receiveShadow=!T.neon;g.add(mesh);
+const ec=T.neon?T.edgeMap[key]:T.edge;if(ec!=null)g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,T.neon?18:30),new THREE.LineBasicMaterial({color:ec,transparent:!T.neon,opacity:T.neon?1:0.55})));return g}
+function applyTheme(){
+const T=THEMES[theme];stage.dataset.st=theme;
+document.querySelectorAll('#styles button').forEach(b=>b.classList.toggle('on',b.dataset.s===theme));
+scene.background=skyTex(T.sky[0],T.sky[1]);scene.fog=new THREE.Fog(T.fog,(T.neon?80:95)*kz(),(T.neon?150:190)*kz());ctl.maxDistance=130*kz();
+env.clear();base.clear();mats=makeMats(T);
+if(!T.neon){const hemi=new THREE.HemisphereLight(T.hemi[0],T.hemi[1],T.hemi[2]);const sun=new THREE.DirectionalLight(T.sun[0],T.sun[1]);sun.position.set(...T.sun[2]);sun.castShadow=QUAL!=='baja';sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-W*0.72;sc.right=W*0.72;sc.top=D*0.85;sc.bottom=-D*0.85;sc.near=1;sc.far=150*kz();sun.position.multiplyScalar(kz());sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.04;env.add(hemi,sun,sun.target)}
+// suelo
+const gg=new THREE.PlaneGeometry(W,D,30,20);gg.rotateX(-Math.PI/2);
+if(!T.neon){const col=new THREE.Color(T.ground),cols=[],pos=gg.attributes.position;for(let i=0;i<pos.count;i++){const k=1+(Math.random()-0.5)*T.gVar*2;cols.push(col.r*k,col.g*k,col.b*k);pos.setY(i,(Math.random()-0.5)*0.06)}gg.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));gg.computeVertexNormals()}
+ground=new THREE.Mesh(gg,mats.ground);ground.receiveShadow=true;base.add(ground);
+if(!T.neon){const slab=new THREE.Mesh(new THREE.BoxGeometry(W,2,D),mats.side);slab.position.y=-1.04;slab.receiveShadow=true;base.add(slab)}
+const pts=[];for(let x=-W/2;x<=W/2;x+=2)pts.push(x,0.05,-D/2,x,0.05,D/2);for(let z=-D/2;z<=D/2;z+=2)pts.push(-W/2,0.05,z,W/2,0.05,z);
+const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
+base.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:T.neon?0x0c2c19:T.grid,transparent:!T.neon,opacity:T.neon?1:T.gridOp})));
+if(T.neon)base.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(W,0.01,D)),new THREE.LineBasicMaterial({color:0x1d7a47})));
+base.add(new THREE.ArrowHelper(new THREE.Vector3(1,0,0),new THREE.Vector3(-8,0.15,-D/2-3),16,T.arrow,2,1.2));
+if(!T.neon){const n=Math.round(Math.min(1600,W*D*0.18)*(QUAL==='baja'?0.3:1)),im=new THREE.InstancedMesh(new THREE.ConeGeometry(0.12,0.45,4),new THREE.MeshStandardMaterial({color:T.grass,roughness:1,flatShading:true}),n),o=new THREE.Object3D();
+for(let i=0;i<n;i++){o.position.set((Math.random()-0.5)*(W-1),0.2,(Math.random()-0.5)*(D-1));o.rotation.set((Math.random()-0.5)*0.4,Math.random()*3,0);const s=0.6+Math.random()*0.9;o.scale.set(s,s,s);o.updateMatrix();im.setMatrixAt(i,o.matrix)}im.receiveShadow=true;base.add(im)}
+rebuild()}
+function moundGeo(pts,hw){const pos=[],idx=[],n=pts.length;pts.forEach(([x,y])=>{const w2=hw+y*0.9;pos.push(x,y,hw,x,y,-hw,x,0.01,w2,x,0.01,-w2)});
+for(let i=0;i<n-1;i++){const a=i*4,b=a+4;idx.push(a,b,a+1,a+1,b,b+1,a,a+2,b,b,a+2,b+2,a+1,b+1,a+3,a+3,b+1,b+3)}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g}
+function build(it){
+const g=new THREE.Group();let h=1,flat=false;
+if(it.t==='pino'){const tr=part(new THREE.CylinderGeometry(0.22,0.32,2.2,7),'trunk');tr.position.y=1.1;g.add(tr);[[2.1,2.6,3.2,'leaf'],[1.7,2.3,4.6,'leaf2'],[1.15,1.9,5.9,'leaf']].forEach(([r,hh,y,k])=>{const m=part(new THREE.ConeGeometry(r,hh,8),k);m.position.y=y;g.add(m)});h=7}
+else if(it.t==='encina'){const tr=part(new THREE.CylinderGeometry(0.3,0.45,2.4,7),'trunk');tr.position.y=1.2;g.add(tr);[[0,3.4,0,2.1,'leaf'],[1.3,3,0.6,1.5,'leaf2'],[-1.2,3.1,-0.5,1.6,'leaf2'],[0.2,4.2,-0.3,1.4,'leaf']].forEach(([x,y,z,r,k])=>{const m=part(new THREE.IcosahedronGeometry(r,1),k);m.position.set(x,y,z);m.scale.y=0.8;g.add(m)});h=5.6}
+else if(it.t==='chopo'){const tr=part(new THREE.CylinderGeometry(0.2,0.28,2.2,7),'trunk');tr.position.y=1.1;const m=part(new THREE.IcosahedronGeometry(1.2,1),'leaf2');m.scale.set(1,3.2,1);m.position.y=5;g.add(tr,m);h=9}
+else if(it.t==='arbusto'){[[-0.6,0,1],[0.6,0.3,0.85],[0,-0.6,0.95]].forEach(([x,z,r],i)=>{const m=part(new THREE.IcosahedronGeometry(r,1),i%2?'leaf2':'leaf');m.position.set(x,r*0.7,z);g.add(m)});h=1.9}
+else if(it.t==='roca'){const m=part(new THREE.DodecahedronGeometry(1.2,0),'rock');m.scale.set(1.3,0.7,1);m.position.y=0.45;const m2=part(new THREE.DodecahedronGeometry(0.6,0),'rock');m2.position.set(1.2,0.25,0.6);g.add(m,m2);h=1.3}
+else if(it.t==='tronco'){const m=part(new THREE.CylinderGeometry(0.35,0.42,5,9),'trunk');m.rotation.z=Math.PI/2;m.position.y=0.4;g.add(m);h=1}
+else{const v=VBY[it.t];
+if(v.fam==='peralte'){const B=bermInfo(it);if(B){g.add(part(bermGeo(B,it.x,it.z),'dirt',true));h=B.h+0.6;flat=true}else{const L=LV.indexOf(M.lvl),hh=[0.8,1.2,1.6][L],rr=[4,5,6][L];const sh=new THREE.Shape([new THREE.Vector2(0,0),new THREE.Vector2(0,1.8),new THREE.Vector2(hh,1.8)]);const pts=[];for(let i=0;i<=14;i++){const a=-Math.PI/2+Math.PI*i/14;pts.push(new THREE.Vector3(Math.cos(a)*rr,0,Math.sin(a)*rr))}
+g.add(part(new THREE.ExtrudeGeometry(sh,{steps:28,bevelEnabled:false,extrudePath:new THREE.CatmullRomCurve3(pts)}),'dirt'));h=hh+0.8}}
+else if(v.fam==='wallride'){const m=part(new THREE.BoxGeometry(4,2.4,0.25),'wood');m.position.y=1.2;m.rotation.x=-0.25;g.add(m);[-1.8,0,1.8].forEach(x=>{const p=part(new THREE.BoxGeometry(0.15,2.6,0.15),'trunk');p.position.set(x,1.3,0.45);g.add(p)});h=3}
+else{const {p,s}=jdims(it),P=shapeParts(p,s),polys=P.one?[P.one]:[P.T,P.L].filter(Boolean),all=polys.flat(),cx=(Math.min(...all.map(q=>q[0]))+Math.max(...all.map(q=>q[0])))/2,hw=v.fam==='hip'?1.1:0.8,dep=hw*2,parts=[];
+if(v.mat==='madera'&&!p.plat){if(P.one){parts.push([[...P.T,[0,0]],'box','wood']);parts.push([[[0,0],[0,p.h],...P.one.slice(P.T.length)],'mound','dirt'])}else{parts.push([P.T,'box','wood']);parts.push([P.L,'mound','dirt'])}}
+else if(p.plat){parts.push([P.T,'box',v.mat==='madera'?'wood':v.mat==='roca'?'rock':'dirt']);parts.push([P.L,'mound','dirt'])}
+else if(v.fam==='hip'&&P.one){parts.push([[...P.T,[0,0]],'mound','dirt']);parts.push([[[0,0],[0,p.h],...P.one.slice(P.T.length)],'mound','dirt',0.6])}
+else polys.forEach(pts=>parts.push([pts,'mound','dirt']));
+parts.forEach(([pts,kind,key,rot])=>{const sh=pts.map(q=>[q[0]-cx,q[1]]);let geo;
+if(kind==='box'){geo=new THREE.ExtrudeGeometry(new THREE.Shape(sh.map(q=>new THREE.Vector2(q[0],q[1]))),{depth:dep,bevelEnabled:false});geo.translate(0,0,-dep/2)}else geo=moundGeo(sh,hw);
+const m=part(geo,key,kind==='mound');if(rot){m.position.x=-cx;m.rotation.y=rot;m.children.forEach(c=>c.position.x=cx)}g.add(m)});
+if(v.mat==='madera'&&p.plat)[[-s.lt-cx+0.15,hw-0.15],[-s.lt-cx+0.15,-hw+0.15],[-cx-0.15,hw-0.15],[-cx-0.15,-hw+0.15]].forEach(([x,z])=>{const q=part(new THREE.BoxGeometry(0.14,p.h,0.14),'trunk');q.position.set(x,p.h/2,z);g.add(q)});
+h=Math.max(p.h,s.K)+0.5;
+if(it===sel){const x0=Math.min(...all.map(q=>q[0]))-cx,x1=Math.max(...all.map(q=>q[0]))-cx,ym=new THREE.MeshBasicMaterial({color:0xffd23f});const bar=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,0.08,0.08),ym);bar.position.set((x0+x1)/2,0.15,dep/2+0.7);g.add(bar);[x0,x1].forEach(x=>{const t=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.6,0.08),ym);t.position.set(x,0.3,dep/2+0.7);g.add(t)});const lipX=p.plat?-cx:-cx;const vb=new THREE.Mesh(new THREE.BoxGeometry(0.08,p.h,0.08),ym);vb.position.set(lipX,p.h/2,dep/2+0.7);g.add(vb)}}}
+if(it===sel){const ring=new THREE.Mesh(new THREE.TorusGeometry(isJump(it.t)?5:3,0.12,6,40),new THREE.MeshBasicMaterial({color:0xffd23f}));ring.rotation.x=Math.PI/2;ring.position.y=0.15;g.add(ring)}
+g.position.set(it.x,0,it.z);g.rotation.y=flat?0:(it.r||0);g.userData={it,h};return g}
+let RC=null;const BC=new Map();
+function makeRC(){BC.clear();if(M.route.length<2){RC=null;return}const curve=new THREE.CatmullRomCurve3(M.route.map(p=>new THREE.Vector3(p.x,0,p.z)),false,'centripetal');const L=curve.getLength(),N=Math.max(100,Math.ceil(L*4));RC={curve,L,N,pts:curve.getSpacedPoints(N)}}
+const wrapA=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a};
+function headAt(u){const t=RC.curve.getTangentAt(Math.max(0,Math.min(1,u)));return Math.atan2(t.z,t.x)}
+function proj(pt){if(!RC)return null;let bi=0,bd=1e18;for(let i=0;i<RC.pts.length;i++){const p=RC.pts[i],d=(p.x-pt.x)**2+(p.z-pt.z)**2;if(d<bd){bd=d;bi=i}}const u=bi/RC.N,p=RC.pts[bi];return{d:Math.sqrt(bd),s:u*RC.L,u,ang:-headAt(u),px:p.x,pz:p.z}}
+function snapIt(it){if(!isJump(it.t)||!RC)return false;const q=proj(it);if(q&&q.d<8){it.x=+q.px.toFixed(2);it.z=+q.pz.toFixed(2);it.r=q.ang;return true}return false}
+function speedAt(it){if(!RC)return null;const q=proj(it);if(!q||q.d>5)return null;const th=Math.atan(M.slope/100),drop=(q.px-M.route[0].x)*Math.sin(th),fr=0.05*q.s*Math.cos(th);return{v:Math.sqrt(Math.max(0,(M.v0/3.6)**2+2*S.G*(drop-fr)))*3.6,s:q.s}}
+function curvAt(u){const du=1/RC.L;return wrapA(headAt(u+du)-headAt(u-du))/2}
+function turnAt(u0){if(!RC)return null;const th=1/20,du=0.25/RC.L;let u=u0;
+if(Math.abs(curvAt(u))<th){let f=null;for(let k=1;k<=32&&f===null;k++)for(const sg of[-1,1]){const x=u0+sg*k*du;if(x>0&&x<1&&Math.abs(curvAt(x))>=th){f=x;break}}if(f===null)return null;u=f}
+const sg=Math.sign(curvAt(u)),ok=x=>x>0&&x<1&&Math.sign(curvAt(x))===sg&&Math.abs(curvAt(x))>=th*0.5;let a=u,b=u;while(ok(a-du)&&(u-a)*RC.L<22)a-=du;while(ok(b+du)&&(b-u)*RC.L<22)b+=du;
+const ang=wrapA(headAt(b)-headAt(a)),len=(b-a)*RC.L;if(Math.abs(ang)<0.35||len<1)return null;return{a,b,ang,len,r:len/Math.abs(ang),sign:sg,deg:Math.abs(ang)*R2D}}
+function bermInfo(it){if(BC.has(it))return BC.get(it);let B=null;const q=proj(it);if(q&&q.d<8){const T=turnAt(q.u);if(T){const sp=speedAt(it),v=(sp?sp.v:20)/3.6;let bank=Math.atan(v*v/(S.G*T.r))*R2D;bank=Math.max(25,Math.min(60,bank));const h=Math.max(0.6,Math.min(2.2,1.6*Math.sin(bank*D2R)+0.25)),area=h*(h/Math.tan(bank*D2R)+0.9+h*0.8)/2;B={...T,bank,h,v:sp?sp.v:null,total:T.len+4,car:Math.ceil(area*(T.len+4)/0.06),vd:Math.round(Math.sqrt(S.G*T.r*Math.tan(bank*D2R))*3.6)}}}BC.set(it,B);return B}
+function bermGeo(B,cx,cz){const ex=2/RC.L,a=Math.max(0,B.a-ex),b=Math.min(1,B.b+ex),n=48,pos=[],idx=[],tb=Math.tan(B.bank*D2R);
+for(let i=0;i<=n;i++){const u=a+(b-a)*i/n,p=RC.curve.getPointAt(u),t=RC.curve.getTangentAt(u),ox=B.sign*t.z,oz=-B.sign*t.x,f=Math.min(1,i/(n*0.22),(n-i)/(n*0.22)),H=B.h*Math.max(0.05,f),oi=0.55,ot=oi+H/tb+0.05,ob=ot+0.95+H*0.8;
+[[oi,0.03],[ot,H],[ot+0.35,H],[ob,0.03]].forEach(([o,y])=>pos.push(p.x+ox*o-cx,y,p.z+oz*o-cz));
+if(i<n){const k=i*4;for(let j=0;j<3;j++)idx.push(k+j,k+j+4,k+j+1,k+j+1,k+j+4,k+j+5)}}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g}
+function jdims(it){const v=VBY[it.t];let {p,s}=dims(v,M.lvl),fit=false;if(M.fit!==false&&v.fam!=='rodillos'){const sp=speedAt(it);if(sp){const tv=Math.round(Math.max(p.v*0.8,Math.min(p.v*1.3,sp.v-1)));if(tv!==p.v){const p2={...p,v:tv},s2=S.sim(p2);if(s2.ok){p=p2;s=s2;fit=true}}}}return{p,s,fit}}
+function jfacts(it){const v=VBY[it.t];
+if(v.fam==='peralte'){const B=bermInfo(it);if(B)return{berm:B,need:0,list:[['Curva',Math.round(B.deg)+'°'],['Radio de la curva',f1(B.r)+' m'],['Largo del peralte',f1(B.total)+' m'],['Alto de la pared',f1(B.h)+' m'],['Inclinación',Math.round(B.bank)+'°'],['Velocidad ideal',B.vd+' km/h'],['Llegas a',B.v?Math.round(B.v)+' km/h':'sin ruta'],['Tierra',B.car+' carretillas']]};const F=facts(v,M.lvl);return{need:0,list:F.list}}
+if(v.fam==='wallride'||v.fam==='rodillos'){const F=facts(v,M.lvl);return{list:F.list,need:F.v}}
+const {p,s,fit}=jdims(it),len=s.lt+s.xk+s.ll+2;let vol=S.volume(p,s,1.5);if(v.mat==='madera'&&p.plat)vol-=p.h*s.lt*1.5;if(v.mat==='roca')vol=s.K*s.ll/2*1.5;const car=Math.max(2,Math.ceil(vol/0.06));
+const list=[['Hecho para',p.v+' km/h'],[p.plat?'Alto del drop':'Alto del labio',f1(p.h)+' m']];if(!p.plat)list.push(['Ángulo del labio',p.a+'°'],['Rampa de subida',f1(s.lt)+' m']);
+list.push([p.deck?'Largo de la mesa':'Hueco hasta la recepción',f1(s.xk)+' m'],['Alto de la recepción',f1(s.K)+' m'],['Largo de la recepción',f1(s.ll+2)+' m'],['Largo total',f1(len)+' m'],['Vuelas',f1(s.x)+' m'],['Tierra',car+' carretillas']);
+return{p,s,fit,len,list,need:p.v}}
+const needOf=it=>isJump(it.t)?jfacts(it).need:0;
+function meas(it){const v=VBY[it.t],J=jfacts(it);if(J.berm)return`curva ${Math.round(J.berm.deg)}°, radio ${f1(J.berm.r)} m<br>${f1(J.berm.total)} m largo, ${f1(J.berm.h)} m alto, ${Math.round(J.berm.bank)}°`;if(J.p)return`labio ${f1(J.p.h)} m, ${J.p.deck?'mesa':'hueco'} ${f1(J.s.xk)} m<br>total ${f1(J.len)} m`;if(v.fam==='peralte')return'ponlo en una curva';const g=k=>(J.list.find(x=>x[0].startsWith(k))||[0,'?'])[1];if(v.fam==='rodillos')return`lomas de ${g('Alto')}, cada ${g('Entre')}`;return`alto ${g('Alto')}, largo ${g('Largo')}`}
+function labelHTML(it){const v=VBY[it.t],need=needOf(it),sp=speedAt(it),J=jfacts(it);if(v.fam==='peralte')return`<b>Peralte</b><br>${J.berm?`para <b>${J.berm.vd} km/h</b>${sp?`, llegas a ${Math.round(sp.v)}`:''}<br>`:''}${meas(it)}`;return`<b>${esc(nameOf(it.t))}</b><br>necesitas <b>${need} km/h</b>${sp?`, llegas a ${Math.round(sp.v)}`:''}<br>${meas(it)}`}
+function pathMesh(){const T=THEMES[theme];if(M.route.length<2)return;
+const curve=new THREE.CatmullRomCurve3(M.route.map(p=>new THREE.Vector3(p.x,0,p.z)),false,'centripetal'),n=Math.max(20,M.route.length*20),pos=[],idx=[];
+for(let i=0;i<=n;i++){const p=curve.getPoint(i/n),t=curve.getTangent(i/n),nx=-t.z,nz=t.x;pos.push(p.x+nx*0.75,0.07,p.z+nz*0.75,p.x-nx*0.75,0.07,p.z-nz*0.75);if(i<n){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+const m=T.neon?new THREE.MeshBasicMaterial({color:T.path,side:THREE.DoubleSide}):new THREE.MeshStandardMaterial({color:T.path,roughness:1,side:THREE.DoubleSide});
+const mesh=new THREE.Mesh(g,m);mesh.receiveShadow=true;routeG.add(mesh)}
+const labels=[];
+function rebuild(){
+makeRC();
+$('#bUndo').disabled=!hist.length;$('#bRedo').disabled=!fut.length;
+world.rotation.z=-Math.atan(M.slope/100);
+objs.clear();routeG.clear();labels.forEach(l=>l.el.remove());labels.length=0;
+M.items.forEach(it=>{const g=build(it);objs.add(g);if(isJump(it.t)){const el=document.createElement('div');el.className='lbl'+(it===sel?' sel':'');const sp=speedAt(it),need=needOf(it);
+el.innerHTML=labelHTML(it);if(sp&&need&&sp.v+1<need)el.classList.add('bad');
+el.onclick=e=>{e.stopPropagation();select(it)};stage.appendChild(el);labels.push({el,g,it})}});
+pathMesh();
+if(RC){const pm=new THREE.MeshStandardMaterial({color:0xffffff});const mk=(d,txt)=>{const p=RC.curve.getPointAt(Math.min(1,d/RC.L)),post=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,0.9,6),pm);post.position.set(p.x,0.45,p.z);post.castShadow=true;routeG.add(post);const g=new THREE.Group();g.position.set(p.x,0,p.z);g.userData={h:-1.3};routeG.add(g);const el=document.createElement('div');el.className='lbl dist';el.textContent=txt;stage.appendChild(el);labels.push({el,g,it:null,dist:true})};for(let d=10;d<RC.L-4;d+=10)mk(d,d+' m');mk(RC.L,'Fin: '+Math.round(RC.L)+' m')}
+M.route.forEach((p,i)=>{const last=i===M.route.length-1;if(i&&!last&&!routeMode)return;const m=new THREE.Mesh(new THREE.CylinderGeometry(i===0||last?0.6:0.3,i===0||last?0.6:0.3,i===0||last?1.6:0.5,12),new THREE.MeshStandardMaterial({color:i===0?0x2e9a5e:last?0xe0522b:0xffffff}));m.position.set(p.x,i===0||last?0.8:0.25,p.z);m.castShadow=true;routeG.add(m)});
+document.querySelectorAll('#mFit button').forEach(b=>b.classList.toggle('on',(M.fit!==false)===(b.dataset.v==='1')));
+[['#mP','slope',1],['#mN','lvl',0],['#mV0','v0',1]].forEach(([id,k,n])=>document.querySelectorAll(id+' button').forEach(b=>b.classList.toggle('on',(n?+b.dataset.v:b.dataset.v)===M[k])));
+summary();advice();budget()}
+const snap=()=>{hist.push(JSON.stringify(M));if(hist.length>60)hist.shift();fut=[]};
+function commit(){store.set('saltos-3d-hist',hist.slice(-30));if(store.set('saltos-3d-v3',M))$('#mapNote').textContent='Tu plano se guarda en este navegador.';rebuild()}
+let hintT=null;function hint(t,go){const h=$('#hint');h.textContent=t;h.classList.toggle('go',!!go);h.classList.remove('fade');clearTimeout(hintT);hintT=setTimeout(()=>{if(!routeMode&&!ride&&!moving)h.classList.add('fade')},5000)}
+const baseHint=()=>hint(routeMode?'Arrastra el dedo por donde bajas, empezando por la salida.':'Toca el suelo para añadir. Toca un salto o un árbol para ver su ficha.',routeMode);
+const sheet=$('#sheet');
+function closeSheet(){sheet.classList.remove('show');stage.classList.remove('half');pending=null}
+function openSheet(){sheet.classList.add('show');stage.classList.add('half');$('#p2').scrollTop=0}
+function select(it){sel=it;moving=null;rebuild();focus(it);const v=VBY[it.t];let h=`<button class="x" data-k="close">Cerrar</button><h3>${esc(nameOf(it.t))}</h3>`;
+if(v){const J=jfacts(it),sp=speedAt(it);
+h+=`<div style="max-width:300px;margin:8px 0;border-radius:4px;overflow:hidden">${S.draw(v,{lvl:M.lvl,ar:2.4})}</div><p style="margin:4px 0">${v.ds}</p>`;
+if(v.fam==='peralte')h+=J.berm?`<p style="margin:4px 0"><b>Ajustado a esta curva, para ${J.berm.vd} km/h.</b> Curva de ${Math.round(J.berm.deg)}° con radio de ${f1(J.berm.r)} m${J.berm.v?` y llegas a ${Math.round(J.berm.v)} km/h`:''}. La pared va por fuera de la curva: ${f1(J.berm.h)} m de alto, inclinada ${Math.round(J.berm.bank)}°, desde 2 m antes de la curva hasta 2 m después (${f1(J.berm.total)} m en total).</p>`:`<p class="warn">Ponlo encima de una curva de la ruta y se adapta solo a ella.</p>`;
+else h+=`<p style="margin:4px 0"><b>${J.fit?'Ajustado a tu velocidad aquí:':'Necesitas'} ${J.need} km/h.</b> ${sp?(sp.v+1<J.need?`<span style="color:var(--amb)">Llegas a ${Math.round(sp.v)}: te faltan ${Math.round(J.need-sp.v)}.</span>`:`Llegas a ${Math.round(sp.v)} km/h.`):'<span class="mut">No está en la ruta.</span>'}${sp?` Está a ${f1(sp.s)} m de la salida.`:''}</p>`;
+h+=`<ul class="mut" style="columns:2;column-gap:20px">${J.list.map(x=>`<li>${x[0]}: <b style="color:var(--ink)">${x[1]}</b></li>`).join('')}</ul><p class="mut">Consejo: ${v.tips[0]}</p>`}
+else{const q=proj(it),nj=M.items.filter(o=>isJump(o.t)).map(o=>({o,d:Math.hypot(o.x-it.x,o.z-it.z)})).sort((a,b)=>a.d-b.d)[0];
+h+=`<p>${VEGINFO[it.t]||''}</p><ul class="mut"><li>Distancia a la ruta: <b style="color:var(--ink)">${q?f1(q.d)+' m':'no hay ruta'}</b></li>${nj?`<li>Salto más cercano: <b style="color:var(--ink)">${esc(nameOf(nj.o.t))} a ${f1(nj.d)} m</b>${nj.d<4?' (demasiado cerca, deja 3 a 4 m)':''}</li>`:''}</ul>`}
+h+=`<div class="row">${v?'<button data-k="ficha" class="pri">Cómo se construye</button>':''}<button data-k="rl">Girar ⟲</button><button data-k="rr">Girar ⟳</button><button data-k="mv">Mover</button><button data-k="rm">Quitar</button></div>`;
+sheet.innerHTML=h;openSheet()}
+function openAdd(pt){pending=pt;sel=null;rebuild();
+sheet.innerHTML=`<button class="x" data-k="close">Cerrar</button><h3>¿Qué pones aquí?</h3>
+<p class="mut" style="margin:6px 0 2px">Árboles y terreno</p><div class="add">${VEG.map(x=>`<button data-add="${x[0]}">${x[1]}</button>`).join('')}</div>
+<p class="mut" style="margin:6px 0 2px">Saltos</p><div class="add">${V.map(v=>`<button data-add="${v.id}">${v.n}</button>`).join('')}</div>`;
+openSheet()}
+sheet.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,a=b.dataset.add;
+if(k==='close'){closeSheet();sel=null;rebuild();return}
+if(a&&pending){snap();const it={t:a,x:pending.x,z:pending.z,r:0};const ok=snapIt(it);M.items.push(it);closeSheet();commit();select(it);if(isJump(a))hint(ok?'Colocado encima de la ruta, mirando hacia la bajada.':'Está lejos de la ruta: dibuja la ruta o muévelo cerca para que se coloque solo.',true);return}
+if(!sel)return;
+if(k==='ficha'){S.open(sel.t,M.lvl);return}
+if(k==='rl'||k==='rr'){snap();sel.r=(sel.r||0)+(k==='rl'?1:-1)*Math.PI/12;commit();select(sel);return}
+if(k==='mv'){moving=sel;closeSheet();hint('Toca dónde quieres ponerlo',true);return}
+if(k==='rm'){snap();M.items.splice(M.items.indexOf(sel),1);sel=null;closeSheet();commit();hint('Quitado. Pulsa «Deshacer» si te has equivocado.',true)}};
+document.querySelectorAll('#ptabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#ptabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pt').forEach(x=>x.hidden=x.dataset.t!==b.dataset.t);store.set('saltos-ptab',b.dataset.t)});{const t=store.get('saltos-ptab','rec'),b=document.querySelector(`#ptabs button[data-t="${t}"]`);if(b)b.click()}
+const more=$('#more');const setMore=o=>{more.classList.toggle('show',o);$('#bMore').setAttribute('aria-expanded',o)};$('#bMore').onclick=()=>setMore(!more.classList.contains('show'));more.addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('.chips'))setTimeout(()=>setMore(false),0)});
+let stroke=null,strokeLine=null,camSave=null;
+function camTopFit(){const asp=stage.clientWidth/(stage.clientHeight||1),t=Math.tan(22.5*D2R),d=Math.max((D/2+2)/t,(W/2+2)/(t*asp))*1.02;cam.position.set(0,d,0.01);ctl.target.set(0,0,0);ctl.update()}
+function endRouteMode(){routeMode=false;ctl.enabled=true;stroke=null;if(strokeLine){world.remove(strokeLine);strokeLine=null}$('#bRoute').textContent='✎ Dibujar ruta';$('#bRoute').classList.remove('on');if(camSave){cam.position.copy(camSave.p);ctl.target.copy(camSave.t);camSave=null}}
+$('#bRoute').onclick=()=>{setMore(false);closeSheet();if(routeMode){endRouteMode();baseHint();return}routeMode=true;ctl.enabled=false;camSave={p:cam.position.clone(),t:ctl.target.clone()};camTopFit();$('#bRoute').textContent='✕ Cancelar';$('#bRoute').classList.add('on');hint('Arrastra el dedo por donde bajas, empezando por la salida. Al soltar se crea la ruta.',true)};
+$('#bUndo').onclick=()=>{const h=hist.pop();if(h){fut.push(JSON.stringify(M));M=JSON.parse(h);sel=null;closeSheet();commit();hint('Deshecho.',true)}else hint('No hay nada que deshacer.')};
+$('#bRedo').onclick=()=>{const f=fut.pop();if(f){hist.push(JSON.stringify(M));M=JSON.parse(f);sel=null;closeSheet();commit();hint('Rehecho.',true)}else hint('No hay nada que rehacer.')};
+$('#bAll').onclick=()=>{if(!hist.length){hint('No hay cambios que deshacer.');return}const first=hist[0];hist.push(JSON.stringify(M));fut=[];M=JSON.parse(first);sel=null;closeSheet();commit();hint('Todos los cambios deshechos. Pulsa «Deshacer» si querías volver.',true)};
+$('#bClear').onclick=()=>{if(!M.items.length&&!M.route.length){hint('El plano ya está vacío.');return}snap();M.items=[];M.route=[];sel=null;closeSheet();commit();hint('Todo quitado. Pulsa «Deshacer» para recuperarlo.',true)};
+window.getPlanoLine=()=>{const js=ordered().filter(j=>j.sp).map(j=>({t:j.i.t,s:j.sp.s}));const cs=turns().filter(t=>!M.items.some(i=>i.t==='peralte-tierra'&&Math.hypot(i.x-t.p.x,i.z-t.p.z)<9)).map(t=>({t:'curva',s:t.s}));let prev=0;return{slope:M.slope,v0:M.v0,lvl:M.lvl,items:[...js,...cs].sort((a,b)=>a.s-b.s).map(o=>{const g=Math.round(o.s-prev);prev=o.s;return{t:o.t,gap:Math.max(0,g)}})}};
+$('#bSample').onclick=()=>{snap();M=JSON.parse(JSON.stringify(SAMPLE));makeRC();M.items.forEach(snapIt);sel=null;closeSheet();commit();hint('Plano de ejemplo cargado.',true)};
+$('#bCam').onclick=()=>{if(topView)camHome();else{topView=true;cam.position.set(0.01,80,0.01);ctl.target.set(0,0,0);$('#bCam').textContent='Ver en 3D'}};
+$('#clrRoute').onclick=()=>{snap();M.route=[];commit()};
+$('#styles').innerHTML=Object.entries(THEMES).map(([k,t])=>`<button data-s="${k}"><span class="sws">${t.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${t.n}</button>`).join('');
+$('#styles').onclick=e=>{const b=e.target.closest('button');if(b){theme=b.dataset.s;store.set('saltos-estilo',theme);applyTheme()}};
+window.__setStyle=k=>{theme=k;applyTheme()};
+$('#mP').innerHTML=[0,5,10,15,20,25].map(v=>`<button data-v="${v}">${v}%</button>`).join('');
+$('#mN').innerHTML=LV.map(k=>`<button data-v="${k}">${k}</button>`).join('');
+$('#mV0').innerHTML=[0,10,15,20].map(v=>`<button data-v="${v}">${v} km/h</button>`).join('');
+const seg=(id,k,n)=>$(id).onclick=e=>{const b=e.target.closest('button');if(b){snap();M[k]=n?+b.dataset.v:b.dataset.v;commit();if(sel)select(sel)}};
+$('#mFit').innerHTML='<button data-v="1">A mi velocidad</button><button data-v="0">Fijas del nivel</button>';$('#mFit').onclick=e=>{const b=e.target.closest('button');if(b){snap();M.fit=b.dataset.v==='1';commit();if(sel)select(sel)}};
+seg('#mP','slope',1);seg('#mN','lvl',0);seg('#mV0','v0',1);
+
+function routeLen(){let L=0;for(let i=1;i<M.route.length;i++)L+=Math.hypot(M.route[i].x-M.route[i-1].x,M.route[i].z-M.route[i-1].z);return L}
+function ordered(){return M.items.filter(i=>isJump(i.t)).map(i=>({i,sp:speedAt(i),need:needOf(i)})).sort((a,b)=>(a.sp?.s??1e9)-(b.sp?.s??1e9))}
+function summary(){const L=RC?RC.L:0,js=ordered();
+let h=`<p style="margin:4px 0"><b style="color:var(--g);font-size:20px">${f1(L)} m</b> de ruta, bajas ${f1(L*M.slope/100)} m y tienes ${js.length} saltos.</p>`;
+if(!M.route.length)h+=`<p class="mut">Pulsa «Dibujar ruta» arriba del plano y toca por dónde bajas.</p>`;
+if(js.length)h+='<ol>'+js.map((j,k)=>{const prev=k&&js[k-1].sp&&j.sp?j.sp.s-js[k-1].sp.s:null,pe=VBY[j.i.t].fam==='peralte';
+return`<li><b>${esc(nameOf(j.i.t))}</b>${j.sp?` a ${f1(j.sp.s)} m de la salida${prev!=null?` (${f1(prev)} m después del anterior)`:''}`:''}: ${meas(j.i).replace('<br>',', ')}. ${pe?(j.sp?`Llegas a ${Math.round(j.sp.v)} km/h.`:''):`Hecho para <b>${j.need} km/h</b>${j.sp?(j.sp.v+1<j.need?`, <span style="color:var(--amb)">llegas a ${Math.round(j.sp.v)}</span>`:`, llegas a ${Math.round(j.sp.v)}`):', fuera de la ruta'}.`}</li>`}).join('')+'</ol>';
+$('#sum').innerHTML=h}
+$('#goal').innerHTML=[['aire','Más aire'],['rapido','Más rápido'],['seguro','Más seguro'],['veg','Vegetación']].map(g=>`<button data-g="${g[0]}">${g[1]}</button>`).join('');
+$('#goal').onclick=e=>{const b=e.target.closest('button');if(b){goal=b.dataset.g;advice()}};
+function turns(){const out=[];let acc=0;for(let i=1;i<M.route.length-1;i++){const a=M.route[i-1],b=M.route[i],c=M.route[i+1];acc+=Math.hypot(b.x-a.x,b.z-a.z);const d=Math.abs(Math.atan2(c.z-b.z,c.x-b.x)-Math.atan2(b.z-a.z,b.x-a.x))*180/Math.PI;const ang=d>180?360-d:d;if(ang>35)out.push({p:b,s:acc,ang})}return out}
+function advice(){document.querySelectorAll('#goal button').forEach(b=>b.classList.toggle('on',b.dataset.g===goal));
+const js=ordered(),out=[];const short=js.filter(j=>j.sp&&j.sp.v+1<j.need),spare=js.filter(j=>j.sp&&j.sp.v>j.need+5);
+const near=M.items.filter(i=>isJump(i.t)).map(j=>({j,o:M.items.find(o=>!isJump(o.t)&&o.t!=='arbusto'&&Math.hypot(o.x-j.x,o.z-j.z)<4)})).filter(x=>x.o);
+const close=[];for(let a=1;a<js.length;a++)if(js[a].sp&&js[a-1].sp&&js[a].sp.s-js[a-1].sp.s<10)close.push(js[a]);
+const T=turns().filter(t=>!M.items.some(i=>i.t==='peralte-tierra'&&Math.hypot(i.x-t.p.x,i.z-t.p.z)<9));
+if(goal==='aire'){spare.forEach(j=>out.push(`<b>${esc(nameOf(j.i.t))}:</b> te sobran ${Math.round(j.sp.v-j.need)} km/h. Sube el labio 10 a 20 cm o 3 grados más, y alarga la recepción.`));
+if(M.slope>=10&&!M.items.some(i=>i.t==='stepdown'))out.push('Con esta cuesta, un <b>step-down</b> te da mucho aire sin ir más rápido.');
+if(js.some(j=>j.i.t==='mesa-tierra')&&M.lvl!=='Principiante')out.push('Cuando domines la mesa, conviértela en <b>doble</b> vaciando el centro.');
+out.push('Haz «pop» en el labio: empuja la bici contra el labio justo al final.')}
+if(goal==='rapido'){T.forEach(t=>out.push(`Curva a ${Math.round(t.s)} m de la salida: pon un <b>peralte</b> y no tendrás que frenar.`));
+short.forEach(j=>out.push(`Antes del <b>${esc(nameOf(j.i.t))}</b> te faltan ${Math.round(j.need-j.sp.v)} km/h: pon <b>rodillos</b> antes para bombear o empieza la ruta más arriba.`));
+if(M.slope<5)out.push('Casi sin cuesta: vas a tener que pedalear. Los rodillos te ayudan a mantener la velocidad.');
+out.push('Que las recepciones tengan pendiente: te devuelven la velocidad.')}
+if(goal==='seguro'){short.forEach(j=>out.push(`<b>${esc(nameOf(j.i.t))}:</b> llegas a ${Math.round(j.sp.v)} km/h y pide ${j.need}. Peligro de quedarte corto. ${VBY[j.i.t].fam==='doble'?'Cámbialo por una mesa.':'Hazlo más pequeño o baja de nivel.'}`));
+close.forEach(j=>out.push(`El <b>${esc(nameOf(j.i.t))}</b> está a menos de 10 m del anterior: sepáralo para tener tiempo de recolocarte.`));
+near.forEach(x=>out.push(`Hay un <b>${esc(nameOf(x.o.t).toLowerCase())}</b> a menos de 4 m del <b>${esc(nameOf(x.j.t))}</b>. Mueve el salto o protege el obstáculo.`));
+if(M.lvl==='Principiante'&&M.items.some(i=>VBY[i.t]&&VBY[i.t].fam==='doble'))out.push('Para principiante, mejor <b>mesas</b> que dobles.');
+out.push('Deja al menos 5 m libres después de la última recepción para frenar.')}
+if(goal==='veg'){const trees=M.items.filter(i=>['pino','encina','chopo'].includes(i.t));
+near.forEach(x=>out.push(`<b>${esc(nameOf(x.o.t))}</b> pegado al <b>${esc(nameOf(x.j.t))}</b>: aléjalo 3 a 4 m. No caves sobre sus raíces.`));
+if(trees.length)out.push(`Tienes ${trees.length} árboles: pasa la línea entre ellos y usa su sombra para los labios, así la tierra no se seca.`);
+if(M.items.some(i=>i.t==='tronco'))out.push('El tronco caído puede ser un obstáculo para saltar, pero nunca lo metas dentro de un salto de tierra.');
+out.push('Tapa los lados de los saltos con la capa vegetal que quitaste: así la lluvia no se los lleva.','Poda ramas bajas hasta 3 m de altura sobre la línea, sin cortar árboles.')}
+$('#adv').innerHTML=`<ul>${out.map(x=>`<li>${x}</li>`).join('')}</ul>`}
+
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null;
+function groundAt(e){const r=renderer.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);const h=ray.intersectObject(ground)[0];if(!h)return null;const lp=world.worldToLocal(h.point.clone());return{x:Math.max(-W/2,Math.min(W/2,lp.x)),z:Math.max(-D/2,Math.min(D/2,lp.z))}}
+function simplify(pts,tol){if(pts.length<3)return pts;const a=pts[0],b=pts[pts.length-1],dx=b.x-a.x,dz=b.z-a.z,L=Math.hypot(dx,dz)||1e-6;let mi=0,md=0;for(let i=1;i<pts.length-1;i++){const d=Math.abs((pts[i].x-a.x)*dz-(pts[i].z-a.z)*dx)/L;if(d>md){md=d;mi=i}}if(md<tol)return[a,b];return[...simplify(pts.slice(0,mi+1),tol).slice(0,-1),...simplify(pts.slice(mi),tol)]}
+function drawStroke(){if(strokeLine)world.remove(strokeLine);const g=new THREE.BufferGeometry().setFromPoints(stroke.map(p=>new THREE.Vector3(p.x,0.4,p.z)));strokeLine=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xffd23f,linewidth:3}));world.add(strokeLine)}
+renderer.domElement.addEventListener('pointermove',e=>{if(!routeMode||!stroke)return;const p=groundAt(e);if(!p)return;const l=stroke[stroke.length-1];if(Math.hypot(p.x-l.x,p.z-l.z)>0.8){stroke.push(p);drawStroke()}});
+window.addEventListener('pointerup',()=>{if(!routeMode||!stroke)return;let pts=stroke;stroke=null;let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].z-pts[i-1].z);
+if(L<8){if(strokeLine){world.remove(strokeLine);strokeLine=null}hint('Muy corta. Arrastra el dedo a lo largo de toda la bajada.',true);return}
+pts=simplify(pts,0.6).map(p=>({x:+p.x.toFixed(1),z:+p.z.toFixed(1)}));snap();M.route=pts;makeRC();M.items.forEach(snapIt);endRouteMode();commit();{const off=M.items.filter(i=>isJump(i.t)&&(!proj(i)||proj(i).d>1)).length;hint(`Ruta creada: ${Math.round(RC.L)} m.`+(off?` ${off} saltos han quedado lejos: tócalos y pulsa «Mover».`:' Los saltos se han colocado encima.'),true)}});
+renderer.domElement.addEventListener('pointerdown',e=>{setMore(false);if(routeMode){const p=groundAt(e);if(p){stroke=[p];drawStroke()}return}camGoal=null;down={x:e.clientX,y:e.clientY,t:performance.now()}});
+renderer.domElement.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y),dt=performance.now()-down.t;down=null;if(moved>8||dt>600)return;
+const r=renderer.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
+const hg=ray.intersectObject(ground)[0],lp=hg?world.worldToLocal(hg.point.clone()):null,pt=lp?{x:+Math.max(-W/2,Math.min(W/2,lp.x)).toFixed(1),z:+Math.max(-D/2,Math.min(D/2,lp.z)).toFixed(1)}:null;
+if(routeMode)return;
+if(moving){if(pt){snap();moving.x=pt.x;moving.z=pt.z;snapIt(moving);const it=moving;moving=null;commit();select(it);baseHint()}return}
+const hit=ray.intersectObjects(objs.children,true).find(h=>h.object.isMesh);
+if(hit){let o=hit.object;while(o&&!o.userData.it)o=o.parent;if(o){select(o.userData.it);return}}
+if(pt){if(sheet.classList.contains('show')&&!pending){closeSheet();sel=null;rebuild();return}openAdd(pt)}});
+
+const v3=new THREE.Vector3();
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(resize);ro.observe(stage);
+let camGoal=null;
+function focus(it){const wp=world.localToWorld(new THREE.Vector3(it.x,0,it.z)),port=stage.clientWidth/(stage.clientHeight||1)<0.9;const off=isJump(it.t)?(port?new THREE.Vector3(-17,13,3):new THREE.Vector3(-14,11,12)):(port?new THREE.Vector3(-13,10,2):new THREE.Vector3(-11,9,9));camGoal={t:wp,p:wp.clone().add(off),n:0};topView=false;$('#bCam').textContent='Ver desde arriba'}
+function loop(){requestAnimationFrame(loop);const rdt=Math.min(0.05,rclock.getDelta())*(typeof RT!=='undefined'?RT.slow:1);if(!$('#p2').classList.contains('show'))return;if(ride)rideStep(rdt);if(camGoal){ctl.target.lerp(camGoal.t,0.12);cam.position.lerp(camGoal.p,0.12);if(++camGoal.n>60)camGoal=null}ctl.update();renderer.render(scene,cam);
+const w=stage.clientWidth,h=stage.clientHeight,tb=$('.stb'),placed=[{l:0,r:w,t:-999,b:tb?tb.offsetTop+tb.offsetHeight:0}];
+labels.map(L=>{L.g.getWorldPosition(v3);const dist=v3.distanceTo(cam.position);v3.y+=L.g.userData.h+2.6;v3.project(cam);return{L,x:(v3.x+1)/2*w,y:(1-v3.y)/2*h,ok:v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05,dist}}).sort((a,b)=>{const pr=o=>o.L.it&&o.L.it===sel?0:o.L.dist?2:1;return pr(a)-pr(b)||a.dist-b.dist}).forEach(o=>{const el=o.L.el;let vis=showLbl&&o.ok;if(vis){const bw=el.offsetWidth||150,bh=el.offsetHeight||34,r={l:o.x-bw/2,r:o.x+bw/2,t:o.y-bh,b:o.y};if(placed.some(q=>r.l<q.r&&r.r>q.l&&r.t<q.b&&r.b>q.t))vis=false;else placed.push(r)}el.style.visibility=vis?'visible':'hidden';el.style.transform=`translate(${o.x.toFixed(0)}px,${o.y.toFixed(0)}px) translate(-50%,-100%)`})}
+
+/* ---------- Tamaño del plano ---------- */
+const SIZES=[[40,30,'Pequeño 40×30 m'],[60,40,'Normal 60×40 m'],[100,60,'Grande 100×60 m'],[150,80,'Muy grande 150×80 m']];
+$('#sizes').innerHTML=SIZES.map(z=>`<button data-w="${z[0]}" data-d="${z[1]}">${z[2]}</button>`).join('');
+const markSize=()=>document.querySelectorAll('#sizes button').forEach(b=>b.classList.toggle('on',+b.dataset.w===W&&+b.dataset.d===D));
+$('#sizes').onclick=e=>{const b=e.target.closest('button');if(!b)return;snap();W=+b.dataset.w;D=+b.dataset.d;M.size=[W,D];applyTheme();camHome();commit();markSize();hint(`Plano de ${W}×${D} m.`,true)};
+
+/* ---------- Generador de líneas ---------- */
+const GEN={aire:{n:'Mucho aire',seg:32,amp:0.12,gap:10,pat:['rodillos','mesa-tierra','doble-tierra','stepdown','doble-tierra','drop-madera','doble-tierra','stepup']},
+rapido:{n:'Rápida',seg:22,amp:0.26,gap:9,pat:['rodillos','mesa-tierra','rodillos','kicker-tierra','mesa-tierra','rodillos','mesa-tierra']},
+seguro:{n:'Segura',seg:24,amp:0.2,gap:15,pat:['rodillos','mesa-tierra','drop-tierra','mesa-tierra','rodillos','mesa-tierra']},
+flow:{n:'Flow',seg:16,amp:0.34,gap:11,pat:['rodillos','mesa-tierra','hip','rodillos','mesa-tierra','stepup','mesa-tierra']}};
+$('#gen').innerHTML=Object.entries(GEN).map(([k,g])=>`<button data-g="${k}">${g.n}</button>`).join('');
+$('#gen').onclick=e=>{const b=e.target.closest('button');if(b)generate(b.dataset.g)};
+function jlen(it){const v=VBY[it.t];if(v.fam==='rodillos')return 12;const J=jfacts(it);return J.len||8}
+function generate(goal){const G0=GEN[goal];snap();closeSheet();stopRide();sel=null;
+const n=Math.max(2,Math.round(W/G0.seg)),pts=[];for(let i=0;i<=n;i++){const x=-W/2+3+(W-6)*i/n;let z=i===0||i===n?(Math.random()-0.5)*D*0.2:(i%2?1:-1)*G0.amp*D*(0.6+Math.random()*0.6);z=Math.max(-D/2+4,Math.min(D/2-4,z));pts.push({x:+x.toFixed(1),z:+z.toFixed(1)})}
+M.route=pts;M.items=[];makeRC();
+const busy=[];
+if(goal!=='aire'||true){turns().forEach(t=>{const q=proj(t.p);if(!q||q.s<8||q.s>RC.L-6)return;if(goal==='aire'&&t.ang<50)return;const it={t:'peralte-tierra',x:q.px,z:q.pz,r:0};M.items.push(it);busy.push([q.s-9,q.s+9])})}
+let s=6,i=0,guard=0;const lvlP=M.lvl==='Principiante';
+while(s<RC.L-8&&guard++<80){const z=busy.find(b=>s+2>b[0]&&s<b[1]);if(z){s=z[1]+1;continue}
+let t=G0.pat[i%G0.pat.length];if(lvlP&&(t==='doble-tierra'||t==='stepup'||t==='hip'))t='mesa-tierra';
+const place=(tt)=>{const tmp={t:tt,x:0,z:0,r:0};const p0=RC.curve.getPointAt(Math.min(1,s/RC.L));tmp.x=p0.x;tmp.z=p0.z;BC.clear();const L=jlen(tmp),c=s+L/2;if(c+L/2>RC.L-3)return null;const pc=RC.curve.getPointAt(c/RC.L);tmp.x=pc.x;tmp.z=pc.z;snapIt(tmp);if(busy.some(b=>c+L/2>b[0]&&c-L/2<b[1]))return null;const sp=speedAt(tmp),need=needOf(tmp);if(VBY[tt].fam!=='rodillos'&&sp&&sp.v+1<need)return 'slow';return{it:tmp,L}};
+let r=place(t);if(r==='slow')r=place('mesa-tierra');if(r==='slow'||!r)r=place('rodillos');
+if(!r||r==='slow'){s+=4;continue}
+M.items.push(r.it);busy.push([s,s+r.L]);s+=r.L+G0.gap*(0.8+Math.random()*0.4);i++}
+const nt=Math.round(W*D/130),kinds=['pino','pino','encina','arbusto','roca','chopo','arbusto','tronco'];let tries=0;
+for(let k=0;k<nt&&tries<nt*20;tries++){const x=(Math.random()-0.5)*(W-4),z=(Math.random()-0.5)*(D-4),q=proj({x,z});if(q&&q.d<6)continue;if(M.items.some(o=>Math.hypot(o.x-x,o.z-z)<4))continue;M.items.push({t:kinds[Math.floor(Math.random()*kinds.length)],x:+x.toFixed(1),z:+z.toFixed(1),r:Math.random()*6});k++}
+commit();camHome();goal&&(document.querySelectorAll('#gen button').forEach(b=>b.classList.toggle('on',b.dataset.g===goal)));
+const nj=M.items.filter(o=>isJump(o.t)).length;hint(`Línea «${G0.n}»: ${Math.round(RC.L)} m y ${nj} elementos.`+(M.slope<8?' Con más cuesta saldrían saltos más grandes.':' Pulsa «Ver bajar» para probarla.'),true)}
+
+/* ---------- Presupuesto y obra ---------- */
+const WOOD={'mesa-madera':60,'drop-madera':180,'kicker-madera':50,'wallride':260};
+function budget(){const its=M.items.filter(i=>isJump(i.t));if(!its.length){$('#budget').innerHTML='<p class="mut">Pon saltos en el plano o pulsa «Créame una línea» para ver cuánto cuesta.</p>';return}
+let car=0,hrs=0,eur=0;const fams=new Set();
+its.forEach(i=>{const J=jfacts(i),t=(J.list.find(x=>x[0].startsWith('Tierra'))||[0,'0'])[1],c=parseInt(t)||0,v=VBY[i.t];car+=c;hrs+=c/6+(v.mat==='madera'?5:0.5);eur+=WOOD[i.t]||0;fams.add(v.fam);if(v.mat==='madera')fams.add('madera')});
+const m3=car*0.06,water=Math.round(car*5),h3=hrs/3,days=Math.max(1,Math.ceil(h3/6));
+const F=[['Tierra',`${car} carretillas`],['Volumen',`${f1(m3)} m³`],['Agua',`${water} litros`],['Horas, 1 persona',`${Math.round(hrs)} h`],['Con 3 personas',`${Math.round(h3)} h`],['Días de obra (3 personas)',`${days}`],['Madera y tornillos',eur?`unos ${eur} €`:'0 €'],['Si traes la tierra',`unos ${Math.round(m3*22+80)} €`],['Herramientas si no tienes',`unos 120 €`]];
+const tips=['Empieza por el primer salto, pruébalo y luego sigue con el siguiente.','Trabaja la tierra al día siguiente de llover: está en su punto de humedad.',`Lleva agua de sobra: unas ${Math.ceil(water/25)} garrafas de 25 L para todo.`,'Deja los labios para el final de cada día y riégalos antes de irte.'];
+if(fams.has('peralte'))tips.push('En los peraltes, cava por dentro de la curva: sacas la tierra que necesitas para la pared.');
+if(fams.has('doble'))tips.push('Haz los dobles primero como mesa y vacía el hueco cuando los saltes bien. Esa tierra va a las recepciones.');
+if(fams.has('madera'))tips.push('Madera tratada autoclave clase 4 y tornillos inoxidables. Compra todo junto y córtalo en casa.');
+if(fams.has('drop'))tips.push('En los drops, haz la recepción antes que la plataforma.');
+if(fams.has('rodillos'))tips.push('Los rodillos se hacen rápido: úsalos para aprovechar la tierra que sobre.');
+$('#budget').innerHTML=`<div class="facts">${F.map(x=>`<div><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('')}</div><p class="mut" style="margin:8px 0">Cálculo aproximado para saltos de 1,5 m de ancho. Una persona mueve unas 6 carretillas a la hora, cavando y compactando.</p><h3 style="font-size:18px">Consejos para la obra</h3><ul>${tips.map(t=>`<li>${t}</li>`).join('')}</ul>`}
+
+/* ---------- Ciclista bajando ---------- */
+function makeRider(){const inner=new THREE.Group(),mt=(c,r=0.6,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,flatShading:true}),P=(x,y,z=0)=>new THREE.Vector3(x,y,z);
+const bar=(grp,a,b,r,mat,seg=8)=>{const v=new THREE.Vector3().subVectors(b,a),m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,v.length(),seg),mat);m.position.copy(a).addScaledVector(v,0.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.clone().normalize());grp.add(m);return m};
+const ball=(grp,p,r,mat)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,10,8),mat);m.position.copy(p);grp.add(m);return m};
+const box=(grp,p,sx,sy,sz,mat,rz=0)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat);m.position.copy(p);m.rotation.z=rz;grp.add(m);return m};
+const bike=new THREE.Group();inner.add(bike);
+const FR=mt(0x3b6f86,0.35,0.45),BLK=mt(0x151515,0.8),GLD=mt(0xd9a23a,0.3,0.6),GRY=mt(0x9aa0a6,0.35,0.6),TIRE=mt(0x1b1b1b,0.95);
+const RA=P(-0.63,0.37),FA=P(0.63,0.37),BB=P(-0.19,0.34),HB=P(0.37,0.88),HT=P(0.32,1.0),ST=P(-0.29,0.8),PIV=P(-0.13,0.46),SM=P(-0.22,0.68),SD=P(0.07,0.58);
+const wheels=[];[RA,FA].forEach(c=>{const w=new THREE.Group();w.position.copy(c);w.add(new THREE.Mesh(new THREE.TorusGeometry(0.33,0.058,8,28),TIRE),new THREE.Mesh(new THREE.TorusGeometry(0.29,0.016,6,28),GRY));for(let i=0;i<8;i++){const a=i/8*Math.PI*2;bar(w,P(0,0),P(Math.cos(a)*0.29,Math.sin(a)*0.29),0.005,GRY,4)}const disc=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.006,18),GRY);disc.rotation.x=Math.PI/2;disc.position.z=0.07;w.add(disc);bike.add(w);wheels.push(w)});
+bar(bike,HB,BB,0.046,FR);bar(bike,HT,ST,0.033,FR);bar(bike,BB,ST,0.034,FR);bar(bike,HB,HT,0.043,FR);bar(bike,P(0.13,0.62),SD,0.022,FR);
+[-0.065,0.065].forEach(z=>{bar(bike,P(PIV.x,PIV.y,z),P(RA.x,RA.y,z),0.022,FR);bar(bike,P(RA.x,RA.y,z),P(SM.x,SM.y,z),0.018,FR)});
+bar(bike,SM,SD,0.03,BLK);bar(bike,P(-0.12,0.665),P(0.02,0.62),0.042,GLD);
+const fd=new THREE.Vector3().subVectors(HB,FA).normalize();[-0.075,0.075].forEach(z=>{const mid=P(FA.x+fd.x*0.3,FA.y+fd.y*0.3,z);bar(bike,P(FA.x,FA.y,z),mid,0.027,BLK);bar(bike,mid,P(HB.x,HB.y-0.02,z),0.021,GLD)});
+bar(bike,P(HB.x,HB.y-0.02,-0.1),P(HB.x,HB.y-0.02,0.1),0.026,BLK);
+bar(bike,HT,P(0.37,1.06),0.022,BLK);bar(bike,P(0.37,1.07,-0.39),P(0.37,1.07,0.39),0.013,BLK);
+bar(bike,ST,P(-0.32,0.9),0.017,BLK);box(bike,P(-0.33,0.93,0),0.26,0.04,0.12,BLK);
+bar(bike,P(BB.x,BB.y,0.07),P(BB.x+0.17,BB.y,0.09),0.012,GRY);bar(bike,P(BB.x,BB.y,-0.07),P(BB.x-0.17,BB.y,-0.09),0.012,GRY);
+box(bike,P(BB.x+0.17,BB.y,0.14),0.1,0.02,0.1,BLK);box(bike,P(BB.x-0.17,BB.y,-0.14),0.1,0.02,0.1,BLK);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(0.08,0.007,4,18),GRY);ring.position.set(BB.x,BB.y,0.055);bike.add(ring);
+const JER=mt(0xe63b2e,0.85),PAN=mt(0x26323d,0.9),DRK=mt(0x161616,0.9),HEL=mt(0xffd23f,0.3,0.15),LENS=mt(0xff8a2a,0.15,0.6);
+const hip=[P(-0.1,1.02,0.11),P(-0.1,1.02,-0.11)],knee=[P(0.1,0.74,0.17),P(-0.18,0.72,-0.17)],foot=[P(BB.x+0.17,0.38,0.14),P(BB.x-0.17,0.38,-0.14)];
+const body=new THREE.Group(),arms=new THREE.Group();inner.add(body);body.add(arms);
+[0,1].forEach(i=>{bar(body,hip[i],knee[i],0.066,PAN);bar(body,knee[i],foot[i],0.052,PAN);ball(body,knee[i],0.064,PAN);box(body,P(foot[i].x+0.03,foot[i].y+0.02,foot[i].z),0.22,0.07,0.1,DRK)});
+const sho=[P(0.14,1.42,0.2),P(0.14,1.42,-0.2)],elb=[P(0.17,1.2,0.34),P(0.17,1.2,-0.34)],hand=[P(0.37,1.08,0.36),P(0.37,1.08,-0.36)];
+bar(body,P(-0.08,1.04),P(0.12,1.44),0.14,JER);ball(body,P(-0.08,1.04),0.15,PAN);
+[0,1].forEach(i=>{bar(arms,sho[i],elb[i],0.046,JER);bar(arms,elb[i],hand[i],0.04,JER);ball(arms,hand[i],0.045,DRK);ball(body,sho[i],0.075,JER);ball(arms,elb[i],0.048,JER)});
+const head=new THREE.Group();head.position.set(0.24,1.62,0);body.add(head);
+const shell=new THREE.Mesh(new THREE.SphereGeometry(0.16,16,12),HEL);shell.scale.set(1.15,1,1);head.add(shell);
+box(head,P(0.15,-0.1,0),0.09,0.09,0.22,HEL,-0.3);box(head,P(0.06,-0.08,0.11),0.18,0.09,0.03,HEL);box(head,P(0.06,-0.08,-0.11),0.18,0.09,0.03,HEL);
+box(head,P(0.17,0.01,0),0.04,0.07,0.21,DRK);box(head,P(0.19,0.01,0),0.01,0.055,0.17,LENS);box(head,P(0.13,0.12,0),0.2,0.02,0.24,HEL,0.25);
+const H=P(0.37,1.08),S0=P(0.14,1.42);arms.children.forEach(c=>c.position.sub(S0));arms.position.copy(S0).sub(H);body.children.forEach(c=>{if(c!==arms)c.position.sub(H)});body.position.copy(H);
+inner.traverse(o=>{if(o.isMesh)o.castShadow=true});inner.rotation.order='YXZ';const out=new THREE.Group();out.add(inner);out.userData={inner,wheels,body,arms,H,mats:{frame:FR,helm:HEL}};return out}
+const rider=makeRider();rider.visible=false;world.add(rider);
+const TRICKS=[['whip','Whip'],['tabla','Tabla'],['nohand','Sin manos'],['superman','Superman'],['360','360'],['variado','Variado'],['nada','Sin trucos']],TRN={whip:'un whip',tabla:'una tabla',nohand:'un sin manos',superman:'un superman','360':'un 360'};
+function pickTrick(T){let t=RT.trick;if(t==='nada'||T<0.5)return null;if(t==='variado'){const ok=['whip','tabla','nohand','superman'].concat(T>0.8?['360']:[]);t=ok[Math.floor(Math.random()*ok.length)]}if(t==='360'&&T<0.8)t='whip';if(t==='superman'&&T<0.65)t='nohand';return t}
+let ride=null,camSaveR=null,lastHint=0;const RT=Object.assign({trick:'whip',cam:'detras',slow:1,bike:'#3b6f86',helm:'#ffd23f'},store.get('saltos-ride',{}));
+$('#rtTrick').innerHTML=TRICKS.map(t=>`<button data-k="trick" data-v="${t[0]}">${t[1]}</button>`).join('');
+const BIKEC=[['#3b6f86','Azul'],['#c9332b','Rojo'],['#2f8a4a','Verde'],['#1c1c1c','Negro'],['#ff7a1a','Naranja'],['#c8ccd0','Aluminio']],HELMC=[['#ffd23f','Amarillo'],['#f2f2f2','Blanco'],['#1c1c1c','Negro'],['#e63b2e','Rojo'],['#2f7de1','Azul']];
+const colUI=()=>{$('#cBike').innerHTML=BIKEC.map(c=>`<button data-c="${c[0]}" class="${RT.bike===c[0]?'on':''}"><i class="sw" style="background:${c[0]}"></i>${c[1]}</button>`).join('');$('#cHelm').innerHTML=HELMC.map(c=>`<button data-c="${c[0]}" class="${RT.helm===c[0]?'on':''}"><i class="sw" style="background:${c[0]}"></i>${c[1]}</button>`).join('');rider.userData.mats.frame.color.set(RT.bike);rider.userData.mats.helm.color.set(RT.helm)};
+$('#cBike').onclick=e=>{const b=e.target.closest('button');if(b){RT.bike=b.dataset.c;store.set('saltos-ride',RT);colUI()}};$('#cHelm').onclick=e=>{const b=e.target.closest('button');if(b){RT.helm=b.dataset.c;store.set('saltos-ride',RT);colUI()}};colUI();
+$('#bRide2').onclick=()=>{$('#p2').scrollTop=0;$('#bRide').click()};
+const rtUI=()=>document.querySelectorAll('#rtTrick button,#rtCam button,#rtSlow button').forEach(b=>b.classList.toggle('on',String(RT[b.dataset.k])===b.dataset.v));
+['rtTrick','rtCam','rtSlow'].forEach(id=>$('#'+id).onclick=e=>{const b=e.target.closest('button');if(!b)return;RT[b.dataset.k]=b.dataset.k==='slow'?+b.dataset.v:b.dataset.v;store.set('saltos-ride',RT);rtUI()});rtUI();
+function heightAt(sv,JS){let h=0;for(const J of JS){if(J.kind==='berm')continue;const X=sv-J.sc;for(const pl of J.polys){for(let i=0;i<pl.length-1;i++){const a=pl[i],b=pl[i+1];if(b[0]!==a[0]&&X>=Math.min(a[0],b[0])&&X<=Math.max(a[0],b[0])){const y=a[1]+(b[1]-a[1])*(X-a[0])/(b[0]-a[0]);if(y>h)h=y}}}}return h}
+function prepRide(){const JS=[];M.items.forEach(it=>{const v=VBY[it.t];if(!v||v.fam==='wallride')return;const q=proj(it);if(!q||q.d>2)return;
+if(v.fam==='peralte'){const B=bermInfo(it);if(B)JS.push({kind:'berm',a:B.a*RC.L-2,b:B.b*RC.L+2,roll:B.sign*B.bank*D2R,sign:B.sign,h:B.h,bank:B.bank*D2R,name:'Peralte'});return}
+const d=v.fam==='rodillos'?dims(v,M.lvl):jdims(it),P=shapeParts(d.p,d.s),polys=P.one?[P.one]:[P.T,P.L].filter(Boolean),all=polys.flat(),cx=(Math.min(...all.map(a=>a[0]))+Math.max(...all.map(a=>a[0])))/2;
+JS.push({kind:v.fam==='rodillos'?'roll':'jump',fam:v.fam,deck:!!d.p.deck,name:nameOf(it.t),sc:q.s-cx,polys,p:d.p,sim:d.s,need:needOf(it)})});return JS}
+function stopRide(){if(!ride)return;ride=null;rider.visible=false;$('#bRide').textContent='▶ Ver bajar';ctl.enabled=true;if(camSaveR){cam.position.copy(camSaveR.p);ctl.target.copy(camSaveR.t);camSaveR=null}}
+$('#bRide').onclick=()=>{setMore(false);if(ride){stopRide();baseHint();return}if(routeMode)return;if(!RC){hint('Primero dibuja una ruta o pulsa «Créame una línea».',true);return}closeSheet();
+ride={s:0,v:Math.max(2,M.v0/3.6),y:0,pitch:0,air:null,JS:prepRide(),res:[],max:0,t:0};rider.visible=true;camSaveR={p:cam.position.clone(),t:ctl.target.clone()};ctl.enabled=false;$('#bRide').textContent='■ Parar'};
+function rideStep(dt){const R=ride,th=Math.atan(M.slope/100);R.t+=dt;
+if(R.air){const a=R.air;a.t+=dt;const X=a.vx*a.t,vy=a.vy-S.G*a.t,y=a.y0+a.vy*a.t-S.G*a.t*a.t/2;R.s=a.s0+X;R.pitch=Math.atan2(vy,a.vx);const hg=heightAt(R.s,R.JS);R.y=Math.max(y,hg);
+if(y<=hg&&vy<0){const J=a.J,land=R.s-J.sc;let msg;if(J.p.plat){msg=land<J.sim.xk*0.6?'aterriza pronto en la recepción':land>J.sim.xk+J.sim.ll+1?'¡se pasa la recepción!':'limpio'}else if(land<J.sim.xk-0.3){msg=J.deck?'se queda corto: cae en la mesa':'¡se queda corto: cae en el hueco!'}else if(land>J.sim.xk+J.sim.ll+1)msg='¡se pasa la recepción!';else msg='limpio';
+R.res.push({n:J.name,v:a.v,need:J.need,msg,vuelo:land,bf:J.bf,trick:a.trick});R.air=null;R.y=hg;R.pitch=0}}
+else{const ds=R.v*dt,prev=R.s,x0=RC.curve.getPointAt(Math.min(1,prev/RC.L)).x,x1=RC.curve.getPointAt(Math.min(1,(prev+ds)/RC.L)).x;R.v=Math.sqrt(Math.max(4,R.v*R.v+2*S.G*((x1-x0)*Math.sin(th)-0.05*ds*Math.cos(th))));const nb=R.JS.find(j=>j.kind==='jump'&&j.sc>R.s&&j.sc-R.s<9);if(nb&&nb.need&&R.v*3.6>nb.need+1){nb.bf=Math.max(nb.bf||0,R.v*3.6);R.v=Math.max((nb.need+1)/3.6,R.v-7*dt)}R.s+=ds;const hg=heightAt(R.s,R.JS),hb=heightAt(R.s-0.4,R.JS);R.y=hg;R.pitch=Math.atan2(hg-hb,0.4);
+const J=R.JS.find(j=>j.kind==='jump'&&prev<j.sc&&R.s>=j.sc);if(J){const a=J.p.a*D2R;R.air={s0:J.sc,y0:J.p.h,vx:R.v*Math.cos(a),vy:R.v*Math.sin(a),t:0,J,v:R.v*3.6,T:(J.sim.t||0.5)*1.05,dir:R.res.length%2?1:-1,trick:pickTrick((J.sim.t||0.5)*1.05)}}}
+R.max=Math.max(R.max,R.v*3.6);
+const u=Math.min(1,R.s/RC.L),p=RC.curve.getPointAt(u),tg=RC.curve.getTangentAt(u),hd=Math.atan2(tg.z,tg.x),B=R.JS.find(j=>j.kind==='berm'&&R.s>j.a&&R.s<j.b);
+let px=p.x,pz=p.z,py=R.y,roll=0,yaw=0;
+if(B&&!R.air){const f=Math.max(0,Math.min(1,(R.s-B.a)/3,(B.b-R.s)/3)),rise=B.h*0.6*f,o=0.55+rise/Math.tan(B.bank);px+=B.sign*tg.z*o;pz+=-B.sign*tg.x*o;py+=rise;roll=B.sign*B.bank*f}
+let armR=0,bodyR=0,bodyUp=0;const tr=R.air&&R.air.trick;if(tr){const q=Math.max(0,Math.min(1,R.air.t/R.air.T)),k=Math.sin(Math.PI*q),d=R.air.dir;if(tr==='whip'){yaw=d*k*0.85;roll=d*k*0.45}else if(tr==='tabla'){roll=d*k;yaw=d*k*0.2}else if(tr==='nohand')armR=k*1.5;else if(tr==='superman'){bodyR=k*1.0;bodyUp=k*0.25;armR=-k*0.15}else if(tr==='360'){yaw=d*Math.PI*2*(1-Math.cos(Math.PI*q))/2}}
+rider.position.set(px,py,pz);rider.rotation.set(0,-hd,0);const inn=rider.userData.inner,U=rider.userData;inn.rotation.set(roll,yaw,R.pitch);U.arms.rotation.z=armR;U.body.rotation.z=-bodyR;U.body.position.y=U.H.y+bodyUp;
+rider.userData.wheels.forEach(w=>w.rotation.z-=R.v*dt/0.37);
+const wp=rider.getWorldPosition(new THREE.Vector3()),tw=new THREE.Vector3(tg.x,0,tg.z).applyQuaternion(world.quaternion);
+if(RT.cam==='casco'){const eye=rider.localToWorld(new THREE.Vector3(0.45,1.8,0)),ah=world.localToWorld(RC.curve.getPointAt(Math.min(1,(R.s+12)/RC.L)).add(new THREE.Vector3(0,1,0)));cam.position.lerp(eye,0.5);ctl.target.lerp(ah,0.3)}
+else if(RT.cam==='lado'){const side=new THREE.Vector3(-tw.z,0,tw.x).multiplyScalar(7);ctl.target.lerp(wp,0.25);cam.position.lerp(wp.clone().add(side).add(new THREE.Vector3(0,2.2,0)),0.1)}
+else{ctl.target.lerp(wp,0.2);cam.position.lerp(wp.clone().addScaledVector(tw,-9).add(new THREE.Vector3(0,4.5,0)),0.08)}
+if(R.t-lastHint>0.15){lastHint=R.t;const nx=R.JS.filter(j=>j.kind!=='berm'&&(j.sc||0)>R.s).sort((a,b)=>a.sc-b.sc)[0];hint(`${Math.round(R.v*3.6)} km/h, ${Math.round(R.s)} m`+(R.air?' en el aire':nx?`. ${nx.name} a ${Math.round(nx.sc-R.s)} m (pide ${nx.need} km/h)`:''),true)}
+if(R.s>=RC.L){const res=R.res,tt=R.t;stopRide();
+sheet.innerHTML=`<button class="x" data-k="close">Cerrar</button><h3>Resultado de la bajada</h3><p style="margin:6px 0">${f1(tt)} s para ${Math.round(RC.L)} m. Velocidad máxima ${Math.round(R.max)} km/h.</p>${res.length?`<ol>${res.map(r=>`<li><b>${esc(r.n)}</b>: ${r.bf?`frena de ${Math.round(r.bf)} a ${Math.round(r.v)} km/h`:`llega a ${Math.round(r.v)} km/h`}${r.need?` (pide ${r.need})`:''}, vuela ${f1(r.vuelo)} m${r.trick?` con ${TRN[r.trick]}`:''} y <b style="color:${r.msg==='limpio'?'var(--g)':'var(--amb)'}">${r.msg}</b>.</li>`).join('')}</ol>`:'<p class="mut">No hay saltos en la ruta.</p>'}<div class="row"><button data-k="again" class="pri">Repetir</button></div>`;openSheet();baseHint()}}
+sheet.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.k==='again'){closeSheet();$('#bRide').click()}});
+const rclock=new THREE.Clock();
+
+function stepper(id,label,val,unit,steps,cb){const el=$('#'+id);el.innerHTML=`<span>${label}</span>${steps.map(d=>d<0?`<button data-d="${d}">${d}</button>`:'').join('')}<strong>${val} ${unit}</strong>${steps.map(d=>d>0?`<button data-d="${d}">+${d}</button>`:'').join('')}`;el.onclick=e=>{const b=e.target.closest('button');if(b)cb(+b.dataset.d)}}
+function setSize(w,d){w=Math.max(30,Math.min(300,w));d=Math.max(20,Math.min(150,d));if(w===W&&d===D)return;snap();W=w;D=d;M.size=[W,D];applyTheme();camHome();commit();sizeUI();hint(`Plano de ${W} m de largo y ${D} m de ancho.`,true)}
+function sizeUI(){stepper('szW','Largo',W,'m',[-10,10],x=>setSize(W+x,D));stepper('szD','Ancho',D,'m',[-5,5],x=>setSize(W,D+x));markSize()}
+$('#sizes').onclick=e=>{const b=e.target.closest('button');if(b)setSize(+b.dataset.w,+b.dataset.d)};
+document.querySelectorAll('#qual button').forEach(b=>{b.classList.toggle('on',b.dataset.v===QUAL);b.onclick=()=>{QUAL=b.dataset.v;store.set('saltos-calidad',QUAL);renderer.setPixelRatio(QUAL==='baja'?1:Math.min(2,devicePixelRatio||1));renderer.shadowMap.enabled=QUAL!=='baja';document.querySelectorAll('#qual button').forEach(x=>x.classList.toggle('on',x===b));applyTheme();resize()}});
+/* Mis planos */
+let PL=store.get('saltos-planos',[]);$('#plName').value=store.get('saltos-plano-nombre','');
+const cloneM=()=>JSON.parse(JSON.stringify(M));
+function loadM(m){snap();M=JSON.parse(JSON.stringify(m));if(!Array.isArray(M.items))M.items=[];if(!Array.isArray(M.route))M.route=[];M.slope=M.slope??10;M.lvl=M.lvl||'Medio';M.v0=M.v0??10;[W,D]=M.size||[60,40];sel=null;closeSheet();stopRide();applyTheme();camHome();commit();sizeUI()}
+function renderPL(){$('#plList').innerHTML=PL.length?PL.map((p,i)=>`<div class="plrow"><b>${esc(p.name)}</b><span class="mut">${esc(p.date)}, ${p.M.items.filter(o=>isJump(o.t)).length} saltos</span><button data-o="${i}">Abrir</button><button data-x="${i}" aria-label="Borrar ${esc(p.name)}">✕</button></div>`).join(''):'<p class="mut">Aún no has guardado ninguno.</p>'}
+$('#plList').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o!=null){const p=PL[b.dataset.o];loadM(p.M);$('#plName').value=p.name;store.set('saltos-plano-nombre',p.name);$('#plMsg').textContent=`Abierto «${p.name}».`;$('#p2').scrollTop=0}else{const p=PL.splice(+b.dataset.x,1)[0];store.set('saltos-planos',PL);renderPL();$('#plMsg').textContent=`Borrado «${p.name}».`}};
+$('#plSave').onclick=()=>{const name=($('#plName').value||'').trim()||'Mi plano',i=PL.findIndex(p=>p.name===name),e={name,date:new Date().toLocaleDateString('es-ES'),M:cloneM()};if(i>=0)PL[i]=e;else PL.unshift(e);if(store.set('saltos-planos',PL)){store.set('saltos-plano-nombre',name);$('#plMsg').textContent=i>=0?`«${name}» actualizado.`:`Guardado como «${name}».`}else $('#plMsg').textContent='No hay sitio para guardar más. Borra algún plano.';renderPL()};
+$('#plNew').onclick=()=>{loadM({slope:M.slope,lvl:M.lvl,v0:M.v0,fit:M.fit,size:[W,D],items:[],route:[]});$('#plName').value='';$('#plMsg').textContent='Plano vacío. Dibuja la ruta con «✎ Ruta».';$('#p2').scrollTop=0};
+renderPL();
+/* Compartir */
+const enc=o=>'SALTOS1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+$('#shCopy').onclick=async()=>{const code=enc(cloneM());$('#shBox').value=code;try{await navigator.clipboard.writeText(code);$('#shMsg').textContent='Copiado. Pégalo en un mensaje a tu amigo.'}catch(e){$('#shBox').select();$('#shMsg').textContent='Mantén pulsado el texto de arriba y cópialo.'}};
+$('#shLoad').onclick=()=>{try{const t=$('#shBox').value.trim(),j=t.startsWith('SALTOS1:')?t.slice(8):t,m=JSON.parse(decodeURIComponent(escape(atob(j))));if(!m||!Array.isArray(m.items))throw 0;loadM(m);$('#shMsg').textContent='Plano cargado. Guárdalo en «Mis planos» si quieres conservarlo.';$('#p2').scrollTop=0}catch(e){$('#shMsg').textContent='Ese código no es válido. Cópialo entero, empieza por SALTOS1:'}};
+let showLbl=true;$('#bLbl').onclick=()=>{showLbl=!showLbl;$('#bLbl').textContent=showLbl?'Ocultar etiquetas':'Ver etiquetas'};
+let homed=false;window.addEventListener('plano-open',()=>{resize();if(!homed&&stage.clientWidth){homed=true;camHome()}});
+M.items.forEach(snapIt);
+sizeUI();camHome();applyTheme();baseHint();resize();loop();
+if($('#p2').classList.contains('show'))window.dispatchEvent(new Event('plano-open'));
+}
+</script>
+</body>
+</html>
