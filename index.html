@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Constructor de saltos</title>
-<meta name="claude:search" content="Guía para construir saltos de bici (MTB, dirt, enduro) en negro y verde. Fichas con dibujo realista de cada salto y sus versiones (drop de madera, de tierra o de roca, mesa, doble, peralte, wallride), cómo construirlos, qué tierra y agua usar y cómo compactar. Asistente de cuatro preguntas, plano 3D donde colocas árboles, saltos y la ruta, y consejos para diseñar líneas con más aire, más velocidad o más seguras.">
+<meta name="claude:search" content="Web para diseñar y construir saltos de bici (MTB, dirt, enduro) con el mapa 3D a pantalla completa, como una app de mapas: dibujas la ruta con el dedo, colocas saltos, árboles y peraltes, ves la velocidad pintada en el camino y dónde frenas, y un ciclista baja la línea. Incluye guía de construcción con dibujos paso a paso, fichas de cada salto, comparador de versiones, plan de obra por días y diario de sesiones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -13,21 +13,21 @@ IDEA: cuaderno de obra nocturno: interfaz en líneas verdes sobre negro; los sal
 PICTURE: lámina realista de cada salto con su ciclista, y el plano 3D en alambre verde.
 COLOUR and TYPE: negro, verde láser, verde apagado, ámbar solo para avisos; tierra y madera en los dibujos. Chakra Petch + Barlow.
 LAYOUT: barra inferior con cuatro botones; un apartado a la vez; fichas que se abren al tocar. */
-:root{color-scheme:dark;--bk:#000;--pn:#030806;--g:#3dff8c;--g2:#1d7a47;--g3:#0f3a23;--ink:#dcffe9;--mut:#8cb79e;--amb:#ffb02e}
+:root{color-scheme:light;--bk:#f2f4f3;--pn:#fff;--g:#1f9d55;--g2:#d5dbd8;--g3:#e8eeeb;--ink:#16191d;--mut:#66707a;--amb:#c2620a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bk);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
-h1,h2,h3{font-family:"Chakra Petch",Barlow,sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:Barlow,system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
 button,select,input{font:inherit;font-size:16px;color:inherit}
-button{min-height:44px;border-radius:4px;border:1px solid var(--g2);background:var(--bk);padding:0 14px;cursor:pointer}
-button:hover{border-color:var(--g)}
-button.on{border-color:var(--g);background:var(--g3);color:#fff;box-shadow:inset 0 0 0 1px var(--g)}
-button.pri{background:var(--g);color:#001a0b;border-color:var(--g);font-weight:700}
+button{min-height:44px;border-radius:10px;border:1px solid var(--g2);background:#fff;padding:0 14px;cursor:pointer;font-weight:600}
+button:hover{border-color:#9fb0a8}
+button.on{border-color:#16191d;background:#16191d;color:#fff}
+button.pri{background:var(--g);color:#fff;border-color:var(--g);font-weight:700}
 button:focus-visible,summary:focus-visible{outline:2px solid var(--g);outline-offset:2px}
-.box{border:1px solid var(--g2);border-radius:6px;padding:16px;background:var(--pn)}
+.box{border:1px solid var(--g2);border-radius:14px;padding:16px;background:var(--pn);box-shadow:0 1px 2px #0000000d}
 .mut{color:var(--mut);font-size:14px}
-.warn{border:1px solid var(--amb);color:#ffe2b0;padding:8px 12px;border-radius:4px;margin:8px 0}
-.ok{border:1px solid var(--g);padding:8px 12px;border-radius:4px;margin:8px 0}
+.warn{border:1px solid var(--amb);background:#fff4e5;color:#6b3500;padding:8px 12px;border-radius:10px;margin:8px 0}
+.ok{border:1px solid var(--g);background:#eaf7ef;padding:8px 12px;border-radius:10px;margin:8px 0}
 ol,ul{padding-left:22px;margin:6px 0}li{margin:5px 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -51,12 +51,18 @@ summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:p
 summary::marker{color:var(--g)}
 details[open]{padding-bottom:10px}
 .lam{display:block;width:100%;height:auto;border-radius:4px}
+main{height:100%}
+.page{position:fixed;inset:0;z-index:30;background:var(--bk);overflow-y:auto;display:none;padding:0 0 40px}.page.show{display:block}.page>.wrap{padding:14px max(4vw,14px)}
+.pagebar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--g2)}.pagebar b{flex:1;font-size:19px}.pagebar button{border-radius:22px}
+.drawer{position:fixed;inset:0;z-index:50;background:#0006;display:none}.drawer.show{display:block}.dr-in{position:absolute;left:0;top:0;bottom:0;width:min(300px,82%);background:#fff;padding:18px 14px;display:grid;gap:8px;align-content:start;box-shadow:4px 0 16px #0003}.dr-t{font-size:20px;margin:4px 4px 10px}.dr-in button{text-align:left;min-height:52px;font-size:17px;border-radius:12px}
 [hidden]{display:none!important}
 </style>
-<div class="top"><h1>Constructor de saltos</h1></div>
 <main>
 
 <style>
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none}.car::-webkit-scrollbar{display:none}.car>div{flex:0 0 100%;scroll-snap-align:start;border:1px solid var(--g2);border-radius:8px;overflow:hidden;background:var(--pn)}.car .tx{padding:12px 14px}.car h4{margin:0 0 4px;font:700 20px 'Chakra Petch',sans-serif;color:var(--g)}.car p{margin:4px 0}.car .tip{color:var(--mut);font-size:14px}
+.stepl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center;border-bottom:1px solid var(--g3);padding:8px 0}.stepl svg{border-radius:4px}.stepl b{color:var(--g);font-family:'Chakra Petch'}
+.mat h4{margin:12px 0 4px;font-size:17px;color:var(--g)}.mat ul{margin:4px 0}.mat .mut{font-size:13px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 .cards button{padding:0;overflow:hidden;text-align:left;display:grid;align-content:start;min-height:0}
 .cards .cap{padding:8px 10px}
@@ -72,11 +78,15 @@ input[type=range]{width:100%;accent-color:var(--g);height:32px}
 .two{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="panel show" id="p0">
+<section class="page" id="p0"><div class="pagebar"><button data-go="2">← Mapa</button><b>Saltos y guías</b><button data-menu aria-label="Menú">☰</button></div>
 <div class="wrap" id="cat">
 <div>
-<h2 style="font-size:28px">Cómo se construye un salto</h2>
-<p class="mut" style="margin:4px 0 10px">Lo básico que vale para todos. Toca cada apartado para abrirlo.</p>
+<h2 style="font-size:28px">Cómo se construye un salto, paso a paso</h2>
+<p class="mut" style="margin:4px 0 10px">Desliza o usa las flechas. Vale para cualquier salto de tierra.</p>
+<div class="car" id="car"></div>
+<div class="row" style="justify-content:space-between;margin-top:8px"><button id="carPrev">◀ Anterior</button><span class="mut" id="carN"></span><button id="carNext">Siguiente ▶</button></div>
+<div class="box" style="margin-top:14px"><h3 style="font-size:22px">Dónde conseguir tierra, arcilla y agua</h3><div id="mats"></div></div>
+<h3 style="font-size:20px;margin:16px 0 8px">Más detalles</h3>
 <div id="guide"></div>
 </div>
 <div>
@@ -102,7 +112,7 @@ input[type=range]{width:100%;accent-color:var(--g);height:32px}
 .file{display:inline-grid;place-items:center;min-height:44px;border:1px solid var(--g2);border-radius:4px;padding:0 14px;cursor:pointer;position:relative}
 .file input{position:absolute;opacity:0;width:1px;height:1px}
 </style>
-<section class="panel" id="p1"><div class="wrap wz" id="wz"></div></section>
+<section class="page" id="p1"><div class="pagebar"><button data-go="2">← Mapa</button><b>Mi salto</b><button data-menu aria-label="Menú">☰</button></div><div class="wrap wz" id="wz"></div></section>
 
 <style>
 #p2{padding:0}
@@ -110,6 +120,7 @@ input[type=range]{width:100%;accent-color:var(--g);height:32px}
 .stage canvas{display:block;width:100%;height:100%}
 .lbl{position:absolute;left:0;top:0;border:1px solid var(--g);background:#000d;padding:2px 6px;border-radius:3px;font-size:11px;line-height:1.25;white-space:nowrap;color:var(--ink);cursor:pointer}
 .lbl b{color:var(--g)}
+.lbl.brk{background:#e0302a!important;color:#fff!important;border:0!important;font-weight:700;font-size:11px;pointer-events:none}
 .lbl.dist{font-size:10px;padding:0 5px;opacity:.9;pointer-events:none}
 .lbl.bad{border-color:var(--amb)}.lbl.bad b{color:var(--amb)}
 .lbl.sel{background:var(--g3);border-width:2px}
@@ -125,11 +136,38 @@ input[type=range]{width:100%;accent-color:var(--g);height:32px}
 .stb{position:absolute;z-index:6;left:0;right:0;top:0;padding:8px;display:flex;gap:6px;pointer-events:none}.stb #bRide{background:var(--g);color:#001a0b;font-weight:700}.stb #bUndo,.stb #bRedo{min-width:44px;font-size:18px}.stb button:disabled{opacity:.4}
 .more{position:absolute;z-index:7;top:56px;right:8px;width:min(290px,calc(100% - 16px));max-height:calc(100% - 64px);overflow-y:auto;background:#020604;border:1px solid var(--g2);border-radius:6px;padding:10px;display:none;gap:6px}.more.show{display:grid}.more>button{text-align:left;width:100%}.more .styles{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0;border:0;overflow:visible}.more .styles button{font-size:14px;padding:0 8px}
 .ptabs{display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,14px);border-bottom:1px solid var(--g3);scrollbar-width:none}.ptabs button{flex:none;min-height:40px;border-radius:20px;padding:0 14px;font-size:15px}
-.set input,.set textarea{width:100%;min-height:44px;background:#000;border:1px solid var(--g2);color:var(--ink);border-radius:4px;padding:8px 10px;font:16px Barlow,sans-serif}
+.set input,.set textarea{width:100%;min-height:44px;background:#fff;border:1px solid var(--g2);color:var(--ink);border-radius:4px;padding:8px 10px;font:16px Barlow,sans-serif}
 .stp{display:flex;align-items:center;gap:6px;margin:6px 0;flex-wrap:wrap}.stp span{flex:0 0 64px;color:var(--mut)}.stp button{min-height:40px;min-width:44px;padding:0 8px}.stp strong{font-family:'Chakra Petch';color:var(--g);min-width:64px;text-align:center;font-size:18px;white-space:nowrap}
 .sw{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #fff5;vertical-align:-2px;margin-right:6px}
 .plrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--g3);padding:8px 0}.plrow b{flex:1 1 140px}.plrow button{min-height:40px}
+.day{border:1px solid var(--g2);border-radius:12px;padding:10px 12px;margin:8px 0}.day h4{margin:0 0 6px;font-size:17px}.dt{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--g3);cursor:pointer}.dt input{width:22px;height:22px;accent-color:var(--g);flex:none;margin-top:2px}.dt input:checked+span{opacity:.5;text-decoration:line-through}
+.cmpT{width:100%;border-collapse:collapse;font-size:15px}.cmpT th,.cmpT td{padding:8px 6px;border-bottom:1px solid var(--g3);text-align:right}.cmpT th:first-child,.cmpT td:first-child{text-align:left}.cmpT .best{color:var(--g);font-weight:700}
 .hint{transition:opacity .4s}.hint.fade{opacity:0}
+#p2{position:absolute;inset:0;overflow:hidden;padding:0}
+#p2 .stage{position:absolute;inset:0;height:auto;border:0;background:#9fd0ef}
+#p2 .stage.half{height:auto}
+.topbar{position:absolute;z-index:6;left:10px;right:72px;top:10px;display:flex;gap:8px;align-items:center}
+#bMenu{flex:none;width:50px;height:50px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px #0003;font-size:20px;padding:0}
+.ttl{flex:1;background:#fff;border-radius:25px;padding:0 16px;height:50px;line-height:50px;font-weight:700;box-shadow:0 2px 8px #0003;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fabs{position:absolute;z-index:6;right:10px;top:10px;display:grid;gap:10px}
+.fabs button{width:52px;height:52px;min-height:0;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px #0003;font-size:21px;padding:0;color:#16191d}
+.fabs #bRide{background:var(--g);color:#fff}.fabs button.on{background:#16191d;color:#fff}.fabs button:disabled{opacity:.45}
+#p2 .more{top:10px;right:72px;background:#fff;border:0;box-shadow:0 6px 20px #0003;border-radius:16px;max-height:calc(100% - 200px)}
+#p2 .hint{left:10px;right:72px;top:70px;bottom:auto;background:#16191de6;color:#fff;border:0;border-radius:12px;font-size:14px;text-align:left}
+#p2 .hint.go{color:#fff;background:#1f9d55ee}
+#p2 .stage.half .hint{display:block}
+.bs{position:absolute;left:0;right:0;bottom:0;z-index:8;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -4px 18px #0003;display:flex;flex-direction:column;height:var(--bsh,150px);max-height:94%;transition:height .25s;padding-bottom:env(safe-area-inset-bottom)}
+.bs.drag{transition:none}
+.grab{flex:none;height:26px;display:grid;place-items:center;cursor:grab;touch-action:none}.grab i{width:44px;height:5px;border-radius:3px;background:#cfd5d2}
+.bs-tabs{flex:none;display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;scrollbar-width:none;border:0}
+.bs-tabs button{flex:none;border-radius:20px;min-height:40px;padding:0 14px;font-size:15px}
+.bs-peek{flex:none;padding:0 12px 10px}.bs-peek .pri{width:100%;min-height:50px;border-radius:14px;font-size:18px}
+.bs-body{flex:1;overflow-y:auto;padding:4px 12px 30px}.bs-body .pt{display:grid;gap:12px}.bs-body .pt[hidden]{display:none!important}
+.bs.peek .bs-body{display:none}.bs:not(.peek) .bs-peek{display:none}
+.bs.info .bs-tabs,.bs.info .bs-peek,.bs.info .bs-body{display:none}
+#p2 #sheet{display:none;flex:1;overflow-y:auto;padding:0 14px 20px;position:relative;background:#fff;border:0}
+#p2 #sheet.show{display:block}
+#p2 #sheet h3{color:var(--ink)}
 .set h3{font-size:17px;margin:10px 0 6px}.set h3:first-child{margin-top:0}.chips button{min-height:40px;padding:0 12px;font-size:15px}
 .stb button{pointer-events:auto;background:#000c;min-height:40px;font-size:13px;padding:0 9px}
 .hint{position:absolute;left:8px;right:8px;bottom:8px;background:#000d;border:1px solid var(--g2);padding:6px 10px;border-radius:4px;font-size:14px;pointer-events:none;text-align:center}
@@ -147,19 +185,26 @@ input[type=range]{width:100%;accent-color:var(--g);height:32px}
 .lnrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--g3);padding:8px 0}.lnrow>b{flex:1 1 140px}.lnrow button{min-height:40px;padding:0 10px}.lnrow strong{font-family:'Chakra Petch';color:var(--g);min-width:52px;text-align:center;white-space:nowrap}
 #lnOut li{margin:10px 0}#lnOut li b{color:var(--g)}
 </style>
-<section class="panel" id="p2">
+<section class="mapview show" id="p2">
 <div class="stage" id="stage">
-<div class="stb"><button id="bRoute">✎ Ruta</button><button id="bUndo" aria-label="Deshacer">↶</button><button id="bRedo" aria-label="Rehacer">↷</button><button id="bRide" class="pri">▶ Ver bajar</button><button id="bMore" aria-expanded="false">Más ▾</button></div>
+<div class="topbar"><button id="bMenu" aria-label="Menú">☰</button><div class="ttl" id="ttl">Mi plano</div></div>
+<div class="fabs"><button id="bRoute" aria-label="Dibujar ruta">✎</button><button id="bRide" aria-label="Ver bajar">▶</button><button id="bUndo" aria-label="Deshacer">↶</button><button id="bRedo" aria-label="Rehacer">↷</button><button id="bMore" aria-expanded="false" aria-label="Más">⋯</button></div>
 <div class="more" id="more">
-<button id="bCam">Ver desde arriba</button><button id="bLbl">Ocultar etiquetas</button>
+<p class="mut" style="margin:0">Vista</p><button id="bCam">Ver desde arriba</button><button id="bLbl">Ocultar etiquetas</button><button id="bSpd">Quitar colores de velocidad</button>
 <p class="mut" style="margin:6px 0 0">Borrar</p><button id="clrRoute">Borrar solo la ruta</button><button id="bClear">Quitar todo</button><button id="bAll">Deshacer todos los cambios</button><button id="bSample">Volver al plano de ejemplo</button>
 </div>
 <div class="hint" id="hint">Toca el suelo para añadir. Toca un salto o un árbol para ver su ficha.</div>
 </div>
+<div class="bs peek" id="bs">
+<div class="grab" id="grab"><i></i></div>
 <div class="sheet" id="sheet"></div>
-<div class="ptabs" id="ptabs"><button data-t="rec" class="on">Recorrido</button><button data-t="aju">Ajustes</button><button data-t="cre">Crear línea</button><button data-t="baj">Bajada</button><button data-t="obr">Obra</button><button data-t="pla">Mis planos</button></div>
-<div class="pad wrap">
-<div class="pt" data-t="rec">
+<div class="bs-tabs" id="ptabs"><button data-t="add">Añadir</button><button data-t="rec">Recorrido</button><button data-t="per">Perfil</button><button data-t="cre">Crear línea</button><button data-t="baj">Bajada</button><button data-t="obr">Obra</button><button data-t="cmp">Comparar</button><button data-t="pla">Mis planos</button><button data-t="aju">Ajustes</button></div>
+<div class="bs-peek"><button class="pri" id="bRide3">▶ Ver bajar</button></div>
+<div class="bs-body">
+<div class="pt" data-t="add" hidden><div class="box"><h3 style="font-size:20px">Añadir al plano</h3><p class="mut" style="margin:2px 0 8px">Elige y luego toca el mapa donde lo quieres. Los saltos se colocan solos sobre la ruta.</p><p class="mut" style="margin:6px 0 4px">Saltos</p><div class="add" id="addJ"></div><p class="mut" style="margin:10px 0 4px">Árboles y terreno</p><div class="add" id="addV"></div></div></div>
+<div class="pt" data-t="per" hidden><div class="box"><h3 style="font-size:20px">Tu línea vista de lado</h3><p class="mut" style="margin:2px 0 8px">Velocidad a lo largo de la ruta y dónde frenas. Toca un salto para verlo en el mapa.</p><div class="prof" id="pfWrap"><svg id="pfSvg"></svg></div></div></div>
+<div class="pt" data-t="cmp" hidden><div class="box"><h3 style="font-size:20px">Comparar dos versiones</h3><p class="mut" style="margin:2px 0 8px">Guarda la línea como A, cámbiala, guárdala como B y compara.</p><div class="row"><button id="cmpA">Guardar como A</button><button id="cmpB">Guardar como B</button></div><div id="cmpOut" style="margin-top:10px"></div></div></div>
+<div class="pt" data-t="rec" hidden>
 <div class="box"><h3 style="font-size:22px">Tu recorrido</h3><div id="sum"></div><p class="mut" id="mapNote" style="margin:6px 0 0">Esto es un plano de ejemplo. Puedes crear el tuyo en «Crear línea» o guardarlo en «Mis planos».</p></div>
 <div class="box"><h3 style="font-size:22px">¿Qué quieres mejorar?</h3><div class="seg chips" id="goal" style="margin:8px 0"></div><div id="adv" class="tip"></div></div>
 </div>
@@ -169,36 +214,53 @@ input[type=range]{width:100%;accent-color:var(--g);height:32px}
 <div class="box"><h3>Aspecto</h3><div class="seg chips" id="styles"></div><h3>Calidad gráfica</h3><div class="seg chips" id="qual"><button data-v="alta">Alta</button><button data-v="baja">Baja (móviles lentos)</button></div></div>
 </div>
 <div class="pt set" data-t="cre" hidden>
-<div class="box"><h3 style="font-size:22px">Créame una línea</h3><p class="mut" style="margin:0 0 8px">Elige qué quieres y la monto sola con la cuesta, el tamaño y el nivel de «Ajustes». Pulsa otra vez para ver otra.</p><div class="seg chips" id="gen"></div></div>
+<div class="box"><h3 style="font-size:22px">Pon los saltos por mí</h3><p class="mut" style="margin:0 0 8px" id="genTxt"></p><h3>¿Dónde?</h3><div class="seg chips" id="genWhere"><button data-v="mia">En mi ruta</button><button data-v="nueva">Invéntate una ruta nueva</button></div><h3>¿Cómo la quieres?</h3><div class="seg chips" id="gen"></div><p class="mut" style="margin:8px 0 0">Usa la cuesta, el tamaño y el nivel de «Ajustes». Pulsa otra vez para ver otra versión. Se deshace con ↶.</p></div>
 </div>
 <div class="pt set" data-t="baj" hidden>
 <div class="box"><h3>Truco en los saltos</h3><div class="seg chips" id="rtTrick"></div><h3>Cámara</h3><div class="seg chips" id="rtCam"><button data-k="cam" data-v="detras">Detrás</button><button data-k="cam" data-v="lado">Lateral</button><button data-k="cam" data-v="casco">Casco</button></div><h3>Velocidad</h3><div class="seg chips" id="rtSlow"><button data-k="slow" data-v="1">Normal</button><button data-k="slow" data-v="0.4">Cámara lenta</button></div></div>
 <div class="box"><h3>Color de la bici</h3><div class="seg chips" id="cBike"></div><h3>Color del casco</h3><div class="seg chips" id="cHelm"></div><button class="pri" id="bRide2" style="margin-top:12px">▶ Ver bajar</button></div>
 </div>
-<div class="pt" data-t="obr" hidden><div class="box"><h3 style="font-size:22px">Presupuesto y obra</h3><div id="budget"></div></div></div>
+<div class="pt set" data-t="obr" hidden><div class="box"><h3 style="font-size:22px">Presupuesto</h3><div id="budget"></div></div><div class="box"><h3 style="font-size:22px">Plan de obra por días</h3><h3>Personas</h3><div class="seg chips" id="obP"></div><h3>Horas al día</h3><div class="seg chips" id="obH"></div><div id="obraOut" style="margin-top:10px"></div></div></div>
 <div class="pt set" data-t="pla" hidden>
 <div class="box"><h3>Guardar este plano</h3><div class="row"><input id="plName" placeholder="Nombre, por ejemplo Pinar" maxlength="40" style="flex:1 1 180px"><button class="pri" id="plSave">Guardar</button></div><p class="mut" id="plMsg" style="margin:6px 0 0"></p>
 <h3>Mis planos</h3><div id="plList"></div><button id="plNew" style="margin-top:8px">Empezar un plano vacío</button></div>
 <div class="box"><h3>Compartir con un amigo</h3><p class="mut" style="margin:0 0 8px">Copia el código y mándaselo por WhatsApp. Tu amigo lo pega aquí y le sale tu plano.</p><button id="shCopy">Copiar código de este plano</button><textarea id="shBox" rows="3" placeholder="Pega aquí el código que te han pasado" style="margin-top:8px"></textarea><button id="shLoad" style="margin-top:8px">Cargar código pegado</button><p class="mut" id="shMsg" style="margin:6px 0 0"></p></div>
 </div>
 </div>
+</div>
 </section>
 
-<section class="panel" id="p3">
+<style>
+.stepT{display:flex;align-items:center;gap:10px;font-size:20px;margin:0 0 10px}.stepT i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--g);color:#001a0b;display:grid;place-items:center;font-size:15px;font-family:'Chakra Petch'}
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.goals button{min-height:72px;text-align:left;padding:8px;display:grid;gap:2px;align-content:center}.goals b{font-size:16px}.goals span{color:var(--mut);font-size:13px;line-height:1.3}.goals button.on span{color:#cfd5d2}
+.tl-item{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--g3);border-radius:6px;padding:6px;background:#000}.tl-item b{font-size:16px}.tl-item button{min-height:40px;min-width:40px;padding:0}
+.tl-gap{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;padding:6px 0 6px 10px;margin-left:40px;border-left:2px dashed var(--g2);color:var(--mut);font-size:14px}
+.tl-gap button{min-height:38px;min-width:38px;padding:0 4px;font-size:14px}.tl-gap span{min-width:0;white-space:nowrap}.tl-gap strong{color:var(--g);font-family:'Chakra Petch';min-width:50px;text-align:center;white-space:nowrap}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:10px}.pick button{padding:0;overflow:hidden;display:grid;align-content:start;text-align:left;font-size:14px}.pick span{padding:4px 8px}
+#lnSet summary{gap:10px;flex-wrap:wrap}#lnSet{border:0;padding:0;background:none}
+.prof{overflow-x:auto;border:1px solid var(--g3);border-radius:8px;background:linear-gradient(#0b1a26,#23423a)}.prof svg{display:block;height:230px}.prof g[data-i]{cursor:pointer}
+.semi{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--g3);border-radius:8px;padding:10px;margin:6px 0;min-height:0;background:var(--pn)}.semi i{width:16px;height:16px;border-radius:50%;flex:none;margin-top:3px;background:var(--g)}.semi.bad{border-color:var(--amb)}.semi.bad i{background:var(--amb)}.semi.on{box-shadow:inset 0 0 0 2px var(--g)}
+.rescard{border:1px solid var(--g3);border-left:4px solid var(--g);border-radius:6px;padding:10px 12px;margin:8px 0;background:var(--pn)}.rescard.bad{border-left-color:var(--amb)}
+.rescard h4{margin:0 0 4px;font-size:17px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.rescard .sp{font-family:'Chakra Petch';color:var(--g);white-space:nowrap;font-size:15px}.rescard.bad .sp{color:var(--amb)}.rescard p{margin:0}.rescard p b{color:var(--g)}.rescard.bad p b{color:var(--amb)}
+</style>
+<section class="page" id="p3"><div class="pagebar"><button data-go="2">← Mapa</button><b>Líneas</b><button data-menu aria-label="Menú">☰</button></div>
 <div class="wrap">
-<div class="box" id="ana">
-<h2 style="font-size:28px;color:var(--g)">Analiza tu línea</h2>
-<p class="mut" style="margin:4px 0 10px">Pon lo que tiene tu línea en orden y los metros entre cada cosa. Elige qué quieres y te digo qué cambiar.</p>
-<h3 style="font-size:20px">¿Qué quieres?</h3><div class="seg chips" id="lnGoal" style="margin:8px 0 14px"></div>
-<h3 style="font-size:20px">Tu línea, de arriba abajo</h3><div id="lnList" style="margin:6px 0"></div>
-<p class="mut" style="margin:10px 0 4px">Toca para añadir al final:</p><div class="add" id="lnAdd"></div>
-<div class="two set" style="margin-top:10px"><div><h3>Cuesta</h3><div class="seg chips" id="lnP"></div><h3>Velocidad al empezar</h3><div class="seg chips" id="lnV"></div></div><div><h3>Tu nivel</h3><div class="seg chips" id="lnN"></div></div></div>
-<div class="row" style="margin-top:12px"><button id="ln3d">Copiar mi línea del plano 3D</button><button id="lnClear">Quitar todo</button></div>
+<div class="ptabs" id="lnTabs" style="padding:0;border:0"><button data-t="ana" class="on">Revisar mi línea</button><button data-t="gui">Guía para diseñar</button></div>
+<div class="lt" data-t="ana">
+<div class="seg chips" id="lnGoal" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+<p class="mut" style="margin:0">Tu línea vista de lado, con la velocidad a la que llegas a cada cosa. Toca un salto para ver qué hacer.</p>
+<div class="prof" id="lnProf"><svg id="lnSvg"></svg></div>
+<div id="lnCard"></div>
+<div class="row"><button class="pri" id="lnAddBtn">+ Añadir</button><button id="ln3d">Traer del plano 3D</button><button id="lnClear">Vaciar</button></div>
+<div class="pick" id="lnAdd" hidden></div>
+<div class="box set"><details id="lnSet"><summary><span>Terreno</span><span class="mut" id="lnSetSum"></span></summary>
+<h3>Cuesta</h3><div class="seg chips" id="lnP"></div><h3>Tu nivel</h3><div class="seg chips" id="lnN"></div><h3>Velocidad al empezar</h3><div class="seg chips" id="lnV"></div></details></div>
+<div id="lnOut"></div>
 </div>
-<div class="box" id="lnOut"></div>
-<h2 style="font-size:28px">Cómo hacer una buena línea</h2>
+<div class="lt" data-t="gui" hidden>
 <div class="box" style="padding:8px"><svg id="lineSvg" class="lam" viewBox="0 0 640 260"></svg><p class="mut" style="margin:4px 6px">Ejemplo de línea vista desde arriba: coges velocidad, saltas, giras en el peralte y vuelves a saltar.</p></div>
 <div id="lines"></div>
+</div>
 </div>
 </section>
 <style>
@@ -207,7 +269,7 @@ input[type=range]{width:100%;accent-color:var(--g);height:32px}
 .dent img{max-width:220px;border-radius:4px}
 .bars{display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:8px}.bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;font-size:12px;color:var(--mut)}.bars i{display:block;width:100%;background:var(--g);border-radius:3px 3px 0 0;min-height:2px}
 </style>
-<section class="panel" id="p4">
+<section class="page" id="p4"><div class="pagebar"><button data-go="2">← Mapa</button><b>Diario</b><button data-menu aria-label="Menú">☰</button></div>
 <div class="wrap set">
 <div><h2 style="font-size:28px">Diario de sesiones</h2><p class="mut" style="margin:4px 0 0">Apunta lo que saltas cada día y mira cómo mejoras. Se guarda en este móvil.</p></div>
 <div class="box" id="dForm">
@@ -225,13 +287,7 @@ input[type=range]{width:100%;accent-color:var(--g);height:32px}
 </section>
 </main>
 
-<nav class="bar">
-<button class="on" data-p="0"><svg viewBox="0 0 26 26"><path d="M2 20h5q5 0 7-8h1v8h2l4-6 3 6"/></svg>Saltos</button>
-<button data-p="1"><svg viewBox="0 0 26 26"><path d="M5 21l3-9 10-8 3 3-8 10z M8 12l6 6"/></svg>Mi salto</button>
-<button data-p="2"><svg viewBox="0 0 26 26"><path d="M13 3l10 5-10 5-10-5z M3 13l10 5 10-5 M3 18l10 5 10-5"/></svg>Plano 3D</button>
-<button data-p="3"><svg viewBox="0 0 26 26"><path d="M3 22c4-10 8 0 11-8s6-6 9-11"/><circle cx="3" cy="22" r="1.5"/><circle cx="23" cy="3" r="1.5"/></svg>Líneas</button>
-<button data-p="4"><svg viewBox="0 0 26 26"><rect x="5" y="3" width="16" height="20" rx="2"/><path d="M9 3v20 M12 9h6 M12 13h6"/></svg>Diario</button>
-</nav>
+<div class="drawer" id="drawer"><div class="dr-in"><b class="dr-t">Constructor de saltos</b><button data-go="2">Mapa</button><button data-go="0">Saltos y guías</button><button data-go="1">Mi salto</button><button data-go="3">Líneas</button><button data-go="4">Diario</button></div></div>
 
 <script>
 {
@@ -404,11 +460,59 @@ return`<svg class="lam" viewBox="${vx0.toFixed(2)} ${vy.toFixed(2)} ${vw.toFixed
 window.SALTOS={V,VBY,LV,LEVELS,sim,volume,dims,facts,shapeParts,esc,f1,store,G,draw,open:null};
 
 /* ---------- Navegación ---------- */
-const navB=[...document.querySelectorAll('nav.bar button')];
-function show(i){document.querySelectorAll('.panel').forEach((p,j)=>p.classList.toggle('show',j===i));navB.forEach((b,j)=>b.classList.toggle('on',j===i));store.set('saltos-tab',i);if(i===2)window.dispatchEvent(new Event('plano-open'))}
-navB.forEach(b=>b.onclick=()=>show(+b.dataset.p));
+const drawer=$('#drawer');
+function show(i){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('show',p.id==='p'+i));drawer.classList.remove('show');if(i===2)window.dispatchEvent(new Event('plano-open'));if(i===3&&window.renderLNx)window.renderLNx()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){show(+g.dataset.go);return}if(e.target.closest('[data-menu]')||e.target.closest('#bMenu')){drawer.classList.add('show');return}if(e.target===drawer)drawer.classList.remove('show')});
 
 /* ---------- Saltos: guía + fichas ---------- */
+/* ---------- Dibujos paso a paso ---------- */
+function art(k){const G0='<rect width="320" height="170" fill="#16303a"/><rect y="118" width="320" height="52" fill="#4a3220"/><rect y="114" width="320" height="6" fill="#5f8f3a"/>',dirt='#a8754a',lt='#d6a878';
+const A={
+marcar:`${G0}<g stroke="#e8d3b0" stroke-width="5">${[50,120,200,270].map(x=>`<line x1="${x}" y1="70" x2="${x}" y2="122"/>`).join('')}</g><path d="M50 76 L270 76" stroke="#ff8a2a" stroke-width="2"/><g fill="#ff8a2a">${[50,120,200,270].map(x=>`<rect x="${x-6}" y="66" width="12" height="7"/>`).join('')}</g><g font-family="Barlow" font-size="12" fill="#fff"><text x="30" y="58">inicio</text><text x="105" y="58">labio</text><text x="178" y="58">knuckle</text><text x="258" y="58">final</text></g>`,
+vegetal:`${G0}<rect x="70" y="114" width="180" height="10" fill="#3a2a1a"/><path d="M200 100 l40 -6 l6 14 l-40 6z" fill="#5f8f3a"/><path d="M150 40 L215 108" stroke="#c8c8c0" stroke-width="5"/><path d="M205 100 l22 6 l-8 14 l-22 -6z" fill="#9aa0a6"/><path d="M262 118 q20 -22 40 0z" fill="#5f8f3a"/><text x="236" y="150" font-family="Barlow" font-size="12" fill="#fff">capa vegetal aparte</text>`,
+nucleo:`${G0}<path d="M90 118 Q160 50 230 118Z" fill="${dirt}"/>${[[130,100],[155,92],[180,100],[165,108],[142,110],[195,108]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="11" ry="7" fill="#8a8a82"/>`).join('')}<g transform="translate(10 76)"><path d="M0 22 h60 l-10 22 h-40z" fill="#2e6b8a"/><circle cx="34" cy="50" r="8" fill="#222"/><path d="M60 22 l30 -10" stroke="#888" stroke-width="4"/></g><text x="120" y="150" font-family="Barlow" font-size="12" fill="#fff">piedras y tierra dura dentro</text>`,
+capas:`${G0}${[0,1,2,3].map(i=>`<path d="M${80+i*12} ${118-i*14} L${240-i*12} ${118-i*14} L${232-i*12} ${104-i*14} L${88+i*12} ${104-i*14}Z" fill="${i%2?'#b98252':dirt}" stroke="${lt}" stroke-width="1"/>`).join('')}<path d="M262 62 v56 M256 62 h12" stroke="#fff" stroke-width="2"/><text x="268" y="94" font-family="Barlow" font-size="12" fill="#fff">10-15 cm</text><text x="272" y="108" font-family="Barlow" font-size="12" fill="#fff">por capa</text>`,
+agua:`${G0}<path d="M60 118 Q160 60 260 118Z" fill="#8a5a36"/><g transform="translate(150 30)"><path d="M0 20 h50 v30 h-50z" fill="#2fbf6a"/><path d="M50 26 l34 -10" stroke="#2fbf6a" stroke-width="6"/><path d="M0 26 q-16 4 -10 20" stroke="#2fbf6a" stroke-width="4" fill="none"/></g>${Array.from({length:12},(_,i)=>`<path d="M${236+(i%4)*10} ${30+Math.floor(i/4)*18} q-3 6 0 8 q3 -2 0 -8" fill="#7fd0ff"/>`).join('')}<text x="30" y="150" font-family="Barlow" font-size="12" fill="#fff">húmeda como masa de brownie, sin barro</text>`,
+pison:`${G0}<path d="M70 118 Q160 70 250 118Z" fill="${dirt}"/><rect x="146" y="20" width="10" height="66" fill="#8a5f33"/><rect x="128" y="86" width="46" height="12" fill="#55554f"/><path d="M134 30 h34" stroke="#8a5f33" stroke-width="6"/><path d="M120 104 l-10 6 M182 104 l10 6 M151 100 v10" stroke="#fff" stroke-width="2"/><text x="190" y="40" font-family="Barlow" font-size="12" fill="#fff">golpea toda la capa</text>`,
+labio:`${G0}<path d="M40 118 Q160 118 210 58 L230 58 L230 118Z" fill="${dirt}"/><path d="M40 118 Q160 118 210 58" stroke="#fff" stroke-width="2" stroke-dasharray="6 5" fill="none"/><path d="M50 128 Q160 128 214 66" stroke="#e8d3b0" stroke-width="7" fill="none" opacity=".8"/><text x="70" y="150" font-family="Barlow" font-size="12" fill="#fff">curva suave, sin escalón al final</text><path d="M212 58 l20 -16" stroke="#ffd23f" stroke-width="2"/><text x="236" y="40" font-family="Barlow" font-size="12" fill="#ffd23f">25-30°</text>`,
+palear:`${G0}<path d="M60 118 Q160 66 260 118Z" fill="${dirt}"/><path d="M90 92 Q160 58 230 92" stroke="${lt}" stroke-width="3" fill="none"/><path d="M120 20 L165 70" stroke="#c8c8c0" stroke-width="5"/><path d="M155 64 l30 6 l-6 14 l-32 -6z" fill="#9aa0a6"/><path d="M196 70 l10 -6 M198 80 l12 0" stroke="#fff" stroke-width="2"/><text x="40" y="150" font-family="Barlow" font-size="12" fill="#fff">golpes con la pala de plano: superficie lisa y dura</text>`,
+secar:`${G0}<circle cx="260" cy="40" r="18" fill="#ffd23f"/><path d="M60 118 Q160 66 260 118Z" fill="#b98a5a"/><path d="M50 116 Q160 58 270 116" stroke="#2e6b8a" stroke-width="5" fill="none"/><text x="40" y="150" font-family="Barlow" font-size="12" fill="#fff">1 o 2 días secando, tapado si llueve</text>`,
+probar:`${G0}<path d="M20 118 Q120 118 160 82 L200 82 L230 118Z" fill="${dirt}"/>${bikeIcon(90,104)}<path d="M120 96 q30 -34 70 -20" stroke="#fff" stroke-dasharray="5 5" fill="none"/><text x="30" y="150" font-family="Barlow" font-size="12" fill="#fff">primero rodando, luego poco a poco más rápido</text>`,
+madera:`${G0}<path d="M60 118 L150 118 L150 70 Q120 70 60 118Z" fill="#b98a52" stroke="#5a3a1e"/>${[80,100,120,140].map(x=>`<line x1="${x}" y1="118" x2="${x}" y2="${118-(x-60)*0.62}" stroke="#6b4626" stroke-width="2"/>`).join('')}<path d="M150 70 L250 70 L250 118 L150 118" fill="${dirt}"/><text x="40" y="150" font-family="Barlow" font-size="12" fill="#fff">costillas cortadas iguales y listones encima</text>`,
+postes:`${G0}<rect x="70" y="60" width="160" height="10" fill="#b98a52"/>${[80,150,215].map(x=>`<rect x="${x}" y="70" width="10" height="70" fill="#6b4626"/><rect x="${x-4}" y="122" width="18" height="18" fill="#9a9a92"/>`).join('')}<path d="M90 70 L150 118 M150 70 L215 118" stroke="#8a5f33" stroke-width="4"/><text x="240" y="100" font-family="Barlow" font-size="12" fill="#fff">50 cm</text><text x="236" y="114" font-family="Barlow" font-size="12" fill="#fff">enterrado</text>`,
+roca:`${G0}<path d="M60 118 L80 70 L170 62 L190 90 L200 118Z" fill="#8f8f88" stroke="#55554f"/><path d="M80 70 L170 62" stroke="#c8c8c0" stroke-width="3"/><path d="M200 118 Q240 96 290 118Z" fill="${dirt}"/>`,
+hueco:`${G0}<path d="M30 118 Q90 118 120 76 L130 118Z" fill="${dirt}"/><path d="M180 118 L210 80 L290 118Z" fill="${dirt}"/><path d="M130 118 L180 118" stroke="#ffb02e" stroke-width="2" stroke-dasharray="5 5"/><path d="M130 98 Q155 70 180 98" stroke="#ffb02e" stroke-width="2" fill="none"/><text x="120" y="150" font-family="Barlow" font-size="12" fill="#fff">vacía el centro poco a poco</text>`,
+peralte:`${G0}<path d="M40 118 Q160 10 280 118 L240 118 Q160 60 80 118Z" fill="${dirt}"/><path d="M60 118 Q160 40 260 118" stroke="#e8d3b0" stroke-width="3" stroke-dasharray="6 5" fill="none"/><text x="130" y="150" font-family="Barlow" font-size="12" fill="#fff">30-50° de inclinación</text>`,
+desague:`${G0}<path d="M20 124 L300 124" stroke="#d9c39a" stroke-width="16"/><path d="M90 108 L150 146" stroke="#2e6b8a" stroke-width="6"/><path d="M200 108 L260 146" stroke="#2e6b8a" stroke-width="6"/><text x="60" y="96" font-family="Barlow" font-size="12" fill="#fff">zanjas en diagonal para sacar el agua</text>`,
+permiso:`${G0}<rect x="120" y="30" width="80" height="96" rx="4" fill="#f2f2f2"/>${[48,62,76,90].map(y=>`<path d="M132 ${y} h56" stroke="#999" stroke-width="3"/>`).join('')}<path d="M150 108 l8 8 l18 -20" stroke="#2fbf6a" stroke-width="5" fill="none"/>`};
+return`<svg class="lam" viewBox="0 0 320 170" role="img" aria-label="Dibujo del paso">${A[k]||A.capas}</svg>`}
+function bikeIcon(x,y){return`<g transform="translate(${x} ${y})" fill="none" stroke="#111" stroke-width="3"><circle cx="-14" cy="0" r="10"/><circle cx="14" cy="0" r="10"/><path d="M-14 0 L-2 0 L10 -14 L14 0 M-2 0 L-6 -14 M10 -14 L8 -18"/><path d="M-6 -16 L0 -30 L8 -18" stroke-width="5"/><circle cx="2" cy="-35" r="5" fill="#ffd23f" stroke="none"/></g>`}
+function artFor(t){t=t.toLowerCase();const K=[['permiso','permiso'],['marca','marcar'],['estaca','marcar'],['vegetal','vegetal'],['hierba','vegetal'],['recepción','capas'],['poste','postes'],['costilla','madera'],['listón','madera'],['listones','madera'],['tabla','madera'],['madera','madera'],['roca','roca'],['piedra','nucleo'],['núcleo','nucleo'],['hueco','hueco'],['vacía','hueco'],['peralte','peralte'],['curva con cuerda','peralte'],['pared','peralte'],['desagüe','desague'],['agua','agua'],['riega','agua'],['capa','capas'],['compacta','pison'],['pis','pison'],['labio','labio'],['curva','labio'],['rampa','labio'],['pala','palear'],['alisa','palear'],['repasa','palear'],['seca','secar'],['prueba','probar'],['rodando','probar'],['loma','nucleo'],['recepción','capas']];for(const[w,k]of K)if(t.includes(w))return k;return'capas'}
+const CAR=[['marcar','1. Marca el salto','Clava estacas en el inicio de la rampa, el labio, el borde de la recepción y el final. Une con cuerda para ver la línea.','Mide con cinta métrica las distancias de la ficha de tu salto.'],
+['vegetal','2. Quita la capa vegetal','Saca la hierba y la tierra negra de toda la zona. Guárdala aparte: la usarás al final para tapar los lados.','La tierra negra no compacta y se hunde: nunca dentro del salto.'],
+['nucleo','3. Haz el núcleo','Echa primero la tierra más dura y piedras medianas en el centro. Pisa bien. Nada de troncos ni ramas.','Usa la tierra que sacas de los huecos o del interior de los peraltes.'],
+['capas','4. Sube por capas','Echa capas de 10 a 15 cm. Nunca toda la tierra de golpe: así no queda hueca por dentro.','Cada capa: echar, mojar, pisar.'],
+['agua','5. Moja cada capa','Riega hasta que la tierra quede como masa de brownie: húmeda pero sin barro.','Con regadera o mochila de jardín. La manguera a chorro se lleva la tierra.'],
+['pison','6. Compacta','Golpea toda la capa con el pisón hasta que no se hunda al pisar.','Si alquilas una placa vibradora, ahorras horas.'],
+['labio','7. Da forma al labio','Haz una curva suave que acabe al ángulo de la ficha. Sin escalón al final.','Una plantilla de madera con la curva ayuda a dejarlo perfecto.'],
+['palear','8. Alisa con la pala','Golpea con la pala de plano toda la superficie para dejarla lisa y dura.','Si la tierra se pega, pon un poco de aceite en la pala.'],
+['secar','9. Deja secar','Uno o dos días. Tápalo con lona si va a llover o hace mucho sol.','Las grietas se arreglan con tierra mojada y más pala.'],
+['probar','10. Pruébalo','Primero rodando por encima, luego saltos pequeños y sube la velocidad poco a poco.','Nunca lo estrenes solo.']];
+$('#car').innerHTML=CAR.map(c=>`<div>${art(c[0])}<div class="tx"><h4>${c[1]}</h4><p>${c[2]}</p><p class="tip">${c[3]}</p></div></div>`).join('');
+{const car=$('#car'),n=()=>car.clientWidth?Math.round(car.scrollLeft/car.clientWidth):0,upd=()=>{$('#carN').textContent=`Paso ${n()+1} de ${CAR.length}`};car.addEventListener('scroll',()=>{clearTimeout(car._t);car._t=setTimeout(upd,60)});
+const go=d=>car.scrollTo({left:Math.max(0,Math.min(CAR.length-1,n()+d))*car.clientWidth,behavior:'smooth'});$('#carPrev').onclick=()=>go(-1);$('#carNext').onclick=()=>go(1);upd()}
+$('#mats').innerHTML=`<div class="mat">
+<h4>La tierra buena</h4><ul><li>La mejor es la de debajo de la capa negra (el subsuelo): tiene más arcilla y compacta mucho. Mira primero en tu propio terreno.</li><li><b>Prueba del puño:</b> aprieta tierra húmeda. Si hace una bola que no se deshace, vale. Si se desmorona, le falta arcilla. Si hace terrones muy duros, le sobra.</li><li>No uses tierra vegetal negra ni arena sola.</li></ul>
+<h4>Dónde pedirla</h4><ul>
+<li><b>Empresas de excavaciones y movimiento de tierras</b> de tu zona: muchas veces les sobra tierra de las obras y la tienen que llevar a otro sitio. Pregunta si tienen «tierra arcillosa» o «tierra de excavación sin escombro».</li>
+<li><b>Graveras y empresas de áridos</b>: venden tierra, zahorra y arena por camiones.</li>
+<li><b>Obras cercanas</b>: si ves que están cavando, pregunta al encargado. A veces te la dejan donde les pidas.</li>
+<li><b>Tu propio terreno</b>: cava los huecos de los dobles, el interior de los peraltes o una zanja de desagüe y aprovecha esa tierra.</li></ul>
+<p class="mut">Para el núcleo vale tierra con piedras o zahorra; para la capa de arriba, tierra arcillosa sin piedras (cribada).</p>
+<h4>Cuánto cuesta</h4><ul><li>Tierra a granel: desde unos 15 a 25 € el m³. Tierra cribada: unos 27 a 40 € el m³. Más el transporte.</li><li>Un salto mediano lleva de 5 a 10 m³: mira la cuenta exacta en la ficha de cada salto o en «Obra» del plano 3D.</li></ul>
+<h4>Arcilla para mejorar tu tierra</h4><ul><li>Si tu tierra es arenosa, mézclala con arcilla: 2 partes de arcilla y 1 de arena.</li><li>Pide «tierra arcillosa» o «arcilla» a una empresa de áridos, o usa la tierra del fondo de una zanja o excavación.</li></ul>
+<h4>El agua</h4><ul><li>Calcula unos 5 litros por carretilla de tierra.</li><li>Un depósito de 1.000 litros (de los de palé, IBC) en un remolque o furgoneta te da para un día de obra. Los hay de segunda mano.</li><li>Garrafas de 25 litros y una mochila pulverizadora de jardín para regar sin hacer barro.</li><li>Si hay un río o fuente cerca, pregunta antes si puedes coger agua. Pon una lona para recoger la de lluvia.</li></ul>
+<h4>Madera y herramientas</h4><ul><li>Madera tratada autoclave para exterior (clase 4) y tornillos inoxidables: almacenes de madera y tiendas de bricolaje.</li><li>Placa vibradora: se alquila por días en tiendas de alquiler de maquinaria.</li></ul></div>`;
 $('#guide').innerHTML=GUIDE.map((g,i)=>`<details${i===0?' open':''}><summary>${g[0]}</summary>${g[1]}</details>`).join('');
 $('#cards').innerHTML=V.map(v=>`<button data-v="${v.id}">${draw(v,{ar:2.2,rider:false})}<span class="cap"><b>${v.n}</b><span class="tag">${v.lv}</span> <span class="tag">${v.mat==='madera'?'Madera':v.mat==='roca'?'Roca':'Tierra'}</span></span></button>`).join('');
 $('#cards').onclick=e=>{const b=e.target.closest('button');if(b)openV(b.dataset.v)};
@@ -422,7 +526,7 @@ $('#det').innerHTML=`<button id="back" style="justify-self:start">Volver a todos
 <div class="box"><h3 style="font-size:22px">Medidas para tu nivel</h3><div class="seg" id="dl" style="margin:8px 0 12px">${LV.map(l=>`<button data-l="${l}" class="${l===dlvl?'on':''}">${l}</button>`).join('')}</div>
 <div class="facts">${F.list.map(x=>`<div><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('')}</div>
 <p class="mut" style="margin:8px 0 0">Medidas orientativas para 1,5 m de ancho. En la realidad dale 1 a 3 km/h más.</p></div>
-<div class="box"><h3 style="font-size:22px">Paso a paso</h3><ol>${v.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+<div class="box"><h3 style="font-size:22px">Paso a paso</h3>${v.steps.map((s,i)=>`<div class="stepl">${art(artFor(s))}<div><b>${i+1}.</b> ${s}</div></div>`).join('')}</div>
 <div class="two"><div class="box"><h3 style="font-size:22px">Lo que necesitas</h3><ul>${mats.map(m=>`<li>${m}</li>`).join('')}</ul></div>
 <div class="box"><h3 style="font-size:22px">Tierra, agua y compactado</h3><ul><li>Tierra con arcilla, sin raíces ni tierra negra.</li><li>Capas de 10 a 15 cm: mojas, pisas y golpeas con el pisón.</li><li>Húmeda como masa de brownie, nunca con barro.</li><li>Acabado con la pala de plano y 1 o 2 días de secado.</li></ul></div></div>
 <div class="two"><div class="box"><h3 style="font-size:22px">Consejos</h3><ul>${v.tips.map(s=>`<li>${s}</li>`).join('')}</ul></div>
@@ -512,27 +616,34 @@ dForm();renderDI();
 const LT=[...V.filter(v=>v.fam!=='wallride').map(v=>[v.id,v.n]),['curva','Curva sin peralte']];
 let LN=store.get('saltos-linea',{slope:10,v0:10,lvl:'Medio',goal:'seguro',items:[{t:'rodillos',gap:8},{t:'mesa-tierra',gap:12},{t:'curva',gap:14},{t:'doble-tierra',gap:7}]});
 const lnName=t=>t==='curva'?'Curva sin peralte':(VBY[t]?VBY[t].n:t);
-$('#lnGoal').innerHTML=[['seguro','Más segura'],['aire','Más aire'],['rapido','Más rápida']].map(g=>`<button data-v="${g[0]}">${g[1]}</button>`).join('');
-$('#lnAdd').innerHTML=LT.map(x=>`<button data-t="${x[0]}">${x[1]}</button>`).join('');
+$('#lnGoal').innerHTML=[['seguro','Más segura'],['aire','Más aire'],['rapido','Más rápida']].map(g=>`<button data-v="${g[0]}" style="border-radius:20px">${g[1]}</button>`).join('');
+document.querySelectorAll('#lnTabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lnTabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.lt').forEach(x=>x.hidden=x.dataset.t!==b.dataset.t)});
+const CURVA_SVG='<svg class="lam" viewBox="0 0 220 100"><rect width="220" height="100" fill="#0f2a1c"/><path d="M20 85 C120 85 150 70 170 15" fill="none" stroke="#d9c39a" stroke-width="14" stroke-linecap="round"/><path d="M20 85 C120 85 150 70 170 15" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/></svg>';
+const thumb=t=>t==='curva'?CURVA_SVG:draw(VBY[t],{ar:2.2,rider:false});
+$('#lnAddBtn').onclick=()=>{lnRepl=null;const p=$('#lnAdd');p.hidden=!p.hidden;$('#lnAddBtn').textContent=p.hidden?'+ Añadir':'Cerrar'};
+$('#lnAdd').innerHTML=LT.map(x=>`<button data-t="${x[0]}">${thumb(x[0])}<span>${x[1]}</span></button>`).join('');
 $('#lnP').innerHTML=[0,5,10,15,20].map(v=>`<button data-v="${v}">${v}%</button>`).join('');
 $('#lnN').innerHTML=LV.map(l=>`<button data-v="${l}">${l}</button>`).join('');
 $('#lnV').innerHTML=[0,10,15,20].map(v=>`<button data-v="${v}">${v} km/h</button>`).join('');
 const lnSeg=(id,k,num)=>$(id).onclick=e=>{const b=e.target.closest('button');if(b){LN[k]=num?+b.dataset.v:b.dataset.v;renderLN()}};
 lnSeg('#lnGoal','goal',0);lnSeg('#lnP','slope',1);lnSeg('#lnN','lvl',0);lnSeg('#lnV','v0',1);
-$('#lnAdd').onclick=e=>{const b=e.target.closest('button');if(b){LN.items.push({t:b.dataset.t,gap:LN.items.length?12:8});renderLN()}};
-$('#lnList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(b.dataset.x!=null)LN.items.splice(i,1);else if(b.dataset.m)LN.items[i].gap=Math.max(0,Math.min(200,LN.items[i].gap+ +b.dataset.m));renderLN()};
-$('#lnClear').onclick=()=>{LN.items=[];renderLN()};
+$('#lnAdd').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(lnRepl!=null&&LN.items[lnRepl]){LN.items[lnRepl].t=b.dataset.t;lnSel=lnRepl}else{LN.items.push({t:b.dataset.t,gap:LN.items.length?12:8});lnSel=LN.items.length-1}lnRepl=null;$('#lnAdd').hidden=true;$('#lnAddBtn').textContent='+ Añadir';renderLN();const pr=$('#lnProf');pr.scrollLeft=pr.scrollWidth;pr.scrollIntoView({block:'start',behavior:'smooth'})};
+let lnSel=null,lnRepl=null;
+$('#lnCard').onclick=e=>{const b=e.target.closest('button');if(!b||lnSel==null)return;const it=LN.items[lnSel];if(!it)return;if(b.dataset.m){it.gap=Math.max(0,Math.min(300,it.gap+ +b.dataset.m))}else if(b.dataset.k==='x'){LN.items.splice(lnSel,1);lnSel=null}else if(b.dataset.k==='c'){lnRepl=lnSel;$('#lnAdd').hidden=false;$('#lnAddBtn').textContent='Cerrar';$('#lnAdd').scrollIntoView({block:'center'});return}else if(b.dataset.k==='close'){lnSel=null}renderLN()};
+$('#lnSvg').onclick=e=>{const g=e.target.closest('g[data-i]');if(g){lnSel=+g.dataset.i;renderLN()}};
+$('#lnOut').onclick=e=>{const b=e.target.closest('button[data-i]');if(b){lnSel=+b.dataset.i;renderLN();$('#lnProf').scrollIntoView({block:'start',behavior:'smooth'})}};
+$('#lnClear').onclick=()=>{LN.items=[];lnSel=null;renderLN()};
 $('#ln3d').onclick=()=>{if(!window.getPlanoLine){$('#lnOut').innerHTML='<p class="warn">El plano 3D aún no ha cargado. Ábrelo una vez y vuelve.</p>';return}const P=window.getPlanoLine();if(!P.items.length){$('#lnOut').innerHTML='<p class="warn">Tu plano 3D no tiene saltos encima de una ruta. Dibuja la ruta y pon saltos en ella.</p>';return}Object.assign(LN,P);renderLN()};
 function analyze(){const b=Math.atan(LN.slope/100),rows=[];let s=0,v2=(LN.v0/3.6)**2,prev=null;
-LN.items.forEach((it,i)=>{const g=it.gap;s+=g;v2=Math.max(0,v2+2*G*g*(Math.sin(b)-0.05*Math.cos(b)));const vin=Math.sqrt(v2)*3.6;let vout=vin;const msg=[];let need=null;
+LN.items.forEach((it,i)=>{const g=it.gap;s+=g;v2=Math.max(0,v2+2*G*g*(Math.sin(b)-0.05*Math.cos(b)));const vin=Math.sqrt(v2)*3.6;let vout=vin;const msg=[];let need=null,bad=false;
 if(it.t==='curva'){const vmax=18;msg.push(vin>vmax?`Sin peralte tendrás que frenar hasta unos ${vmax} km/h.`:'A esta velocidad la curva va bien.');
 if(LN.goal==='rapido'||vin>vmax+6)msg.push(`<b>Pon un peralte aquí</b> de unos ${vin>25?'1,4':'1,0'} m de alto: giras sin frenar.`);
 if(LN.goal==='seguro'&&prev&&prev!=='curva'&&g<10)msg.push(`<b>Ojo:</b> llegas a la curva solo ${g} m después de aterrizar. Sepárala a 10 m o más.`);
-vout=Math.min(vin,vmax)}
+bad=vin>vmax+4;vout=Math.min(vin,vmax)}
 else{const V0=VBY[it.t],F=facts(V0,LN.lvl);
 if(V0.fam==='peralte'){msg.push('Mantienes la velocidad en la curva.');if(LN.goal==='rapido')msg.push('Hazlo más alto y con más inclinación (40 a 50°) para salir lanzado.')}
 else if(V0.fam==='rodillos'){msg.push('Bombeando ganas unos 3 km/h.');if(LN.goal==='rapido')msg.push('Añade una loma más si tienes sitio.');vout=vin+3}
-else{need=F.v;const D=dims(V0,LN.lvl),short=vin+1<need,over=vin>need+5;
+else{need=F.v;const D=dims(V0,LN.lvl),short=vin+1<need,over=vin>need+5;bad=short||(over&&LN.goal==='seguro');
 if(LN.goal==='seguro'){
 if(short){const p={...D.p,v:Math.max(10,Math.round(vin))},s2=sim(p);msg.push(`<b>Te quedas corto.</b>`+(s2.ok?` Para tu velocidad haz ${p.deck?'la mesa':'el hueco'} de <b>${f1(s2.xk)} m</b> (en vez de ${f1(D.s.xk)} m), o pon rodillos antes.`:' Pon rodillos antes o elige uno más pequeño.'))}
 else if(over)msg.push(`<b>Vas pasado.</b> Frena hasta unos ${need+2} km/h antes del labio, o alarga la recepción unos ${f1(Math.max(1,(vin-need)*0.25))} m.`);
@@ -542,18 +653,42 @@ if(i>0&&g<10&&prev!=='curva')msg.push(`Solo ${g} m desde lo anterior: deja 10 m 
 if(LN.goal==='aire'){if(!short){const p={...D.p,a:D.p.a+3,h:+(D.p.h+0.2).toFixed(1),v:Math.round(vin)},s2=sim(p);msg.push(s2.ok?`Sube el labio a <b>${f1(p.h)} m</b> y ${p.a}°: vuelas unos <b>${f1(s2.x)} m</b> y subes ${f1(s2.apex)} m. Alarga la recepción a ${f1(s2.ll+2)} m.`:'Ya vas al límite con este salto.');if(V0.fam==='mesa'&&LN.lvl!=='Principiante')msg.push('Cuando lo domines, vacía el centro y conviértelo en doble.')}
 else msg.push(`Te faltan ${Math.round(need-vin)} km/h para volar: más cuesta en la entrada o rodillos antes.`)}
 if(LN.goal==='rapido')msg.push(short?`Te faltan ${Math.round(need-vin)} km/h: pon rodillos antes para bombear.`:'Que la recepción tenga pendiente: te devuelve la velocidad.')}}
-v2=(vout/3.6)**2;rows.push({it,s,vin,need,msg});prev=it.t});
+v2=(vout/3.6)**2;rows.push({it,s,vin,need,msg,bad});prev=it.t});
 return rows}
 function renderLN(){store.set('saltos-linea',LN);
 [['#lnGoal','goal',0],['#lnP','slope',1],['#lnN','lvl',0],['#lnV','v0',1]].forEach(([id,k,n])=>document.querySelectorAll(id+' button').forEach(b=>b.classList.toggle('on',(n?+b.dataset.v:b.dataset.v)===LN[k])));
-$('#lnList').innerHTML=LN.items.length?LN.items.map((it,i)=>`<div class="lnrow"><b>${i+1}. ${esc(lnName(it.t))}</b><span class="mut">${i?'después de':'desde la salida'}</span><button data-i="${i}" data-m="-5">−5</button><button data-i="${i}" data-m="-1">−1</button><strong>${it.gap} m</strong><button data-i="${i}" data-m="1">+1</button><button data-i="${i}" data-m="5">+5</button><button data-i="${i}" data-x aria-label="Quitar">✕</button></div>`).join(''):'<p class="mut">Vacía. Añade lo que tiene tu línea con los botones de abajo.</p>';
+$('#lnSetSum').textContent=`${LN.slope}% de cuesta, nivel ${LN.lvl.toLowerCase()}, empiezas a ${LN.v0} km/h`;
+const rowsP=analyze();drawLN(rowsP);
 const rows=analyze(),gn={seguro:'más segura',aire:'con más aire',rapido:'más rápida'}[LN.goal];
-if(!rows.length){$('#lnOut').innerHTML='<p class="mut">Cuando añadas cosas a tu línea, aquí verás qué hacer.</p>';return}
+if(!rows.length){$('#lnOut').innerHTML='';$('#lnCard').innerHTML='';return}
 const total=rows[rows.length-1].s;
 let gen={seguro:['Al final de la línea, deja 5 m o más despejados para frenar.','Quita piedras y ramas de todas las zonas de caída.','Que se vea cada recepción desde su labio.'],aire:['Haz «pop» empujando la bici contra el labio justo al final.','Si vuelas más, alarga y sube las recepciones.','Los step-downs dan aire sin necesitar más velocidad.'],rapido:['Peraltes en todas las curvas.','Rodillos en las zonas llanas.','Transiciones suaves: cada bache es velocidad perdida.']}[LN.goal];
-$('#lnOut').innerHTML=`<h3 style="font-size:22px">Para que sea ${gn}</h3><p class="mut" style="margin:4px 0">Línea de ${total} m al ${LN.slope}%, nivel ${LN.lvl.toLowerCase()}, arrancando a ${LN.v0} km/h. Velocidades sin frenar.</p>
-<ol>${rows.map(r=>`<li><b>${esc(lnName(r.it.t))}</b> a ${r.s} m: llegas a <b>${Math.round(r.vin)} km/h</b>${r.need?`, necesitas <b>${r.need} km/h</b>`:''}.<br>${r.msg.join(' ')}</li>`).join('')}</ol>
-<h3 style="font-size:20px;margin-top:10px">Además</h3><ul>${gen.map(x=>`<li>${x}</li>`).join('')}</ul>`}
+const nb=rows.filter(r=>r.bad).length,plain=h=>h.replace(/<[^>]+>/g,'');
+$('#lnOut').innerHTML=`<div class="box"><h3 style="font-size:20px;margin:0 0 4px">${nb?`${nb} ${nb>1?'cosas que cambiar':'cosa que cambiar'}`:'Todo bien'} para que sea ${gn}</h3><p class="mut" style="margin:0 0 6px">Línea de ${total} m. Velocidades sin frenar. Toca una fila para verla en el dibujo.</p>
+${rows.map((r,i)=>`<button class="semi${r.bad?' bad':''}${i===lnSel?' on':''}" data-i="${i}"><i></i><span><b>${esc(lnName(r.it.t))}</b> <span class="mut">a ${r.s} m, ${Math.round(r.vin)} km/h${r.need?` (pide ${r.need})`:''}</span><br>${esc(plain(r.msg[0]||''))}</span></button>`).join('')}
+<h3 style="font-size:18px;margin-top:12px">Además</h3><ul>${gen.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+const r=lnSel!=null?rows[lnSel]:null;
+$('#lnCard').innerHTML=r?`<div class="rescard${r.bad?' bad':''}"><h4><span>${esc(lnName(r.it.t))} <span class="mut" style="font-weight:400">a ${r.s} m</span></span><span class="sp">${Math.round(r.vin)} km/h${r.need?` / pide ${r.need}`:''}</span></h4><p>${r.msg.join(' ')}</p>
+<p class="mut" style="margin:8px 0 4px">Distancia desde lo anterior: <b style="color:var(--ink)">${r.it.gap} m</b></p>
+<div class="row"><button data-m="-5">◀ 5 m</button><button data-m="-1">◀ 1 m</button><button data-m="1">1 m ▶</button><button data-m="5">5 m ▶</button></div>
+<div class="row" style="margin-top:6px"><button data-k="c">Cambiar por otro</button><button data-k="x">Quitar</button><button data-k="close">Cerrar</button></div></div>`:''}
+function drawLN(rows){const svg=$('#lnSvg'),H=230,VS=2.4;if(!rows.length){svg.setAttribute('viewBox','0 0 360 250');svg.style.width='100%';svg.innerHTML='<text x="180" y="125" text-anchor="middle" fill="#8cb79e" font-family="Barlow" font-size="15">Pulsa «+ Añadir» para empezar tu línea</text>';return}
+const last=rows[rows.length-1],Ltot=last.s+18,box=$('#lnProf').clientWidth||360,px=Math.max(9,(box-2)/Ltot),Wd=Math.max(box-2,Ltot*px),th=Math.atan(LN.slope/100),ex=1.6,y0=120,dropPx=Math.min(60,Ltot*px*Math.tan(th)*ex);
+const gy=x=>y0+dropPx*x/Wd,ang=Math.atan2(dropPx,Wd)*180/Math.PI;
+let g=`<path d="M0 ${y0} L${Wd} ${y0+dropPx} L${Wd} ${H} L0 ${H}Z" fill="#3a2a1a"/><path d="M0 ${y0} L${Wd} ${y0+dropPx}" stroke="#6f9a45" stroke-width="3"/>`;
+for(let m=0;m<=Ltot;m+=10){const x=m*px;g+=`<text x="${x+3}" y="${H-8}" fill="#8cb79e" font-family="Barlow" font-size="12">${m} m</text><line x1="${x}" x2="${x}" y1="${gy(x)}" y2="${gy(x)+6}" stroke="#8cb79e"/>`}
+rows.forEach((r,i)=>{const x=r.s*px,y=gy(x),sel=i===lnSel,col=r.bad?'#ffb02e':'#3dff8c';let body='',top=y-30;
+if(r.it.t==='curva'){body=`<path d="M${x-10} ${y-4} q18 0 22 -22" stroke="#d9c39a" stroke-width="6" fill="none" stroke-linecap="round"/>`;top=y-44}
+else{const V0=VBY[r.it.t],D=V0.fam==='peralte'?null:dims(V0,LN.lvl);
+if(V0.fam==='peralte')body=`<path d="M${x-12} ${y} Q${x} ${y-26} ${x+12} ${y}Z" fill="#a8754a"/>`;
+else{const P=shapeParts(D.p,D.s),polys=P.one?[P.one]:[P.T,P.L].filter(Boolean),x0=Math.min(...polys.flat().map(q=>q[0]));
+body=`<g transform="translate(${x} ${y}) rotate(${ang}) scale(${px} ${-px*VS})">${polys.map(pl=>`<path d="M${pl.map(q=>(q[0]-x0).toFixed(2)+' '+q[1].toFixed(2)).join(' L')}Z" fill="${V0.mat==='madera'?'#b98a52':'#a8754a'}" stroke="${sel?'#fff':'none'}" stroke-width="${0.08}"/>`).join('')}`;
+if(r.need&&V0.fam!=='rodillos'){const p2={...D.p,v:Math.max(5,r.vin)},s2=sim(p2);if(s2.ok){let pts=[];for(let k=0;k<=24;k++){const t=s2.t*1.1*k/24,X=s2.vx*t,Y=D.p.h+s2.vy*t-G*t*t/2;pts.push(((-x0)+X).toFixed(2)+' '+(Y+0.4).toFixed(2))}body+=`<path d="M${pts.join(' L')}" fill="none" stroke="${col}" stroke-width="0.12" stroke-dasharray="0.4 0.3"/>`}}
+body+='</g>';top=y-Math.max(D.p.h,D.s.K||0)*px*VS-36}}
+top-=(i%2)*26;const lab=r.need?`${Math.round(r.vin)} / ${r.need}${r.bad?'':' ✓'}`:`${Math.round(r.vin)} km/h`,lw=lab.length*7.5+18;
+g+=`<g data-i="${i}">${body}<rect x="${x-4}" y="${Math.max(4,top)}" width="${lw}" height="24" rx="12" fill="${col}"${sel?' stroke="#fff" stroke-width="2"':''}/><text x="${x-4+lw/2}" y="${Math.max(4,top)+17}" text-anchor="middle" font-family="Barlow" font-weight="700" font-size="13" fill="#001a0b">${lab}</text><rect x="${x-8}" y="${Math.max(4,top)}" width="${Math.max(lw,40)}" height="${y-Math.max(4,top)+14}" fill="transparent"/></g>`});
+svg.setAttribute('viewBox',`0 0 ${Wd} ${H}`);svg.style.width=Wd+'px';svg.innerHTML=g}
+window.addEventListener('resize',()=>{if($('#p3').classList.contains('show'))renderLN()});window.renderLNx=()=>renderLN();
 renderLN();
 $('#lines').innerHTML=LINES.map((g,i)=>`<details${i<2?' open':''}><summary>${g[0]}</summary>${g[1]}</details>`).join('');
 $('#lineSvg').innerHTML=`<rect width="640" height="260" fill="#030806"/>
@@ -563,7 +698,7 @@ ${[[60,60],[150,40],[560,70],[600,200],[40,210],[330,30],[350,230]].map(([x,y])=
 <g font-family="Barlow" font-size="14" fill="#dcffe9"><text x="30" y="105">Salida</text><text x="80" y="150">Rodillos</text><text x="232" y="152">Mesa</text><text x="575" y="88">Peralte</text><text x="385" y="232">Doble</text><text x="200" y="230">Frenada</text></g>
 <g font-family="Barlow" font-size="13" fill="#8cb79e"><text x="135" y="100">12 m</text><text x="390" y="100">25 m</text></g>`;
 
-const t0=store.get('saltos-tab',0);if(t0)show(t0);
+
 }
 </script>
 
@@ -632,6 +767,10 @@ rebuild()}
 function moundGeo(pts,hw){const pos=[],idx=[],n=pts.length;pts.forEach(([x,y])=>{const w2=hw+y*0.9;pos.push(x,y,hw,x,y,-hw,x,0.01,w2,x,0.01,-w2)});
 for(let i=0;i<n-1;i++){const a=i*4,b=a+4;idx.push(a,b,a+1,a+1,b,b+1,a,a+2,b,b,a+2,b+2,a+1,b+1,a+3,a+3,b+1,b+3)}
 const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g}
+function curvedMound(pts,s0,hw,cx,cz){const rs=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],n=Math.max(1,Math.ceil(Math.abs(b[0]-a[0])/0.4));for(let k=0;k<n;k++){const t=k/n;rs.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}rs.push(pts[pts.length-1]);
+const pos=[],idx=[];rs.forEach(([X,y])=>{const u=Math.max(0,Math.min(1,(s0+X)/RC.L)),p=RC.curve.getPointAt(u),t=RC.curve.getTangentAt(u),nx=-t.z,nz=t.x,w2=hw+y*0.9;pos.push(p.x+nx*hw-cx,y,p.z+nz*hw-cz,p.x-nx*hw-cx,y,p.z-nz*hw-cz,p.x+nx*w2-cx,0.01,p.z+nz*w2-cz,p.x-nx*w2-cx,0.01,p.z-nz*w2-cz)});
+for(let i=0;i<rs.length-1;i++){const a=i*4,b=a+4;idx.push(a,b,a+1,a+1,b,b+1,a,a+2,b,b,a+2,b+2,a+1,b+1,a+3,a+3,b+1,b+3)}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g}
 function build(it){
 const g=new THREE.Group();let h=1,flat=false;
 if(it.t==='pino'){const tr=part(new THREE.CylinderGeometry(0.22,0.32,2.2,7),'trunk');tr.position.y=1.1;g.add(tr);[[2.1,2.6,3.2,'leaf'],[1.7,2.3,4.6,'leaf2'],[1.15,1.9,5.9,'leaf']].forEach(([r,hh,y,k])=>{const m=part(new THREE.ConeGeometry(r,hh,8),k);m.position.y=y;g.add(m)});h=7}
@@ -649,12 +788,15 @@ if(v.mat==='madera'&&!p.plat){if(P.one){parts.push([[...P.T,[0,0]],'box','wood']
 else if(p.plat){parts.push([P.T,'box',v.mat==='madera'?'wood':v.mat==='roca'?'rock':'dirt']);parts.push([P.L,'mound','dirt'])}
 else if(v.fam==='hip'&&P.one){parts.push([[...P.T,[0,0]],'mound','dirt']);parts.push([[[0,0],[0,p.h],...P.one.slice(P.T.length)],'mound','dirt',0.6])}
 else polys.forEach(pts=>parts.push([pts,'mound','dirt']));
+const qq=RC?proj(it):null,curved=!!(qq&&qq.d<0.8&&v.fam!=='hip');if(curved)flat=true;let boxW=null,boxXc=0;
 parts.forEach(([pts,kind,key,rot])=>{const sh=pts.map(q=>[q[0]-cx,q[1]]);let geo;
-if(kind==='box'){geo=new THREE.ExtrudeGeometry(new THREE.Shape(sh.map(q=>new THREE.Vector2(q[0],q[1]))),{depth:dep,bevelEnabled:false});geo.translate(0,0,-dep/2)}else geo=moundGeo(sh,hw);
-const m=part(geo,key,kind==='mound');if(rot){m.position.x=-cx;m.rotation.y=rot;m.children.forEach(c=>c.position.x=cx)}g.add(m)});
-if(v.mat==='madera'&&p.plat)[[-s.lt-cx+0.15,hw-0.15],[-s.lt-cx+0.15,-hw+0.15],[-cx-0.15,hw-0.15],[-cx-0.15,-hw+0.15]].forEach(([x,z])=>{const q=part(new THREE.BoxGeometry(0.14,p.h,0.14),'trunk');q.position.set(x,p.h/2,z);g.add(q)});
+if(kind==='box'){const Xc=curved?(Math.min(...sh.map(q=>q[0]))+Math.max(...sh.map(q=>q[0])))/2:0;geo=new THREE.ExtrudeGeometry(new THREE.Shape(sh.map(q=>new THREE.Vector2(q[0]-Xc,q[1]))),{depth:dep,bevelEnabled:false});geo.translate(0,0,-dep/2);const m=part(geo,key,false);
+if(curved){const u=Math.max(0,Math.min(1,(qq.s+Xc)/RC.L)),pc=RC.curve.getPointAt(u),tg=RC.curve.getTangentAt(u),w=new THREE.Group();w.position.set(pc.x-it.x,0,pc.z-it.z);w.rotation.y=-Math.atan2(tg.z,tg.x);w.add(m);g.add(w);boxW=w;boxXc=Xc}else g.add(m);return}
+geo=curved?curvedMound(sh,qq.s,hw,it.x,it.z):moundGeo(sh,hw);
+const m=part(geo,key,true);if(rot&&!curved){m.position.x=-cx;m.rotation.y=rot;m.children.forEach(c=>c.position.x=cx)}g.add(m)});
+if(v.mat==='madera'&&p.plat)[[-s.lt-cx+0.15,hw-0.15],[-s.lt-cx+0.15,-hw+0.15],[-cx-0.15,hw-0.15],[-cx-0.15,-hw+0.15]].forEach(([x,z])=>{const q=part(new THREE.BoxGeometry(0.14,p.h,0.14),'trunk');q.position.set(x-(boxW?boxXc:0),p.h/2,z);(boxW||g).add(q)});
 h=Math.max(p.h,s.K)+0.5;
-if(it===sel){const x0=Math.min(...all.map(q=>q[0]))-cx,x1=Math.max(...all.map(q=>q[0]))-cx,ym=new THREE.MeshBasicMaterial({color:0xffd23f});const bar=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,0.08,0.08),ym);bar.position.set((x0+x1)/2,0.15,dep/2+0.7);g.add(bar);[x0,x1].forEach(x=>{const t=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.6,0.08),ym);t.position.set(x,0.3,dep/2+0.7);g.add(t)});const lipX=p.plat?-cx:-cx;const vb=new THREE.Mesh(new THREE.BoxGeometry(0.08,p.h,0.08),ym);vb.position.set(lipX,p.h/2,dep/2+0.7);g.add(vb)}}}
+if(it===sel&&!curved){const x0=Math.min(...all.map(q=>q[0]))-cx,x1=Math.max(...all.map(q=>q[0]))-cx,ym=new THREE.MeshBasicMaterial({color:0xffd23f});const bar=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,0.08,0.08),ym);bar.position.set((x0+x1)/2,0.15,dep/2+0.7);g.add(bar);[x0,x1].forEach(x=>{const t=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.6,0.08),ym);t.position.set(x,0.3,dep/2+0.7);g.add(t)});const lipX=p.plat?-cx:-cx;const vb=new THREE.Mesh(new THREE.BoxGeometry(0.08,p.h,0.08),ym);vb.position.set(lipX,p.h/2,dep/2+0.7);g.add(vb)}}}
 if(it===sel){const ring=new THREE.Mesh(new THREE.TorusGeometry(isJump(it.t)?5:3,0.12,6,40),new THREE.MeshBasicMaterial({color:0xffd23f}));ring.rotation.x=Math.PI/2;ring.position.y=0.15;g.add(ring)}
 g.position.set(it.x,0,it.z);g.rotation.y=flat?0:(it.r||0);g.userData={it,h};return g}
 let RC=null;const BC=new Map();
@@ -675,22 +817,33 @@ for(let i=0;i<=n;i++){const u=a+(b-a)*i/n,p=RC.curve.getPointAt(u),t=RC.curve.ge
 [[oi,0.03],[ot,H],[ot+0.35,H],[ob,0.03]].forEach(([o,y])=>pos.push(p.x+ox*o-cx,y,p.z+oz*o-cz));
 if(i<n){const k=i*4;for(let j=0;j<3;j++)idx.push(k+j,k+j+4,k+j+1,k+j+1,k+j+4,k+j+5)}}
 const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g}
-function jdims(it){const v=VBY[it.t];let {p,s}=dims(v,M.lvl),fit=false;if(M.fit!==false&&v.fam!=='rodillos'){const sp=speedAt(it);if(sp){const tv=Math.round(Math.max(p.v*0.8,Math.min(p.v*1.3,sp.v-1)));if(tv!==p.v){const p2={...p,v:tv},s2=S.sim(p2);if(s2.ok){p=p2;s=s2;fit=true}}}}return{p,s,fit}}
+function jdims(it){const v=VBY[it.t];let {p,s}=dims(v,M.lvl),fit=false;if(it.tune&&v.fam!=='rodillos'){const sp=speedAt(it);if(sp){const tn=it.tune,p2={...p};if(tn==='aire'){p2.a=p.a+5;p2.h=+(p.h*1.2).toFixed(1)}else if(tn==='rapido'){p2.a=Math.max(p.plat?2:12,p.a-6);p2.h=+(p.h*0.8).toFixed(1)}p2.v=Math.round(Math.max(p.v*0.7,Math.min(p.v*1.5,sp.v-(tn==='seguro'?2:0.5))));const s2=S.sim(p2);if(s2.ok){p=p2;s=s2;fit=true}}return{p,s,fit,tune:it.tune}}if(M.fit!==false&&v.fam!=='rodillos'){const sp=speedAt(it);if(sp){const tv=Math.round(Math.max(p.v*0.8,Math.min(p.v*1.3,sp.v-1)));if(tv!==p.v){const p2={...p,v:tv},s2=S.sim(p2);if(s2.ok){p=p2;s=s2;fit=true}}}}return{p,s,fit}}
 function jfacts(it){const v=VBY[it.t];
 if(v.fam==='peralte'){const B=bermInfo(it);if(B)return{berm:B,need:0,list:[['Curva',Math.round(B.deg)+'°'],['Radio de la curva',f1(B.r)+' m'],['Largo del peralte',f1(B.total)+' m'],['Alto de la pared',f1(B.h)+' m'],['Inclinación',Math.round(B.bank)+'°'],['Velocidad ideal',B.vd+' km/h'],['Llegas a',B.v?Math.round(B.v)+' km/h':'sin ruta'],['Tierra',B.car+' carretillas']]};const F=facts(v,M.lvl);return{need:0,list:F.list}}
 if(v.fam==='wallride'||v.fam==='rodillos'){const F=facts(v,M.lvl);return{list:F.list,need:F.v}}
-const {p,s,fit}=jdims(it),len=s.lt+s.xk+s.ll+2;let vol=S.volume(p,s,1.5);if(v.mat==='madera'&&p.plat)vol-=p.h*s.lt*1.5;if(v.mat==='roca')vol=s.K*s.ll/2*1.5;const car=Math.max(2,Math.ceil(vol/0.06));
+const {p,s,fit,tune}=jdims(it),len=s.lt+s.xk+s.ll+2;let vol=S.volume(p,s,1.5);if(v.mat==='madera'&&p.plat)vol-=p.h*s.lt*1.5;if(v.mat==='roca')vol=s.K*s.ll/2*1.5;const car=Math.max(2,Math.ceil(vol/0.06));
 const list=[['Hecho para',p.v+' km/h'],[p.plat?'Alto del drop':'Alto del labio',f1(p.h)+' m']];if(!p.plat)list.push(['Ángulo del labio',p.a+'°'],['Rampa de subida',f1(s.lt)+' m']);
 list.push([p.deck?'Largo de la mesa':'Hueco hasta la recepción',f1(s.xk)+' m'],['Alto de la recepción',f1(s.K)+' m'],['Largo de la recepción',f1(s.ll+2)+' m'],['Largo total',f1(len)+' m'],['Vuelas',f1(s.x)+' m'],['Tierra',car+' carretillas']);
-return{p,s,fit,len,list,need:p.v}}
+return{p,s,fit,tune,len,list,need:p.v}}
 const needOf=it=>isJump(it.t)?jfacts(it).need:0;
 function meas(it){const v=VBY[it.t],J=jfacts(it);if(J.berm)return`curva ${Math.round(J.berm.deg)}°, radio ${f1(J.berm.r)} m<br>${f1(J.berm.total)} m largo, ${f1(J.berm.h)} m alto, ${Math.round(J.berm.bank)}°`;if(J.p)return`labio ${f1(J.p.h)} m, ${J.p.deck?'mesa':'hueco'} ${f1(J.s.xk)} m<br>total ${f1(J.len)} m`;if(v.fam==='peralte')return'ponlo en una curva';const g=k=>(J.list.find(x=>x[0].startsWith(k))||[0,'?'])[1];if(v.fam==='rodillos')return`lomas de ${g('Alto')}, cada ${g('Entre')}`;return`alto ${g('Alto')}, largo ${g('Largo')}`}
 function labelHTML(it){const v=VBY[it.t],need=needOf(it),sp=speedAt(it),J=jfacts(it);if(v.fam==='peralte')return`<b>Peralte</b><br>${J.berm?`para <b>${J.berm.vd} km/h</b>${sp?`, llegas a ${Math.round(sp.v)}`:''}<br>`:''}${meas(it)}`;return`<b>${esc(nameOf(it.t))}</b><br>necesitas <b>${need} km/h</b>${sp?`, llegas a ${Math.round(sp.v)}`:''}<br>${meas(it)}`}
-function pathMesh(){const T=THEMES[theme];if(M.route.length<2)return;
-const curve=new THREE.CatmullRomCurve3(M.route.map(p=>new THREE.Vector3(p.x,0,p.z)),false,'centripetal'),n=Math.max(20,M.route.length*20),pos=[],idx=[];
-for(let i=0;i<=n;i++){const p=curve.getPoint(i/n),t=curve.getTangent(i/n),nx=-t.z,nz=t.x;pos.push(p.x+nx*0.75,0.07,p.z+nz*0.75,p.x-nx*0.75,0.07,p.z-nz*0.75);if(i<n){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}}
-const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
-const m=T.neon?new THREE.MeshBasicMaterial({color:T.path,side:THREE.DoubleSide}):new THREE.MeshStandardMaterial({color:T.path,roughness:1,side:THREE.DoubleSide});
+let SP=null,showSpd=store.get('saltos-velcolor',true);
+function speedProfile(){if(!RC)return null;const th=Math.atan(M.slope/100),ds=0.5,n=Math.ceil(RC.L/ds),vs=new Float32Array(n+1),brk=[],A=4;let v=Math.max(2,M.v0/3.6),px=RC.curve.getPointAt(0).x;
+const T=prepRide().filter(j=>j.kind==='jump'&&j.need).map(j=>({s:j.sc,t:(j.need+1)/3.6,name:j.name,it:j.it}));
+turns().filter(t=>!M.items.some(i=>i.t==='peralte-tierra'&&Math.hypot(i.x-t.p.x,i.z-t.p.z)<9)).forEach(t=>{const q=proj(t.p);if(q)T.push({s:q.s,t:18/3.6,name:'curva sin peralte',p:t.p})});
+for(let i=0;i<=n;i++){const sv=i*ds,p=RC.curve.getPointAt(Math.min(1,sv/RC.L)),dx=p.x-px;px=p.x;if(i)v=Math.sqrt(Math.max(4,v*v+2*S.G*(dx*Math.sin(th)-0.05*ds*Math.cos(th))));
+let w=null;for(const t of T){const d=t.s-sv;if(d>0&&v>t.t&&d<=(v*v-t.t*t.t)/(2*A)+1){if(!w||t.t<w.t)w=t}}
+if(w){const nv=Math.max(w.t,Math.sqrt(Math.max(0,v*v-2*A*ds))),B=brk[brk.length-1];if(B&&B.w===w&&sv-B.e<=ds+0.01){B.e=sv;B.to=nv}else brk.push({b:sv,e:sv,from:v,to:nv,w});v=nv}
+vs[i]=v}
+return{vs,ds,brk}}
+const spAt=sv=>{if(!SP)return 0;const i=Math.max(0,Math.min(SP.vs.length-1,Math.round(sv/SP.ds)));return SP.vs[i]};
+function spdColor(kmh){const c=new THREE.Color();if(kmh<15)c.set(0x3a8fd6);else if(kmh<25)c.set(0x3dcc6a);else if(kmh<35)c.set(0xf2d43a);else c.set(0xff8a2a);return c}
+function pathMesh(){const T=THEMES[theme];if(M.route.length<2)return;SP=speedProfile();
+const n=Math.max(40,Math.ceil(RC.L)),pos=[],idx=[],col=[],base=new THREE.Color(T.path),red=new THREE.Color(0xe0302a);
+for(let i=0;i<=n;i++){const u=i/n,sv=u*RC.L,p=RC.curve.getPointAt(u),t=RC.curve.getTangentAt(u),nx=-t.z,nz=t.x;pos.push(p.x+nx*0.75,0.07,p.z+nz*0.75,p.x-nx*0.75,0.07,p.z-nz*0.75);const br=SP&&SP.brk.some(B=>sv>=B.b-0.3&&sv<=B.e+0.3),c=!showSpd?base:br?red:spdColor(spAt(sv)*3.6);col.push(c.r,c.g,c.b,c.r,c.g,c.b);if(i<n){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();
+const m=T.neon?new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}):new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide});
 const mesh=new THREE.Mesh(g,m);mesh.receiveShadow=true;routeG.add(mesh)}
 const labels=[];
 function rebuild(){
@@ -702,23 +855,31 @@ M.items.forEach(it=>{const g=build(it);objs.add(g);if(isJump(it.t)){const el=doc
 el.innerHTML=labelHTML(it);if(sp&&need&&sp.v+1<need)el.classList.add('bad');
 el.onclick=e=>{e.stopPropagation();select(it)};stage.appendChild(el);labels.push({el,g,it})}});
 pathMesh();
-if(RC){const pm=new THREE.MeshStandardMaterial({color:0xffffff});const mk=(d,txt)=>{const p=RC.curve.getPointAt(Math.min(1,d/RC.L)),post=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,0.9,6),pm);post.position.set(p.x,0.45,p.z);post.castShadow=true;routeG.add(post);const g=new THREE.Group();g.position.set(p.x,0,p.z);g.userData={h:-1.3};routeG.add(g);const el=document.createElement('div');el.className='lbl dist';el.textContent=txt;stage.appendChild(el);labels.push({el,g,it:null,dist:true})};for(let d=10;d<RC.L-4;d+=10)mk(d,d+' m');mk(RC.L,'Fin: '+Math.round(RC.L)+' m')}
+if(RC){const pm=new THREE.MeshStandardMaterial({color:0xffffff});const mk=(d,txt)=>{const p=RC.curve.getPointAt(Math.min(1,d/RC.L)),post=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,0.9,6),pm);post.position.set(p.x,0.45,p.z);post.castShadow=true;routeG.add(post);const g=new THREE.Group();g.position.set(p.x,0,p.z);g.userData={h:-1.3};routeG.add(g);const el=document.createElement('div');el.className='lbl dist';el.textContent=txt;stage.appendChild(el);labels.push({el,g,it:null,dist:true})};for(let d=10;d<RC.L-4;d+=10)mk(d,`${d} m, ${Math.round(spAt(d)*3.6)} km/h`);mk(RC.L,'Fin: '+Math.round(RC.L)+' m');
+if(SP&&showSpd)SP.brk.forEach(B=>{if(B.from*3.6-B.to*3.6<2)return;const p=RC.curve.getPointAt(Math.min(1,(B.b+B.e)/2/RC.L)),g=new THREE.Group();g.position.set(p.x,0,p.z);g.userData={h:-0.6};routeG.add(g);const el=document.createElement('div');el.className='lbl brk';el.textContent=`Frena a ${Math.round(B.to*3.6)} km/h`;stage.appendChild(el);labels.push({el,g,it:null,brk:true})})}
 M.route.forEach((p,i)=>{const last=i===M.route.length-1;if(i&&!last&&!routeMode)return;const m=new THREE.Mesh(new THREE.CylinderGeometry(i===0||last?0.6:0.3,i===0||last?0.6:0.3,i===0||last?1.6:0.5,12),new THREE.MeshStandardMaterial({color:i===0?0x2e9a5e:last?0xe0522b:0xffffff}));m.position.set(p.x,i===0||last?0.8:0.25,p.z);m.castShadow=true;routeG.add(m)});
 document.querySelectorAll('#mFit button').forEach(b=>b.classList.toggle('on',(M.fit!==false)===(b.dataset.v==='1')));
 [['#mP','slope',1],['#mN','lvl',0],['#mV0','v0',1]].forEach(([id,k,n])=>document.querySelectorAll(id+' button').forEach(b=>b.classList.toggle('on',(n?+b.dataset.v:b.dataset.v)===M[k])));
-summary();advice();budget()}
+summary();advice();budget();if(typeof genUI==='function')genUI();if(!document.querySelector('.pt[data-t="per"]').hidden)drawProfile();if(!document.querySelector('.pt[data-t="obr"]').hidden)obraPlan()}
 const snap=()=>{hist.push(JSON.stringify(M));if(hist.length>60)hist.shift();fut=[]};
 function commit(){store.set('saltos-3d-hist',hist.slice(-30));if(store.set('saltos-3d-v3',M))$('#mapNote').textContent='Tu plano se guarda en este navegador.';rebuild()}
-let hintT=null;function hint(t,go){const h=$('#hint');h.textContent=t;h.classList.toggle('go',!!go);h.classList.remove('fade');clearTimeout(hintT);hintT=setTimeout(()=>{if(!routeMode&&!ride&&!moving)h.classList.add('fade')},5000)}
+let hintT=null;function hint(t,go){const h=$('#hint');h.textContent=t;h.classList.toggle('go',!!go);h.classList.remove('fade');clearTimeout(hintT);hintT=setTimeout(()=>{if(!routeMode&&!ride&&!moving&&!placeTool)h.classList.add('fade')},5000)}
 const baseHint=()=>hint(routeMode?'Arrastra el dedo por donde bajas, empezando por la salida.':'Toca el suelo para añadir. Toca un salto o un árbol para ver su ficha.',routeMode);
 const sheet=$('#sheet');
-function closeSheet(){sheet.classList.remove('show');stage.classList.remove('half');pending=null}
-function openSheet(){sheet.classList.add('show');stage.classList.add('half');$('#p2').scrollTop=0}
+const bs=$('#bs');let bsSt='peek';
+function bsH(st){const H=$('#p2').clientHeight||700;return st==='peek'?150:st==='half'?Math.round(H*0.5):Math.round(H*0.9)}
+function setBS(st){bsSt=st;bs.classList.toggle('peek',st==='peek');bs.style.setProperty('--bsh',bsH(st)+'px')}
+{let y0=null,h0=0,moved=false;const gr=$('#grab');gr.addEventListener('pointerdown',e=>{y0=e.clientY;h0=bs.getBoundingClientRect().height;moved=false;bs.classList.add('drag');gr.setPointerCapture(e.pointerId)});
+gr.addEventListener('pointermove',e=>{if(y0==null)return;const dy=e.clientY-y0;if(Math.abs(dy)>4)moved=true;bs.classList.remove('peek');bs.style.setProperty('--bsh',Math.max(110,h0-dy)+'px')});
+gr.addEventListener('pointerup',e=>{if(y0==null)return;bs.classList.remove('drag');const h=bs.getBoundingClientRect().height;y0=null;if(!moved){setBS(bsSt==='peek'?'half':'peek');return}const c=['peek','half','full'].map(k=>[k,Math.abs(bsH(k)-h)]).sort((a,b)=>a[1]-b[1])[0][0];setBS(c)})}
+new ResizeObserver(()=>setBS(bsSt)).observe($('#p2'));
+function closeSheet(){sheet.classList.remove('show');bs.classList.remove('info');pending=null;if(bsSt!=='peek')setBS('peek')}
+function openSheet(){sheet.classList.add('show');bs.classList.add('info');setBS('half');sheet.scrollTop=0}
 function select(it){sel=it;moving=null;rebuild();focus(it);const v=VBY[it.t];let h=`<button class="x" data-k="close">Cerrar</button><h3>${esc(nameOf(it.t))}</h3>`;
 if(v){const J=jfacts(it),sp=speedAt(it);
 h+=`<div style="max-width:300px;margin:8px 0;border-radius:4px;overflow:hidden">${S.draw(v,{lvl:M.lvl,ar:2.4})}</div><p style="margin:4px 0">${v.ds}</p>`;
 if(v.fam==='peralte')h+=J.berm?`<p style="margin:4px 0"><b>Ajustado a esta curva, para ${J.berm.vd} km/h.</b> Curva de ${Math.round(J.berm.deg)}° con radio de ${f1(J.berm.r)} m${J.berm.v?` y llegas a ${Math.round(J.berm.v)} km/h`:''}. La pared va por fuera de la curva: ${f1(J.berm.h)} m de alto, inclinada ${Math.round(J.berm.bank)}°, desde 2 m antes de la curva hasta 2 m después (${f1(J.berm.total)} m en total).</p>`:`<p class="warn">Ponlo encima de una curva de la ruta y se adapta solo a ella.</p>`;
-else h+=`<p style="margin:4px 0"><b>${J.fit?'Ajustado a tu velocidad aquí:':'Necesitas'} ${J.need} km/h.</b> ${sp?(sp.v+1<J.need?`<span style="color:var(--amb)">Llegas a ${Math.round(sp.v)}: te faltan ${Math.round(J.need-sp.v)}.</span>`:`Llegas a ${Math.round(sp.v)} km/h.`):'<span class="mut">No está en la ruta.</span>'}${sp?` Está a ${f1(sp.s)} m de la salida.`:''}</p>`;
+else h+=`<p style="margin:4px 0"><b>${J.tune?({aire:'Hecho para mucho aire',rapido:'Hecho para ir rápido',seguro:'Hecho para ir seguro'}[J.tune]+' a tu velocidad:'):J.fit?'Ajustado a tu velocidad aquí:':'Necesitas'} ${J.need} km/h.</b> ${sp?(sp.v+1<J.need?`<span style="color:var(--amb)">Llegas a ${Math.round(sp.v)}: te faltan ${Math.round(J.need-sp.v)}.</span>`:`Llegas a ${Math.round(sp.v)} km/h.`):'<span class="mut">No está en la ruta.</span>'}${sp?` Está a ${f1(sp.s)} m de la salida.`:''}</p>`;
 h+=`<ul class="mut" style="columns:2;column-gap:20px">${J.list.map(x=>`<li>${x[0]}: <b style="color:var(--ink)">${x[1]}</b></li>`).join('')}</ul><p class="mut">Consejo: ${v.tips[0]}</p>`}
 else{const q=proj(it),nj=M.items.filter(o=>isJump(o.t)).map(o=>({o,d:Math.hypot(o.x-it.x,o.z-it.z)})).sort((a,b)=>a.d-b.d)[0];
 h+=`<p>${VEGINFO[it.t]||''}</p><ul class="mut"><li>Distancia a la ruta: <b style="color:var(--ink)">${q?f1(q.d)+' m':'no hay ruta'}</b></li>${nj?`<li>Salto más cercano: <b style="color:var(--ink)">${esc(nameOf(nj.o.t))} a ${f1(nj.d)} m</b>${nj.d<4?' (demasiado cerca, deja 3 a 4 m)':''}</li>`:''}</ul>`}
@@ -737,12 +898,14 @@ if(k==='ficha'){S.open(sel.t,M.lvl);return}
 if(k==='rl'||k==='rr'){snap();sel.r=(sel.r||0)+(k==='rl'?1:-1)*Math.PI/12;commit();select(sel);return}
 if(k==='mv'){moving=sel;closeSheet();hint('Toca dónde quieres ponerlo',true);return}
 if(k==='rm'){snap();M.items.splice(M.items.indexOf(sel),1);sel=null;closeSheet();commit();hint('Quitado. Pulsa «Deshacer» si te has equivocado.',true)}};
-document.querySelectorAll('#ptabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#ptabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pt').forEach(x=>x.hidden=x.dataset.t!==b.dataset.t);store.set('saltos-ptab',b.dataset.t)});{const t=store.get('saltos-ptab','rec'),b=document.querySelector(`#ptabs button[data-t="${t}"]`);if(b)b.click()}
+const ptab=t=>{document.querySelectorAll('#ptabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));document.querySelectorAll('.pt').forEach(x=>x.hidden=x.dataset.t!==t);store.set('saltos-ptab',t);if(t==='per')drawProfile();if(t==='obr')obraPlan();if(t==='cmp')renderCmp()};
+document.querySelectorAll('#ptabs button').forEach(b=>b.onclick=()=>{ptab(b.dataset.t);if(bsSt==='peek')setBS('half')});ptab(store.get('saltos-ptab','rec'));
+$('#bRide3').onclick=()=>$('#bRide').click();
 const more=$('#more');const setMore=o=>{more.classList.toggle('show',o);$('#bMore').setAttribute('aria-expanded',o)};$('#bMore').onclick=()=>setMore(!more.classList.contains('show'));more.addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('.chips'))setTimeout(()=>setMore(false),0)});
 let stroke=null,strokeLine=null,camSave=null;
 function camTopFit(){const asp=stage.clientWidth/(stage.clientHeight||1),t=Math.tan(22.5*D2R),d=Math.max((D/2+2)/t,(W/2+2)/(t*asp))*1.02;cam.position.set(0,d,0.01);ctl.target.set(0,0,0);ctl.update()}
-function endRouteMode(){routeMode=false;ctl.enabled=true;stroke=null;if(strokeLine){world.remove(strokeLine);strokeLine=null}$('#bRoute').textContent='✎ Dibujar ruta';$('#bRoute').classList.remove('on');if(camSave){cam.position.copy(camSave.p);ctl.target.copy(camSave.t);camSave=null}}
-$('#bRoute').onclick=()=>{setMore(false);closeSheet();if(routeMode){endRouteMode();baseHint();return}routeMode=true;ctl.enabled=false;camSave={p:cam.position.clone(),t:ctl.target.clone()};camTopFit();$('#bRoute').textContent='✕ Cancelar';$('#bRoute').classList.add('on');hint('Arrastra el dedo por donde bajas, empezando por la salida. Al soltar se crea la ruta.',true)};
+function endRouteMode(){routeMode=false;ctl.enabled=true;stroke=null;if(strokeLine){world.remove(strokeLine);strokeLine=null}$('#bRoute').textContent='✎';$('#bRoute').classList.remove('on');if(camSave){cam.position.copy(camSave.p);ctl.target.copy(camSave.t);camSave=null}}
+$('#bRoute').onclick=()=>{setMore(false);closeSheet();if(routeMode){endRouteMode();baseHint();return}routeMode=true;camGoal=null;ctl.enabled=false;camSave={p:cam.position.clone(),t:ctl.target.clone()};camTopFit();$('#bRoute').textContent='✕';setBS('peek');$('#bRoute').classList.add('on');hint('Arrastra el dedo por donde bajas, empezando por la salida. Al soltar se crea la ruta.',true)};
 $('#bUndo').onclick=()=>{const h=hist.pop();if(h){fut.push(JSON.stringify(M));M=JSON.parse(h);sel=null;closeSheet();commit();hint('Deshecho.',true)}else hint('No hay nada que deshacer.')};
 $('#bRedo').onclick=()=>{const f=fut.pop();if(f){hist.push(JSON.stringify(M));M=JSON.parse(f);sel=null;closeSheet();commit();hint('Rehecho.',true)}else hint('No hay nada que rehacer.')};
 $('#bAll').onclick=()=>{if(!hist.length){hint('No hay cambios que deshacer.');return}const first=hist[0];hist.push(JSON.stringify(M));fut=[];M=JSON.parse(first);sel=null;closeSheet();commit();hint('Todos los cambios deshechos. Pulsa «Deshacer» si querías volver.',true)};
@@ -763,11 +926,13 @@ seg('#mP','slope',1);seg('#mN','lvl',0);seg('#mV0','v0',1);
 
 function routeLen(){let L=0;for(let i=1;i<M.route.length;i++)L+=Math.hypot(M.route[i].x-M.route[i-1].x,M.route[i].z-M.route[i-1].z);return L}
 function ordered(){return M.items.filter(i=>isJump(i.t)).map(i=>({i,sp:speedAt(i),need:needOf(i)})).sort((a,b)=>(a.sp?.s??1e9)-(b.sp?.s??1e9))}
-function summary(){const L=RC?RC.L:0,js=ordered();
+function summary(){const L=RC?RC.L:0,js=ordered();$('#ttl').textContent=`${store.get('saltos-plano-nombre','')||'Mi plano'}, ${Math.round(L)} m, ${js.length} saltos`;
 let h=`<p style="margin:4px 0"><b style="color:var(--g);font-size:20px">${f1(L)} m</b> de ruta, bajas ${f1(L*M.slope/100)} m y tienes ${js.length} saltos.</p>`;
 if(!M.route.length)h+=`<p class="mut">Pulsa «Dibujar ruta» arriba del plano y toca por dónde bajas.</p>`;
 if(js.length)h+='<ol>'+js.map((j,k)=>{const prev=k&&js[k-1].sp&&j.sp?j.sp.s-js[k-1].sp.s:null,pe=VBY[j.i.t].fam==='peralte';
 return`<li><b>${esc(nameOf(j.i.t))}</b>${j.sp?` a ${f1(j.sp.s)} m de la salida${prev!=null?` (${f1(prev)} m después del anterior)`:''}`:''}: ${meas(j.i).replace('<br>',', ')}. ${pe?(j.sp?`Llegas a ${Math.round(j.sp.v)} km/h.`:''):`Hecho para <b>${j.need} km/h</b>${j.sp?(j.sp.v+1<j.need?`, <span style="color:var(--amb)">llegas a ${Math.round(j.sp.v)}</span>`:`, llegas a ${Math.round(j.sp.v)}`):', fuera de la ruta'}.`}</li>`}).join('')+'</ol>';
+if(SP&&SP.brk.length){const bs=SP.brk.filter(B=>B.from*3.6-B.to*3.6>=2);if(bs.length)h+=`<h3 style="font-size:18px;margin:10px 0 4px">Dónde frenas</h3><ul>${bs.map((B,k)=>`<li>De ${Math.round(B.b)} a ${Math.round(B.e)} m: de ${Math.round(B.from*3.6)} a <b>${Math.round(B.to*3.6)} km/h</b>, antes de ${B.w.p?'la curva sin peralte':'«'+esc(B.w.name)+'»'}.<br><span class="mut">${B.w.p?'Para no frenar: pon un peralte en la curva.':'Para no frenar: cámbialo por un salto más grande hecho para tu velocidad.'}</span> <button data-fix="${k}" style="min-height:36px;margin-top:4px">Arreglar</button></li>`).join('')}</ul>`}
+if(SP)h+=`<p class="mut" style="margin:8px 0 0">Camino pintado por velocidad: <span style="color:#3a8fd6">azul menos de 15</span>, <span style="color:#3dcc6a">verde 15-25</span>, <span style="color:#f2d43a">amarillo 25-35</span>, <span style="color:#ff8a2a">naranja más de 35 km/h</span>, <span style="color:#e0302a">rojo frenas</span>.</p>`;
 $('#sum').innerHTML=h}
 $('#goal').innerHTML=[['aire','Más aire'],['rapido','Más rápido'],['seguro','Más seguro'],['veg','Vegetación']].map(g=>`<button data-g="${g[0]}">${g[1]}</button>`).join('');
 $('#goal').onclick=e=>{const b=e.target.closest('button');if(b){goal=b.dataset.g;advice()}};
@@ -800,7 +965,8 @@ $('#adv').innerHTML=`<ul>${out.map(x=>`<li>${x}</li>`).join('')}</ul>`}
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let down=null;
 function groundAt(e){const r=renderer.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);const h=ray.intersectObject(ground)[0];if(!h)return null;const lp=world.worldToLocal(h.point.clone());return{x:Math.max(-W/2,Math.min(W/2,lp.x)),z:Math.max(-D/2,Math.min(D/2,lp.z))}}
 function simplify(pts,tol){if(pts.length<3)return pts;const a=pts[0],b=pts[pts.length-1],dx=b.x-a.x,dz=b.z-a.z,L=Math.hypot(dx,dz)||1e-6;let mi=0,md=0;for(let i=1;i<pts.length-1;i++){const d=Math.abs((pts[i].x-a.x)*dz-(pts[i].z-a.z)*dx)/L;if(d>md){md=d;mi=i}}if(md<tol)return[a,b];return[...simplify(pts.slice(0,mi+1),tol).slice(0,-1),...simplify(pts.slice(mi),tol)]}
-function drawStroke(){if(strokeLine)world.remove(strokeLine);const g=new THREE.BufferGeometry().setFromPoints(stroke.map(p=>new THREE.Vector3(p.x,0.4,p.z)));strokeLine=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xffd23f,linewidth:3}));world.add(strokeLine)}
+function drawStroke(){if(strokeLine)world.remove(strokeLine);const th=Math.atan(M.slope/100);let v=Math.max(2,M.v0/3.6),L=0;const pos=[],col=[],idx=[];stroke.forEach((p,i)=>{if(i){const a=stroke[i-1],ds=Math.hypot(p.x-a.x,p.z-a.z);L+=ds;v=Math.sqrt(Math.max(4,v*v+2*S.G*((p.x-a.x)*Math.sin(th)-0.05*ds*Math.cos(th))))}const q=stroke[Math.min(stroke.length-1,i+1)],r=stroke[Math.max(0,i-1)],dx=q.x-r.x,dz=q.z-r.z,l=Math.hypot(dx,dz)||1,nx=-dz/l*0.7,nz=dx/l*0.7,c=spdColor(v*3.6);pos.push(p.x+nx,0.35,p.z+nz,p.x-nx,0.35,p.z-nz);col.push(c.r,c.g,c.b,c.r,c.g,c.b);if(i){const a=(i-1)*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}});
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);strokeLine=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));world.add(strokeLine);hint(`Ruta: ${Math.round(L)} m. Llegas a ${Math.round(v*3.6)} km/h (sin frenar).`,true)}
 renderer.domElement.addEventListener('pointermove',e=>{if(!routeMode||!stroke)return;const p=groundAt(e);if(!p)return;const l=stroke[stroke.length-1];if(Math.hypot(p.x-l.x,p.z-l.z)>0.8){stroke.push(p);drawStroke()}});
 window.addEventListener('pointerup',()=>{if(!routeMode||!stroke)return;let pts=stroke;stroke=null;let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].z-pts[i-1].z);
 if(L<8){if(strokeLine){world.remove(strokeLine);strokeLine=null}hint('Muy corta. Arrastra el dedo a lo largo de toda la bajada.',true);return}
@@ -811,6 +977,7 @@ const r=renderer.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r
 const hg=ray.intersectObject(ground)[0],lp=hg?world.worldToLocal(hg.point.clone()):null,pt=lp?{x:+Math.max(-W/2,Math.min(W/2,lp.x)).toFixed(1),z:+Math.max(-D/2,Math.min(D/2,lp.z)).toFixed(1)}:null;
 if(routeMode)return;
 if(moving){if(pt){snap();moving.x=pt.x;moving.z=pt.z;snapIt(moving);const it=moving;moving=null;commit();select(it);baseHint()}return}
+if(placeTool){if(pt){snap();const it={t:placeTool,x:pt.x,z:pt.z,r:0};snapIt(it);M.items.push(it);placeTool=null;commit();select(it)}return}
 const hit=ray.intersectObjects(objs.children,true).find(h=>h.object.isMesh);
 if(hit){let o=hit.object;while(o&&!o.userData.it)o=o.parent;if(o){select(o.userData.it);return}}
 if(pt){if(sheet.classList.contains('show')&&!pending){closeSheet();sel=null;rebuild();return}openAdd(pt)}});
@@ -821,8 +988,8 @@ const ro=new ResizeObserver(resize);ro.observe(stage);
 let camGoal=null;
 function focus(it){const wp=world.localToWorld(new THREE.Vector3(it.x,0,it.z)),port=stage.clientWidth/(stage.clientHeight||1)<0.9;const off=isJump(it.t)?(port?new THREE.Vector3(-17,13,3):new THREE.Vector3(-14,11,12)):(port?new THREE.Vector3(-13,10,2):new THREE.Vector3(-11,9,9));camGoal={t:wp,p:wp.clone().add(off),n:0};topView=false;$('#bCam').textContent='Ver desde arriba'}
 function loop(){requestAnimationFrame(loop);const rdt=Math.min(0.05,rclock.getDelta())*(typeof RT!=='undefined'?RT.slow:1);if(!$('#p2').classList.contains('show'))return;if(ride)rideStep(rdt);if(camGoal){ctl.target.lerp(camGoal.t,0.12);cam.position.lerp(camGoal.p,0.12);if(++camGoal.n>60)camGoal=null}ctl.update();renderer.render(scene,cam);
-const w=stage.clientWidth,h=stage.clientHeight,tb=$('.stb'),placed=[{l:0,r:w,t:-999,b:tb?tb.offsetTop+tb.offsetHeight:0}];
-labels.map(L=>{L.g.getWorldPosition(v3);const dist=v3.distanceTo(cam.position);v3.y+=L.g.userData.h+2.6;v3.project(cam);return{L,x:(v3.x+1)/2*w,y:(1-v3.y)/2*h,ok:v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05,dist}}).sort((a,b)=>{const pr=o=>o.L.it&&o.L.it===sel?0:o.L.dist?2:1;return pr(a)-pr(b)||a.dist-b.dist}).forEach(o=>{const el=o.L.el;let vis=showLbl&&o.ok;if(vis){const bw=el.offsetWidth||150,bh=el.offsetHeight||34,r={l:o.x-bw/2,r:o.x+bw/2,t:o.y-bh,b:o.y};if(placed.some(q=>r.l<q.r&&r.r>q.l&&r.t<q.b&&r.b>q.t))vis=false;else placed.push(r)}el.style.visibility=vis?'visible':'hidden';el.style.transform=`translate(${o.x.toFixed(0)}px,${o.y.toFixed(0)}px) translate(-50%,-100%)`})}
+const w=stage.clientWidth,h=stage.clientHeight,tb=$('.topbar'),placed=[{l:0,r:w,t:-999,b:tb?tb.offsetTop+tb.offsetHeight:0},{l:w-74,r:w,t:0,b:330}];
+labels.map(L=>{L.g.getWorldPosition(v3);const dist=v3.distanceTo(cam.position);v3.y+=L.g.userData.h+2.6;v3.project(cam);return{L,x:(v3.x+1)/2*w,y:(1-v3.y)/2*h,ok:v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05,dist}}).sort((a,b)=>{const pr=o=>o.L.it&&o.L.it===sel?0:o.L.brk?0.5:o.L.dist?2:1;return pr(a)-pr(b)||a.dist-b.dist}).forEach(o=>{const el=o.L.el;let vis=showLbl&&o.ok&&!routeMode;if(vis){const bw=el.offsetWidth||150,bh=el.offsetHeight||34,r={l:o.x-bw/2,r:o.x+bw/2,t:o.y-bh,b:o.y};if(placed.some(q=>r.l<q.r&&r.r>q.l&&r.t<q.b&&r.b>q.t))vis=false;else placed.push(r)}el.style.visibility=vis?'visible':'hidden';el.style.transform=`translate(${o.x.toFixed(0)}px,${o.y.toFixed(0)}px) translate(-50%,-100%)`})}
 
 /* ---------- Tamaño del plano ---------- */
 const SIZES=[[40,30,'Pequeño 40×30 m'],[60,40,'Normal 60×40 m'],[100,60,'Grande 100×60 m'],[150,80,'Muy grande 150×80 m']];
@@ -831,29 +998,33 @@ const markSize=()=>document.querySelectorAll('#sizes button').forEach(b=>b.class
 $('#sizes').onclick=e=>{const b=e.target.closest('button');if(!b)return;snap();W=+b.dataset.w;D=+b.dataset.d;M.size=[W,D];applyTheme();camHome();commit();markSize();hint(`Plano de ${W}×${D} m.`,true)};
 
 /* ---------- Generador de líneas ---------- */
-const GEN={aire:{n:'Mucho aire',seg:32,amp:0.12,gap:10,pat:['rodillos','mesa-tierra','doble-tierra','stepdown','doble-tierra','drop-madera','doble-tierra','stepup']},
-rapido:{n:'Rápida',seg:22,amp:0.26,gap:9,pat:['rodillos','mesa-tierra','rodillos','kicker-tierra','mesa-tierra','rodillos','mesa-tierra']},
-seguro:{n:'Segura',seg:24,amp:0.2,gap:15,pat:['rodillos','mesa-tierra','drop-tierra','mesa-tierra','rodillos','mesa-tierra']},
-flow:{n:'Flow',seg:16,amp:0.34,gap:11,pat:['rodillos','mesa-tierra','hip','rodillos','mesa-tierra','stepup','mesa-tierra']}};
+const GEN={aire:{n:'Mucho aire',seg:32,amp:0.12,gap:8,pat:['rodillos','mesa-tierra','doble-tierra','stepdown','doble-tierra','drop-madera','doble-tierra','stepup']},
+rapido:{n:'Rápida',seg:22,amp:0.26,gap:7,pat:['rodillos','mesa-tierra','rodillos','kicker-tierra','mesa-tierra','rodillos','mesa-tierra']},
+seguro:{n:'Segura',seg:24,amp:0.2,gap:12,pat:['rodillos','mesa-tierra','drop-tierra','mesa-tierra','rodillos','mesa-tierra']},
+flow:{n:'Flow',seg:16,amp:0.34,gap:8,pat:['rodillos','mesa-tierra','hip','rodillos','mesa-tierra','stepup','mesa-tierra']}};
 $('#gen').innerHTML=Object.entries(GEN).map(([k,g])=>`<button data-g="${k}">${g.n}</button>`).join('');
 $('#gen').onclick=e=>{const b=e.target.closest('button');if(b)generate(b.dataset.g)};
+function genUI(){const has=M.route.length>=2;if(!has)genMode='nueva';else if(!genMode)genMode='mia';document.querySelectorAll('#genWhere button').forEach(b=>{b.classList.toggle('on',b.dataset.v===genMode);if(b.dataset.v==='mia')b.disabled=!has});$('#genTxt').textContent=has?(genMode==='mia'?'Pongo saltos y peraltes encima de la ruta que has dibujado. Tus árboles se quedan y no pongo saltos pegados a ellos.':'Borro tu ruta y tus saltos y me invento una línea entera con árboles.'):'Aún no has dibujado ruta: me invento una. Si prefieres la tuya, dibújala antes con «✎ Ruta».'}
+$('#genWhere').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){genMode=b.dataset.v;genUI()}};
 function jlen(it){const v=VBY[it.t];if(v.fam==='rodillos')return 12;const J=jfacts(it);return J.len||8}
-function generate(goal){const G0=GEN[goal];snap();closeSheet();stopRide();sel=null;
-const n=Math.max(2,Math.round(W/G0.seg)),pts=[];for(let i=0;i<=n;i++){const x=-W/2+3+(W-6)*i/n;let z=i===0||i===n?(Math.random()-0.5)*D*0.2:(i%2?1:-1)*G0.amp*D*(0.6+Math.random()*0.6);z=Math.max(-D/2+4,Math.min(D/2-4,z));pts.push({x:+x.toFixed(1),z:+z.toFixed(1)})}
-M.route=pts;M.items=[];makeRC();
-const busy=[];
+let genMode=null;
+function generate(goal){const G0=GEN[goal],keep=genMode!=='nueva'&&M.route.length>=2;snap();closeSheet();stopRide();sel=null;
+if(!keep){const n=Math.max(2,Math.round(W/G0.seg)),pts=[];for(let i=0;i<=n;i++){const x=-W/2+3+(W-6)*i/n;let z=i===0||i===n?(Math.random()-0.5)*D*0.2:(i%2?1:-1)*G0.amp*D*(0.6+Math.random()*0.6);z=Math.max(-D/2+4,Math.min(D/2-4,z));pts.push({x:+x.toFixed(1),z:+z.toFixed(1)})}
+M.route=pts}
+M.items=keep?M.items.filter(o=>!isJump(o.t)):[];makeRC();
+const busy=[];M.items.forEach(o=>{if(o.t==='arbusto')return;const q=proj(o);if(q&&q.d<3.5)busy.push([q.s-2.5,q.s+2.5])});
 if(goal!=='aire'||true){turns().forEach(t=>{const q=proj(t.p);if(!q||q.s<8||q.s>RC.L-6)return;if(goal==='aire'&&t.ang<50)return;const it={t:'peralte-tierra',x:q.px,z:q.pz,r:0};M.items.push(it);busy.push([q.s-9,q.s+9])})}
 let s=6,i=0,guard=0;const lvlP=M.lvl==='Principiante';
 while(s<RC.L-8&&guard++<80){const z=busy.find(b=>s+2>b[0]&&s<b[1]);if(z){s=z[1]+1;continue}
 let t=G0.pat[i%G0.pat.length];if(lvlP&&(t==='doble-tierra'||t==='stepup'||t==='hip'))t='mesa-tierra';
-const place=(tt)=>{const tmp={t:tt,x:0,z:0,r:0};const p0=RC.curve.getPointAt(Math.min(1,s/RC.L));tmp.x=p0.x;tmp.z=p0.z;BC.clear();const L=jlen(tmp),c=s+L/2;if(c+L/2>RC.L-3)return null;const pc=RC.curve.getPointAt(c/RC.L);tmp.x=pc.x;tmp.z=pc.z;snapIt(tmp);if(busy.some(b=>c+L/2>b[0]&&c-L/2<b[1]))return null;const sp=speedAt(tmp),need=needOf(tmp);if(VBY[tt].fam!=='rodillos'&&sp&&sp.v+1<need)return 'slow';return{it:tmp,L}};
-let r=place(t);if(r==='slow')r=place('mesa-tierra');if(r==='slow'||!r)r=place('rodillos');
-if(!r||r==='slow'){s+=4;continue}
-M.items.push(r.it);busy.push([s,s+r.L]);s+=r.L+G0.gap*(0.8+Math.random()*0.4);i++}
-const nt=Math.round(W*D/130),kinds=['pino','pino','encina','arbusto','roca','chopo','arbusto','tronco'];let tries=0;
-for(let k=0;k<nt&&tries<nt*20;tries++){const x=(Math.random()-0.5)*(W-4),z=(Math.random()-0.5)*(D-4),q=proj({x,z});if(q&&q.d<6)continue;if(M.items.some(o=>Math.hypot(o.x-x,o.z-z)<4))continue;M.items.push({t:kinds[Math.floor(Math.random()*kinds.length)],x:+x.toFixed(1),z:+z.toFixed(1),r:Math.random()*6});k++}
+const place=(tt)=>{const tmp={t:tt,x:0,z:0,r:0};const p0=RC.curve.getPointAt(Math.min(1,s/RC.L));tmp.x=p0.x;tmp.z=p0.z;BC.clear();tmp.tune=goal==='flow'?'seguro':goal;const L=jlen(tmp),c=s+L/2;if(c+L/2>RC.L-3)return null;const pc=RC.curve.getPointAt(c/RC.L);tmp.x=pc.x;tmp.z=pc.z;snapIt(tmp);if(busy.some(b=>c+L/2>b[0]&&c-L/2<b[1]))return null;const sp=speedAt(tmp),need=needOf(tmp);if(VBY[tt].fam!=='rodillos'&&sp&&sp.v+1<need)return 'slow';return{it:tmp,L}};
+let r=place(t);if(r==='slow'||!r)r=place('mesa-tierra');if(r==='slow'||!r)r=place('kicker-tierra');if(r==='slow'||!r)r=place('rodillos');
+if(!r||r==='slow'){s+=2;continue}
+r.it.tune=goal==='flow'?'seguro':goal;M.items.push(r.it);busy.push([s,s+r.L]);s+=r.L+G0.gap*(0.8+Math.random()*0.4);i++}
+if(!keep){const nt=Math.round(W*D/130),kinds=['pino','pino','encina','arbusto','roca','chopo','arbusto','tronco'];let tries=0;
+for(let k=0;k<nt&&tries<nt*20;tries++){const x=(Math.random()-0.5)*(W-4),z=(Math.random()-0.5)*(D-4),q=proj({x,z});if(q&&q.d<6)continue;if(M.items.some(o=>Math.hypot(o.x-x,o.z-z)<4))continue;M.items.push({t:kinds[Math.floor(Math.random()*kinds.length)],x:+x.toFixed(1),z:+z.toFixed(1),r:Math.random()*6});k++}}
 commit();camHome();goal&&(document.querySelectorAll('#gen button').forEach(b=>b.classList.toggle('on',b.dataset.g===goal)));
-const nj=M.items.filter(o=>isJump(o.t)).length;hint(`Línea «${G0.n}»: ${Math.round(RC.L)} m y ${nj} elementos.`+(M.slope<8?' Con más cuesta saldrían saltos más grandes.':' Pulsa «Ver bajar» para probarla.'),true)}
+const nj=M.items.filter(o=>isJump(o.t)).length;hint((keep?`Saltos «${G0.n}» puestos en tu ruta de ${Math.round(RC.L)} m: ${nj} elementos.`:`Ruta nueva «${G0.n}»: ${Math.round(RC.L)} m y ${nj} elementos.`)+(M.slope<8?' Con más cuesta saldrían saltos más grandes.':' Pulsa «Ver bajar» para probarla.'),true)}
 
 /* ---------- Presupuesto y obra ---------- */
 const WOOD={'mesa-madera':60,'drop-madera':180,'kicker-madera':50,'wallride':260};
@@ -917,15 +1088,15 @@ function heightAt(sv,JS){let h=0;for(const J of JS){if(J.kind==='berm')continue;
 function prepRide(){const JS=[];M.items.forEach(it=>{const v=VBY[it.t];if(!v||v.fam==='wallride')return;const q=proj(it);if(!q||q.d>2)return;
 if(v.fam==='peralte'){const B=bermInfo(it);if(B)JS.push({kind:'berm',a:B.a*RC.L-2,b:B.b*RC.L+2,roll:B.sign*B.bank*D2R,sign:B.sign,h:B.h,bank:B.bank*D2R,name:'Peralte'});return}
 const d=v.fam==='rodillos'?dims(v,M.lvl):jdims(it),P=shapeParts(d.p,d.s),polys=P.one?[P.one]:[P.T,P.L].filter(Boolean),all=polys.flat(),cx=(Math.min(...all.map(a=>a[0]))+Math.max(...all.map(a=>a[0])))/2;
-JS.push({kind:v.fam==='rodillos'?'roll':'jump',fam:v.fam,deck:!!d.p.deck,name:nameOf(it.t),sc:q.s-cx,polys,p:d.p,sim:d.s,need:needOf(it)})});return JS}
-function stopRide(){if(!ride)return;ride=null;rider.visible=false;$('#bRide').textContent='▶ Ver bajar';ctl.enabled=true;if(camSaveR){cam.position.copy(camSaveR.p);ctl.target.copy(camSaveR.t);camSaveR=null}}
+JS.push({it,kind:v.fam==='rodillos'?'roll':'jump',fam:v.fam,deck:!!d.p.deck,name:nameOf(it.t),sc:q.s-cx,polys,p:d.p,sim:d.s,need:needOf(it)})});return JS}
+function stopRide(){if(!ride)return;ride=null;rider.visible=false;$('#bRide').textContent='▶';$('#bRide3').textContent='▶ Ver bajar';ctl.enabled=true;if(camSaveR){cam.position.copy(camSaveR.p);ctl.target.copy(camSaveR.t);camSaveR=null}}
 $('#bRide').onclick=()=>{setMore(false);if(ride){stopRide();baseHint();return}if(routeMode)return;if(!RC){hint('Primero dibuja una ruta o pulsa «Créame una línea».',true);return}closeSheet();
-ride={s:0,v:Math.max(2,M.v0/3.6),y:0,pitch:0,air:null,JS:prepRide(),res:[],max:0,t:0};rider.visible=true;camSaveR={p:cam.position.clone(),t:ctl.target.clone()};ctl.enabled=false;$('#bRide').textContent='■ Parar'};
+ride={s:0,v:Math.max(2,M.v0/3.6),y:0,pitch:0,air:null,JS:prepRide(),res:[],max:0,t:0};rider.visible=true;camSaveR={p:cam.position.clone(),t:ctl.target.clone()};ctl.enabled=false;$('#bRide').textContent='■';$('#bRide3').textContent='■ Parar';setBS('peek')};
 function rideStep(dt){const R=ride,th=Math.atan(M.slope/100);R.t+=dt;
 if(R.air){const a=R.air;a.t+=dt;const X=a.vx*a.t,vy=a.vy-S.G*a.t,y=a.y0+a.vy*a.t-S.G*a.t*a.t/2;R.s=a.s0+X;R.pitch=Math.atan2(vy,a.vx);const hg=heightAt(R.s,R.JS);R.y=Math.max(y,hg);
 if(y<=hg&&vy<0){const J=a.J,land=R.s-J.sc;let msg;if(J.p.plat){msg=land<J.sim.xk*0.6?'aterriza pronto en la recepción':land>J.sim.xk+J.sim.ll+1?'¡se pasa la recepción!':'limpio'}else if(land<J.sim.xk-0.3){msg=J.deck?'se queda corto: cae en la mesa':'¡se queda corto: cae en el hueco!'}else if(land>J.sim.xk+J.sim.ll+1)msg='¡se pasa la recepción!';else msg='limpio';
 R.res.push({n:J.name,v:a.v,need:J.need,msg,vuelo:land,bf:J.bf,trick:a.trick});R.air=null;R.y=hg;R.pitch=0}}
-else{const ds=R.v*dt,prev=R.s,x0=RC.curve.getPointAt(Math.min(1,prev/RC.L)).x,x1=RC.curve.getPointAt(Math.min(1,(prev+ds)/RC.L)).x;R.v=Math.sqrt(Math.max(4,R.v*R.v+2*S.G*((x1-x0)*Math.sin(th)-0.05*ds*Math.cos(th))));const nb=R.JS.find(j=>j.kind==='jump'&&j.sc>R.s&&j.sc-R.s<9);if(nb&&nb.need&&R.v*3.6>nb.need+1){nb.bf=Math.max(nb.bf||0,R.v*3.6);R.v=Math.max((nb.need+1)/3.6,R.v-7*dt)}R.s+=ds;const hg=heightAt(R.s,R.JS),hb=heightAt(R.s-0.4,R.JS);R.y=hg;R.pitch=Math.atan2(hg-hb,0.4);
+else{const ds=R.v*dt,prev=R.s,x0=RC.curve.getPointAt(Math.min(1,prev/RC.L)).x,x1=RC.curve.getPointAt(Math.min(1,(prev+ds)/RC.L)).x;R.s+=ds;R.v=Math.max(2,spAt(R.s));R.brake=SP?SP.brk.find(B=>R.s>=B.b&&R.s<=B.e):null;if(R.brake){const nj=R.JS.find(j=>j.kind==='jump'&&j.sc>R.s&&j.sc-R.s<30);if(nj)nj.bf=Math.max(nj.bf||0,R.brake.from*3.6)}const hg=heightAt(R.s,R.JS),hb=heightAt(R.s-0.4,R.JS);R.y=hg;R.pitch=Math.atan2(hg-hb,0.4);
 const J=R.JS.find(j=>j.kind==='jump'&&prev<j.sc&&R.s>=j.sc);if(J){const a=J.p.a*D2R;R.air={s0:J.sc,y0:J.p.h,vx:R.v*Math.cos(a),vy:R.v*Math.sin(a),t:0,J,v:R.v*3.6,T:(J.sim.t||0.5)*1.05,dir:R.res.length%2?1:-1,trick:pickTrick((J.sim.t||0.5)*1.05)}}}
 R.max=Math.max(R.max,R.v*3.6);
 const u=Math.min(1,R.s/RC.L),p=RC.curve.getPointAt(u),tg=RC.curve.getTangentAt(u),hd=Math.atan2(tg.z,tg.x),B=R.JS.find(j=>j.kind==='berm'&&R.s>j.a&&R.s<j.b);
@@ -938,7 +1109,7 @@ const wp=rider.getWorldPosition(new THREE.Vector3()),tw=new THREE.Vector3(tg.x,0
 if(RT.cam==='casco'){const eye=rider.localToWorld(new THREE.Vector3(0.45,1.8,0)),ah=world.localToWorld(RC.curve.getPointAt(Math.min(1,(R.s+12)/RC.L)).add(new THREE.Vector3(0,1,0)));cam.position.lerp(eye,0.5);ctl.target.lerp(ah,0.3)}
 else if(RT.cam==='lado'){const side=new THREE.Vector3(-tw.z,0,tw.x).multiplyScalar(7);ctl.target.lerp(wp,0.25);cam.position.lerp(wp.clone().add(side).add(new THREE.Vector3(0,2.2,0)),0.1)}
 else{ctl.target.lerp(wp,0.2);cam.position.lerp(wp.clone().addScaledVector(tw,-9).add(new THREE.Vector3(0,4.5,0)),0.08)}
-if(R.t-lastHint>0.15){lastHint=R.t;const nx=R.JS.filter(j=>j.kind!=='berm'&&(j.sc||0)>R.s).sort((a,b)=>a.sc-b.sc)[0];hint(`${Math.round(R.v*3.6)} km/h, ${Math.round(R.s)} m`+(R.air?' en el aire':nx?`. ${nx.name} a ${Math.round(nx.sc-R.s)} m (pide ${nx.need} km/h)`:''),true)}
+if(R.t-lastHint>0.15){lastHint=R.t;const nx=R.JS.filter(j=>j.kind!=='berm'&&(j.sc||0)>R.s).sort((a,b)=>a.sc-b.sc)[0];hint(`${Math.round(R.v*3.6)} km/h, ${Math.round(R.s)} m`+(R.brake&&!R.air?'. Frenando':'')+(R.air?' en el aire':nx?`. ${nx.name} a ${Math.round(nx.sc-R.s)} m (pide ${nx.need} km/h)`:''),true)}
 if(R.s>=RC.L){const res=R.res,tt=R.t;stopRide();
 sheet.innerHTML=`<button class="x" data-k="close">Cerrar</button><h3>Resultado de la bajada</h3><p style="margin:6px 0">${f1(tt)} s para ${Math.round(RC.L)} m. Velocidad máxima ${Math.round(R.max)} km/h.</p>${res.length?`<ol>${res.map(r=>`<li><b>${esc(r.n)}</b>: ${r.bf?`frena de ${Math.round(r.bf)} a ${Math.round(r.v)} km/h`:`llega a ${Math.round(r.v)} km/h`}${r.need?` (pide ${r.need})`:''}, vuela ${f1(r.vuelo)} m${r.trick?` con ${TRN[r.trick]}`:''} y <b style="color:${r.msg==='limpio'?'var(--g)':'var(--amb)'}">${r.msg}</b>.</li>`).join('')}</ol>`:'<p class="mut">No hay saltos en la ruta.</p>'}<div class="row"><button data-k="again" class="pri">Repetir</button></div>`;openSheet();baseHint()}}
 sheet.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.k==='again'){closeSheet();$('#bRide').click()}});
@@ -955,14 +1126,68 @@ const cloneM=()=>JSON.parse(JSON.stringify(M));
 function loadM(m){snap();M=JSON.parse(JSON.stringify(m));if(!Array.isArray(M.items))M.items=[];if(!Array.isArray(M.route))M.route=[];M.slope=M.slope??10;M.lvl=M.lvl||'Medio';M.v0=M.v0??10;[W,D]=M.size||[60,40];sel=null;closeSheet();stopRide();applyTheme();camHome();commit();sizeUI()}
 function renderPL(){$('#plList').innerHTML=PL.length?PL.map((p,i)=>`<div class="plrow"><b>${esc(p.name)}</b><span class="mut">${esc(p.date)}, ${p.M.items.filter(o=>isJump(o.t)).length} saltos</span><button data-o="${i}">Abrir</button><button data-x="${i}" aria-label="Borrar ${esc(p.name)}">✕</button></div>`).join(''):'<p class="mut">Aún no has guardado ninguno.</p>'}
 $('#plList').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o!=null){const p=PL[b.dataset.o];loadM(p.M);$('#plName').value=p.name;store.set('saltos-plano-nombre',p.name);$('#plMsg').textContent=`Abierto «${p.name}».`;$('#p2').scrollTop=0}else{const p=PL.splice(+b.dataset.x,1)[0];store.set('saltos-planos',PL);renderPL();$('#plMsg').textContent=`Borrado «${p.name}».`}};
-$('#plSave').onclick=()=>{const name=($('#plName').value||'').trim()||'Mi plano',i=PL.findIndex(p=>p.name===name),e={name,date:new Date().toLocaleDateString('es-ES'),M:cloneM()};if(i>=0)PL[i]=e;else PL.unshift(e);if(store.set('saltos-planos',PL)){store.set('saltos-plano-nombre',name);$('#plMsg').textContent=i>=0?`«${name}» actualizado.`:`Guardado como «${name}».`}else $('#plMsg').textContent='No hay sitio para guardar más. Borra algún plano.';renderPL()};
+$('#plSave').onclick=()=>{setTimeout(summary,0);const name=($('#plName').value||'').trim()||'Mi plano',i=PL.findIndex(p=>p.name===name),e={name,date:new Date().toLocaleDateString('es-ES'),M:cloneM()};if(i>=0)PL[i]=e;else PL.unshift(e);if(store.set('saltos-planos',PL)){store.set('saltos-plano-nombre',name);$('#plMsg').textContent=i>=0?`«${name}» actualizado.`:`Guardado como «${name}».`}else $('#plMsg').textContent='No hay sitio para guardar más. Borra algún plano.';renderPL()};
 $('#plNew').onclick=()=>{loadM({slope:M.slope,lvl:M.lvl,v0:M.v0,fit:M.fit,size:[W,D],items:[],route:[]});$('#plName').value='';$('#plMsg').textContent='Plano vacío. Dibuja la ruta con «✎ Ruta».';$('#p2').scrollTop=0};
 renderPL();
 /* Compartir */
 const enc=o=>'SALTOS1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 $('#shCopy').onclick=async()=>{const code=enc(cloneM());$('#shBox').value=code;try{await navigator.clipboard.writeText(code);$('#shMsg').textContent='Copiado. Pégalo en un mensaje a tu amigo.'}catch(e){$('#shBox').select();$('#shMsg').textContent='Mantén pulsado el texto de arriba y cópialo.'}};
 $('#shLoad').onclick=()=>{try{const t=$('#shBox').value.trim(),j=t.startsWith('SALTOS1:')?t.slice(8):t,m=JSON.parse(decodeURIComponent(escape(atob(j))));if(!m||!Array.isArray(m.items))throw 0;loadM(m);$('#shMsg').textContent='Plano cargado. Guárdalo en «Mis planos» si quieres conservarlo.';$('#p2').scrollTop=0}catch(e){$('#shMsg').textContent='Ese código no es válido. Cópialo entero, empieza por SALTOS1:'}};
-let showLbl=true;$('#bLbl').onclick=()=>{showLbl=!showLbl;$('#bLbl').textContent=showLbl?'Ocultar etiquetas':'Ver etiquetas'};
+
+/* ---------- Añadir con un toque ---------- */
+let placeTool=null;
+$('#addJ').innerHTML=V.map(v=>`<button data-add2="${v.id}">${v.n}</button>`).join('');
+$('#addV').innerHTML=VEG.map(x=>`<button data-add2="${x[0]}">${x[1]}</button>`).join('');
+$('#p2').addEventListener('click',e=>{const b=e.target.closest('[data-add2]');if(!b)return;placeTool=b.dataset.add2;setBS('peek');hint(`Toca el mapa donde lo quieres: ${nameOf(placeTool).toLowerCase()}.`,true)});
+/* ---------- Arreglar frenadas ---------- */
+function fixBrake(k){if(!SP)return;const B=SP.brk.filter(B=>B.from*3.6-B.to*3.6>=2)[k];if(!B)return;snap();
+if(B.w.p){const q=proj(B.w.p);if(!q)return;M.items.push({t:'peralte-tierra',x:q.px,z:q.pz,r:0});commit();hint('Peralte puesto en la curva: ahí ya no hace falta frenar.',true);return}
+const it=B.w.it;if(!it)return;const vk=B.from*3.6;let best=null;['mesa-tierra','doble-tierra','stepdown','stepup','kicker-tierra'].forEach(t=>{if(M.lvl==='Principiante'&&(t==='doble-tierra'||t==='stepup'))return;const tmp={...it,t,tune:'aire'};BC.clear();const n=needOf(tmp);if(!best||Math.abs(n-vk)<Math.abs(best.n-vk))best={t,n}});
+it.t=best.t;it.tune='aire';commit();hint(`Cambiado por ${nameOf(best.t).toLowerCase()} hecho para ${best.n} km/h. Llegas a ${Math.round(vk)}.`,true)}
+$('#sum').addEventListener('click',e=>{const b=e.target.closest('[data-fix]');if(b)fixBrake(+b.dataset.fix)});
+/* ---------- Presupuesto calculado ---------- */
+function budgetCalc(){let car=0,hrs=0,eur=0;M.items.filter(i=>isJump(i.t)).forEach(i=>{const J=jfacts(i),t=(J.list.find(x=>x[0].startsWith('Tierra'))||[0,'0'])[1],c=parseInt(t)||0,v=VBY[i.t];car+=c;hrs+=c/6+(v.mat==='madera'?5:0.5);eur+=WOOD[i.t]||0});return{car,hrs,eur}}
+/* ---------- Comparar ---------- */
+let CMP=store.get('saltos-cmp',{});
+function metrics(m){const sM=M,sW=W,sD=D;let r=null;try{M=m;[W,D]=m.size||[60,40];makeRC();if(RC){const sp=speedProfile();let t=0,mx=0;for(let i=1;i<sp.vs.length;i++){t+=sp.ds/Math.max(0.5,sp.vs[i]);mx=Math.max(mx,sp.vs[i])}const bk=sp.brk.filter(B=>B.from*3.6-B.to*3.6>=2),bu=budgetCalc();r={L:RC.L,n:m.items.filter(o=>isJump(o.t)).length,t,mx:mx*3.6,nb:bk.length,lost:bk.reduce((a,B)=>a+(B.from-B.to)*3.6,0),car:bu.car,hrs:bu.hrs}}}finally{M=sM;W=sW;D=sD;makeRC()}return r}
+function renderCmp(){const A=CMP.A?metrics(CMP.A.m):null,B=CMP.B?metrics(CMP.B.m):null,el=$('#cmpOut');
+if(!A&&!B){el.innerHTML='<p class="mut">Aún no has guardado ninguna versión.</p>';return}
+const rows=[['Largo','L',x=>f1(x)+' m',0],['Saltos','n',x=>x,0],['Tiempo de bajada','t',x=>f1(x)+' s',-1],['Velocidad máxima','mx',x=>Math.round(x)+' km/h',1],['Frenadas','nb',x=>x,-1],['km/h perdidos frenando','lost',x=>Math.round(x),-1],['Tierra','car',x=>x+' carr.',-1],['Horas de obra','hrs',x=>Math.round(x)+' h',-1]];
+const cell=(X,Y,k,f,b)=>{if(!X)return'<td class="mut">-</td>';const better=Y&&b&&(b<0?X[k]<Y[k]:X[k]>Y[k]);return`<td class="${better?'best':''}">${f(X[k])}</td>`};
+el.innerHTML=`<table class="cmpT"><tr><th></th><th>A${CMP.A?`<br><span class="mut">${esc(CMP.A.d)}</span>`:''}</th><th>B${CMP.B?`<br><span class="mut">${esc(CMP.B.d)}</span>`:''}</th></tr>${rows.map(([l,k,f,b])=>`<tr><td>${l}</td>${cell(A,B,k,f,b)}${cell(B,A,k,f,b)}</tr>`).join('')}</table><p class="mut" style="margin:6px 0">En verde, la que gana en cada cosa.</p><div class="row">${CMP.A?'<button data-cl="A">Volver a A</button>':''}${CMP.B?'<button data-cl="B">Volver a B</button>':''}</div>`}
+const saveCmp=k=>{CMP[k]={m:JSON.parse(JSON.stringify(M)),d:new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})};store.set('saltos-cmp',CMP);renderCmp();hint(`Guardada como versión ${k}.`,true)};
+$('#cmpA').onclick=()=>saveCmp('A');$('#cmpB').onclick=()=>saveCmp('B');
+$('#cmpOut').onclick=e=>{const b=e.target.closest('[data-cl]');if(b&&CMP[b.dataset.cl]){snap();M=JSON.parse(JSON.stringify(CMP[b.dataset.cl].m));[W,D]=M.size||[60,40];applyTheme();camHome();commit();hint(`Versión ${b.dataset.cl} cargada. Con ↶ vuelves.`,true)}};
+/* ---------- Perfil ---------- */
+function drawProfile(){const svg=$('#pfSvg');if(!RC||!SP){svg.setAttribute('viewBox','0 0 360 200');svg.style.width='100%';svg.innerHTML='<text x="180" y="100" text-anchor="middle" fill="#dcffe9" font-family="Barlow" font-size="15">Dibuja una ruta para ver el perfil</text>';return}
+const box=$('#pfWrap').clientWidth||360,H=240,px=Math.max(7,(box-2)/RC.L),Wd=Math.max(box-2,RC.L*px),th=Math.atan(M.slope/100),drop=Math.min(46,RC.L*px*Math.tan(th)*1.4),y0=150,gy=x=>y0+drop*x/Wd,ang=Math.atan2(drop,Wd)*180/Math.PI,vmax=Math.max(20,Math.max(...SP.vs)*3.6),vy=v=>110-v/vmax*80;
+let g=`<path d="M0 ${y0} L${Wd} ${y0+drop} L${Wd} ${H} L0 ${H}Z" fill="#3a2a1a"/><path d="M0 ${y0} L${Wd} ${y0+drop}" stroke="#6f9a45" stroke-width="3"/>`;
+for(let m=0;m<=RC.L;m+=10){const x=m*px;g+=`<text x="${x+3}" y="${H-8}" fill="#cfe" font-family="Barlow" font-size="12">${m} m</text>`}
+for(let i=1;i<SP.vs.length;i+=2){const s0=(i-1)*SP.ds,s1=Math.min(RC.L,(i+1)*SP.ds),br=SP.brk.some(B=>s0>=B.b-0.3&&s0<=B.e+0.3);g+=`<line x1="${s0*px}" y1="${vy(SP.vs[i-1]*3.6)}" x2="${s1*px}" y2="${vy(SP.vs[Math.min(SP.vs.length-1,i+1)]*3.6)}" stroke="#${(br?new THREE.Color(0xe0302a):spdColor(SP.vs[i]*3.6)).getHexString()}" stroke-width="${br?6:4}" stroke-linecap="round"/>`}
+g+=`<text x="4" y="${vy(vmax)-6}" fill="#cfe" font-family="Barlow" font-size="12">${Math.round(vmax)} km/h</text>`;
+SP.brk.filter(B=>B.from*3.6-B.to*3.6>=2).forEach(B=>{const x=(B.b+B.e)/2*px;g+=`<rect x="${x-46}" y="${vy(B.from*3.6)-30}" width="92" height="20" rx="10" fill="#e0302a"/><text x="${x}" y="${vy(B.from*3.6)-16}" text-anchor="middle" fill="#fff" font-family="Barlow" font-weight="700" font-size="12">Frena a ${Math.round(B.to*3.6)}</text>`});
+prepRide().forEach((J,k)=>{if(J.kind==='berm'){const x0=J.a*px,x1=J.b*px;g+=`<g data-pi="${M.items.indexOf(J.it)}"><path d="M${x0} ${gy(x0)} Q${(x0+x1)/2} ${gy((x0+x1)/2)-22} ${x1} ${gy(x1)}Z" fill="#a8754a"/></g>`;return}
+const x=J.sc*px,y=gy(x),col=J.it.t.includes('madera')?'#b98a52':'#a8754a';g+=`<g data-pi="${M.items.indexOf(J.it)}" transform="translate(${x} ${y}) rotate(${ang}) scale(${px} ${-px*2.2})">${J.polys.map(pl=>`<path d="M${pl.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join(' L')}Z" fill="${col}"/>`).join('')}<rect x="-2" y="-1" width="${Math.max(4,(Math.max(...J.polys.flat().map(q=>q[0]))+2))}" height="${(Math.max(J.p.h,J.sim.K||0)+3)}" fill="transparent"/></g>`});
+svg.setAttribute('viewBox',`0 0 ${Wd} ${H}`);svg.style.width=Wd+'px';svg.innerHTML=g}
+$('#pfSvg').addEventListener('click',e=>{const g=e.target.closest('[data-pi]');if(g){const it=M.items[+g.dataset.pi];if(it)select(it)}});
+/* ---------- Plan de obra ---------- */
+let OB=Object.assign({p:2,h:4},store.get('saltos-obra',{}));
+$('#obP').innerHTML=[1,2,3,4].map(n=>`<button data-v="${n}">${n}</button>`).join('');$('#obH').innerHTML=[3,4,6,8].map(n=>`<button data-v="${n}">${n} h</button>`).join('');
+$('#obP').onclick=e=>{const b=e.target.closest('button');if(b){OB.p=+b.dataset.v;store.set('saltos-obra',OB);obraPlan()}};$('#obH').onclick=e=>{const b=e.target.closest('button');if(b){OB.h=+b.dataset.v;store.set('saltos-obra',OB);obraPlan()}};
+function obraPlan(){document.querySelectorAll('#obP button').forEach(b=>b.classList.toggle('on',+b.dataset.v===OB.p));document.querySelectorAll('#obH button').forEach(b=>b.classList.toggle('on',+b.dataset.v===OB.h));
+const el=$('#obraOut'),js=ordered();if(!js.length){el.innerHTML='<p class="mut">Pon saltos en el plano para ver el plan de obra.</p>';return}
+const T=[{n:'Marcar toda la línea con estacas y cuerda',h:0.5+js.length*0.2,ll:'estacas, cuerda y metro'},{n:'Quitar la capa vegetal donde van los saltos',h:js.length*0.6,ll:'azada, pala y rastrillo'}];
+js.forEach(j=>{const v=VBY[j.i.t],J=jfacts(j.i),car=parseInt((J.list.find(x=>x[0].startsWith('Tierra'))||[0,'0'])[1])||0,nm=nameOf(j.i.t);
+if(v.mat==='madera')T.push({n:`${nm}: montar la estructura de madera`,h:5,ll:'madera tratada, tornillos inoxidables, taladro y sierra'});
+if(car)T.push({n:`${nm}: mover y compactar ${car} carretillas por capas`,h:car/6,ll:`tierra, unos ${car*5} litros de agua, pisón y carretilla`});
+T.push({n:`${nm}: dar forma ${v.fam==='peralte'?'a la pared':'al labio'} y alisar`,h:1,ll:'pala plana y regadera'})});
+T.push({n:'Regar todo, tapar con lona y dejar secar 1 o 2 días',h:0.5,ll:'lona y agua'},{n:'Probar rodando y luego con saltos pequeños',h:1,ll:'casco y protecciones'});
+const cap=OB.p*OB.h,days=[];let cur=[],left=cap;
+T.forEach((t,ti)=>{let rem=t.h,part=1;const multi=t.h>cap+0.01;while(rem>1e-3){if(left<=0.05){days.push(cur);cur=[];left=cap}const u=Math.min(rem,left);cur.push({...t,id:`${ti}-${part}`,n:t.n+(multi?` (parte ${part})`:''),h:u});rem-=u;left-=u;part++}});if(cur.length)days.push(cur);
+const chk=store.get('saltos-obra-chk',{});
+el.innerHTML=`<p class="mut" style="margin:0">${days.length} ${days.length>1?'días':'día'} con ${OB.p} ${OB.p>1?'personas':'persona'} trabajando ${OB.h} h al día.</p>`+days.map((d,i)=>`<div class="day"><h4>Día ${i+1}</h4>${d.map(t=>`<label class="dt"><input type="checkbox" data-c="${t.id}" ${chk[t.id]?'checked':''}><span><b>${esc(t.n)}</b><br><span class="mut">Unas ${f1(t.h/OB.p)} h. Llevar: ${esc(t.ll)}.</span></span></label>`).join('')}</div>`).join('')}
+$('#obraOut').addEventListener('change',e=>{const c=e.target.closest('[data-c]');if(c){const k=store.get('saltos-obra-chk',{});k[c.dataset.c]=c.checked;store.set('saltos-obra-chk',k)}});
+let showLbl=true;$('#bSpd').textContent=showSpd?'Quitar colores de velocidad':'Pintar velocidad en el camino';$('#bSpd').onclick=()=>{showSpd=!showSpd;store.set('saltos-velcolor',showSpd);$('#bSpd').textContent=showSpd?'Quitar colores de velocidad':'Pintar velocidad en el camino';rebuild()};$('#bLbl').onclick=()=>{showLbl=!showLbl;$('#bLbl').textContent=showLbl?'Ocultar etiquetas':'Ver etiquetas'};
 let homed=false;window.addEventListener('plano-open',()=>{resize();if(!homed&&stage.clientWidth){homed=true;camHome()}});
 M.items.forEach(snapIt);
 sizeUI();camHome();applyTheme();baseHint();resize();loop();
